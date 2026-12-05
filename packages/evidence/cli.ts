@@ -1,0 +1,24 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { makeDemoInput } from "../domain/index.ts";
+import { createBundle, verifyBundle } from "./index.ts";
+
+const [command, filename, option] = process.argv.slice(2);
+try {
+  if (command === "demo" || command === "plan") {
+    if (command === "plan" && !filename) throw new Error("Provide an input JSON file");
+    const input = command === "demo" ? makeDemoInput() : JSON.parse(await readFile(filename!, "utf8"));
+    const bundle = createBundle(input);
+    const out = command === "demo" ? filename : option;
+    if (out) await writeFile(out, JSON.stringify(bundle, null, 2) + "\n", { flag: "wx" });
+    else process.stdout.write(JSON.stringify(bundle, null, 2) + "\n");
+  } else if (command === "replay" && filename) {
+    const bundle = JSON.parse(await readFile(filename, "utf8"));
+    verifyBundle(bundle, option);
+    console.log(`LOCAL_ONLY SIMULATION replay verified · ${bundle.result.decision} · SHA-256 ${bundle.digest}`);
+  } else {
+    throw new Error("Usage: cli.ts demo [bundle.json] | plan input.json [bundle.json] | replay bundle.json [expected-sha256]");
+  }
+} catch (error) {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+}
