@@ -11,6 +11,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PanelRightOpen,
+  ScanLine,
   ShieldCheck,
   Wallet,
   X,
@@ -19,6 +20,7 @@ import { OrvaneMark, Card, Chip } from "./orv";
 import { Payments, Policy, Scenarios, TradeCapEditor } from "./Editors";
 import { Decisions, type AgentEvaluation } from "./Decision";
 import { Evidence, type LogEntry } from "./Evidence";
+import { TreasuryRehearsal } from "./TreasuryRehearsal";
 import { PageHeader } from "./PageHeader";
 import { AccountMenu, Inspector, SearchViews } from "./WorkspaceTools";
 import {
@@ -35,6 +37,7 @@ const tabs = [
   { id: "payments", label: "Payments", icon: CalendarClock },
   { id: "scenarios", label: "Scenario lab", icon: Layers3 },
   { id: "decision", label: "Decision explorer", icon: ChartNoAxesCombined },
+  { id: "rehearsal", label: "Testnet rehearsal", icon: ScanLine },
   { id: "policy", label: "Policy center", icon: ShieldCheck },
   { id: "evidence", label: "Activity & evidence", icon: Activity },
 ] as const;
@@ -261,17 +264,19 @@ export default function Workspace() {
           </a>
         ))}
       </nav>
-      <button
-        className="rail-agent"
-        aria-label="Agent inspector"
-        onClick={() => {
-          setMobileOpen(false);
-          setInspect(true);
-        }}
-      >
-        <Bot size={16} />
-        {!compact && "Ask Runway"}
-      </button>
+      {tab !== "rehearsal" && (
+        <button
+          className="rail-agent"
+          aria-label="Agent inspector"
+          onClick={() => {
+            setMobileOpen(false);
+            setInspect(true);
+          }}
+        >
+          <Bot size={16} />
+          {!compact && "Ask Runway"}
+        </button>
+      )}
       <div className="rail-account">
         <AccountMenu name={name} compact={compact} reset={reset} />
         <SearchViews views={tabs} navigate={(id) => navigate(id as Tab)} />
@@ -323,16 +328,18 @@ export default function Workspace() {
           >
             <Menu size={16} />
           </button>
-          <button
-            className="agent-toggle"
-            aria-label={
-              inspect ? "Hide agent inspector" : "Show agent inspector"
-            }
-            aria-expanded={inspect}
-            onClick={() => setInspect((v) => !v)}
-          >
-            <PanelRightOpen size={16} />
-          </button>
+          {tab !== "rehearsal" && (
+            <button
+              className="agent-toggle"
+              aria-label={
+                inspect ? "Hide agent inspector" : "Show agent inspector"
+              }
+              aria-expanded={inspect}
+              onClick={() => setInspect((v) => !v)}
+            >
+              <PanelRightOpen size={16} />
+            </button>
+          )}
         </header>
         <main id="work-content" className="work-main">
           <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 p-6 max-[809.98px]:p-4">
@@ -450,7 +457,7 @@ export default function Workspace() {
                 </div>
               </>
             )}
-            {tab !== "overview" && (
+            {tab !== "overview" && tab !== "rehearsal" && (
               <div className="flex justify-end">
                 <Chip tone="info" dot>
                   Simulation
@@ -460,6 +467,7 @@ export default function Workspace() {
             {tab === "payments" && <Payments input={input} save={save} />}
             {tab === "policy" && <Policy input={input} save={save} />}
             {tab === "scenarios" && <Scenarios input={input} save={save} />}
+            {tab === "rehearsal" && <TreasuryRehearsal />}
             {tab === "decision" && (
               <>
                 <PageHeader
@@ -481,7 +489,7 @@ export default function Workspace() {
           </div>
         </main>
       </div>
-      {inspect && (
+      {inspect && tab !== "rehearsal" && (
         <Inspector
           result={result}
           agents={agents}

@@ -57,6 +57,16 @@
       "commit": "41b6225043a2e3c98dfd98509b56647813b7d5d9",
       "block": 43963038,
       "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43963038"
+    },
+    {
+      "kind": "Testnet treasury balances, SaucerSwap quotes and illustrative invoice rehearsal",
+      "network": "hedera:testnet",
+      "subject": "0.0.3923",
+      "artifact": "testnet-rehearsal.json",
+      "artifactSha256": "532168be3f96dfea77872480c005f082e58539ce997cc279c0714ad851ccf6f4",
+      "commit": "cc2da9eb0c48e03cb5c98d4f3ff0a2d9187cb2ad",
+      "block": 43979561,
+      "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43979561"
     }
   ],
   "confirmedDefiTransactions": [],

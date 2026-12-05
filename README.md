@@ -40,6 +40,8 @@ To enable the model roles, set `RUNWAY_MODEL` and `RUNWAY_MODEL_API_KEY` in the 
 
 ## Testnet status
 
+Open **Workspace → Testnet rehearsal**, enter a public Hedera testnet account, and choose **Run rehearsal**. RUNWAY reads its HBAR and test USDC balances and a SaucerSwap V1 quote at one block. It compares the same illustrative invoice due in seven days and in 24 hours. Each case shows the planner's choice and the shortfall if the treasury holds. The account field starts with the public treasury of the test USDC token. The rehearsal requires no wallet or credentials. [Rehearsal details and recorded run](docs/HEDERA_SPIKE.md#rehearse-an-invoice-deadline)
+
 The [testnet spike guide](docs/HEDERA_SPIKE.md) covers balances, the quote reader and the isolated execution CLI. The [recorded testnet quote](evidence/testnet-quote.json) contains the router, pool, token, timestamp and cross-check against Hashio at the same block. It records zero signatures and zero submissions. New quotes are observable at `GET /api/testnet/quote`. Synthetic planning and the isolated operator CLI have separate entry points.
 
 The Adversary can now be discovered through ENSv2 on Sepolia. In the workspace, open **Activity & evidence → Check ENS records** to inspect the configured identity. **Decision explorer → Compare with agents** resolves the records again and verifies the remote role’s signature before applying its response. This checkout has no registered RUNWAY name. A [public Sepolia observation](evidence/ens-sepolia-read.json) and a [signed integration test](tests/discovered-adversary.test.ts) cover the resolver and decision path separately. The [ENS Adversary guide](docs/ENS_ADVERSARY.md) describes configuration and replay.

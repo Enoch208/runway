@@ -34,6 +34,16 @@ node packages/hedera/src/cli.ts snapshot 0.0.2661044
 
 This example is a protocol-owned account. Supply the public ID of the treasury you intend to inspect. The server-side entry point is `readTestnetSnapshot(accountId)` in [snapshot.ts](../packages/hedera/src/snapshot.ts). It anchors the Hashio HBAR balance and mirror HTS token balance to the same testnet block, reporting integer tinybars and six-decimal test USDC atomic units. Each observation includes its source, network and retrieval time. Balance reads older than 30 seconds are marked stale. Account and association lookups return current records without consensus read timestamps, so their freshness is unknown. An unavailable account or balance and an absent token association yield a null balance with a reason.
 
+## Rehearse an invoice deadline
+
+Visit `/workspace#rehearsal` and select **Run rehearsal**. The example account `0.0.3923` is the public treasury listed in the [test USDC token record](https://testnet.mirrornode.hedera.com/api/v1/tokens/0.0.5449). You can enter another public testnet account with a test USDC association.
+
+The equivalent read is `GET /api/testnet/rehearsal?accountId=0.0.3923`. The balances, pool reserves and router quote share a testnet block. The two comparisons use the same modeled invoice amount, trade policy and 72-hour horizon. The deadline changes from seven days to 24 hours. Expand **Inspect rehearsal assumptions** to see the modeled fee and policy limits. A proposed swap is a deterministic simulation result. Its size can differ from the fixed reference quote shown in the balance panel.
+
+The workspace marks the quote historical at expiry. Run the rehearsal again to read a new observation. A missing account, unavailable balance or stale quote prevents a new decision. The [recorded run](../evidence/testnet-rehearsal.json) contains the account, block, timestamps, router quote, illustrative inputs and both decisions. This read-only endpoint uses public data and never signs or submits a transaction.
+
+As a second example, read the SaucerSwap pool account `0.0.2661044`. In a live check its HBAR balance fell below the modeled gas allowance and minimum reserve. The planner escalated the invoice due tomorrow. A later read will reflect the balances at its own block.
+
 ## Operator-only manual execution
 
 Use this path for a separately authorized live spike. It has no browser or API entry point. It requires a dedicated funded testnet account with the settlement token already associated. The wallet must have the input, a 2 HBAR fee allowance and a 1 HBAR reserve. Keep the root `.env` operator-only (`chmod 600 .env`). Set `RUNWAY_HEDERA_ACCOUNT_ID` to the numeric ID, `RUNWAY_HEDERA_PRIVATE_KEY` to its private key and `RUNWAY_HEDERA_KEY_TYPE` to `ed25519` or `ecdsa`. Node takes values from the existing shell in preference to the file. The read-only command requires none of these settings. [Hedera testnet account setup](https://docs.hedera.com/learn/getting-started/create-portal-account)
