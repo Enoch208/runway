@@ -67,6 +67,17 @@
       "commit": "cc2da9eb0c48e03cb5c98d4f3ff0a2d9187cb2ad",
       "block": 43979561,
       "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43979561"
+    },
+    {
+      "kind": "Agent-assisted treasury decision and unsigned SaucerSwap simulation",
+      "network": "hedera:testnet",
+      "subject": "0.0.1390",
+      "artifact": "testnet-agent-rehearsal.json",
+      "artifactSha256": "16f54d37fceb86dd4e6ccc39e200c250543d9dba4606d0bde7696ad279e303ce",
+      "replayDigest": "1787d90d1a5c2873b094368c17f7db22f362d0b70e539768ab066fbfb3295ca8",
+      "commit": "901ad9a052fb001451809d0516710a5493db2a34",
+      "block": 43981541,
+      "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43981541"
     }
   ],
   "confirmedDefiTransactions": [],

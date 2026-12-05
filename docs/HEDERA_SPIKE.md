@@ -44,6 +44,22 @@ The workspace marks the quote historical at expiry. Run the rehearsal again to r
 
 As a second example, read the SaucerSwap pool account `0.0.2661044`. In a live check its HBAR balance fell below the modeled gas allowance and minimum reserve. The planner escalated the invoice due tomorrow. A later read will reflect the balances at its own block.
 
+## Run with the Strategist and Adversary
+
+In **Testnet rehearsal**, enter a public account and choose a deadline and HBAR cap under **Agent-assisted rehearsal**. **Run with agents** starts a new observation. The Strategist proposes bounded swap sizes and the Adversary can add a mandatory invoice stress. After the role calls, RUNWAY refreshes the account and pool, keeps the original invoice and policy, and ranks the candidates again. The role trace records accepted, rejected and unavailable replies. If economically relevant inputs changed, the final decision uses the fresh baseline.
+
+Configure the model in the web process. A hosted HTTPS chat-completions endpoint uses `RUNWAY_MODEL`, `RUNWAY_MODEL_API_KEY` and optionally `RUNWAY_MODEL_ENDPOINT`. For an installed LM Studio model, bind its server to loopback, set `RUNWAY_MODEL_ENDPOINT=http://127.0.0.1:1234/v1/chat/completions` and set `RUNWAY_MODEL` to its model identifier. The local adapter requests schema-constrained JSON. Both paths use the worker's evaluation quota. The rehearsal can also report a planner-only decision when the provider is unavailable.
+
+The web request is `POST /api/testnet/rehearsal` with JSON such as `{"accountId":"0.0.1390","deadline":"tomorrow","maxTradeTinybars":"10000000"}`. The account must already be associated with test USDC. A selected swap is simulated against the refreshed block using the exact sender, router, recipient, native value, slippage floor, gas and calldata. The result records the returned amounts or a failure. Holding or escalating skips the payable call. The mirror executes the simulation without a signer or ledger submission.
+
+Select **Download replay** and keep its displayed SHA-256 separately. Run `pnpm replay <file.json> <expected-digest>` to check the artifact, reconstruct the ranked decision from recorded inputs and role replies, and validate the recorded call and outcome offline. The digest identifies this local record. Historical mirror responses and model replies are observations captured by the worker.
+
+A [saved run for public account `0.0.1390`](../evidence/testnet-agent-rehearsal.json) used Gemma 3 4B locally for both roles. The Strategist added six candidates. The Adversary added a 15% invoice stress, which raised the selected input from 0.05000052 to 0.05750116 HBAR. The simulated return at block 43,981,541 was 0.140705 test USDC, above the 0.139298 minimum. The account, invoice and test amounts are used for demonstration. The chain recorded no transaction from this rehearsal.
+
+```sh
+pnpm replay evidence/testnet-agent-rehearsal.json 1787d90d1a5c2873b094368c17f7db22f362d0b70e539768ab066fbfb3295ca8
+```
+
 ## Operator-only manual execution
 
 Use this path for a separately authorized live spike. It has no browser or API entry point. It requires a dedicated funded testnet account with the settlement token already associated. The wallet must have the input, a 2 HBAR fee allowance and a 1 HBAR reserve. Keep the root `.env` operator-only (`chmod 600 .env`). Set `RUNWAY_HEDERA_ACCOUNT_ID` to the numeric ID, `RUNWAY_HEDERA_PRIVATE_KEY` to its private key and `RUNWAY_HEDERA_KEY_TYPE` to `ed25519` or `ecdsa`. Node takes values from the existing shell in preference to the file. The read-only command requires none of these settings. [Hedera testnet account setup](https://docs.hedera.com/learn/getting-started/create-portal-account)

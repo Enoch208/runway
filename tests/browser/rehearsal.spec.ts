@@ -75,3 +75,60 @@ test("rehearse both deadlines at one testnet block and mark the quote historical
   ).toBe(true);
   expect(requests).toBe(2);
 });
+
+test("inspect both agent decisions and download the exact read-only replay", async ({
+  page,
+}) => {
+  const sample = JSON.parse(
+    await readFile(
+      new URL("../../evidence/testnet-agent-rehearsal.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  let requests = 0;
+  await page.route("**/api/testnet/rehearsal", async (route) => {
+    expect(route.request().method()).toBe("POST");
+    const body = route.request().postDataJSON();
+    expect(body.accountId).toBe(sample.request.accountId);
+    expect(body.deadline).toBe(sample.request.deadline);
+    requests++;
+    if (requests === 1) {
+      expect(body.maxTradeTinybars).toBe(sample.policy.maxTradeTinybars);
+      return route.fulfill({ json: { status: "READY", artifact: sample } });
+    }
+    return route.fulfill({
+      status: 503,
+      json: { status: "UNAVAILABLE", reasons: ["REFRESH_UNAVAILABLE"] },
+    });
+  });
+  await page.goto("/workspace#rehearsal");
+  await page
+    .getByLabel("Public testnet account")
+    .fill(sample.request.accountId);
+  const run = page.getByRole("button", { name: "Run with agents" });
+  await run.click();
+  const result = page.getByRole("region", { name: "Agent rehearsal result" });
+  await expect(
+    result.getByText("Agent-assisted", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    result.getByText("Contract-call simulation · passed"),
+  ).toBeVisible();
+  await result.getByText("Inspect exact router call").click();
+  await expect(
+    result.getByText(sample.preflight.call.data, { exact: true }),
+  ).toBeVisible();
+  const ready = page.waitForEvent("download");
+  await result.getByRole("button", { name: "Download replay" }).click();
+  const saved = JSON.parse(
+    await readFile((await (await ready).path())!, "utf8"),
+  );
+  expect(saved).toEqual(sample);
+  await page.getByLabel("Maximum swap (HBAR)").fill("0");
+  await expect(result).toHaveCount(0);
+  await run.click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "REFRESH_UNAVAILABLE",
+  );
+  expect(requests).toBe(2);
+});

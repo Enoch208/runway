@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { displayUnits } from "@/lib/treasury";
+import { AgentRehearsal } from "./AgentRehearsal";
 import { PageHeader } from "./PageHeader";
 import { Card, Chip, OrvButton } from "./orv";
 import type {
@@ -8,6 +9,7 @@ import type {
 } from "../../../packages/hedera/src/rehearsal.ts";
 
 const exampleAccount = "0.0.3923";
+const accountPattern = /^0\.0\.[1-9][0-9]{0,17}$/;
 const hbar = (value: string) => displayUnits(value, 8, 8) + " HBAR";
 const usdc = (value: string) => displayUnits(value, 6, 6) + " test USDC";
 const utc = (value: string) =>
@@ -260,7 +262,7 @@ export function TreasuryRehearsal() {
               required
               maxLength={22}
               value={accountId}
-              pattern={"0\\.0\\.[1-9][0-9]{0,17}"}
+              pattern={accountPattern.source}
               title="Use a numeric account ID such as 0.0.3923."
               autoComplete="off"
               spellCheck={false}
@@ -293,6 +295,9 @@ export function TreasuryRehearsal() {
             : ""}
       </span>
       {report && <RehearsalResult report={report} />}
+      {accountPattern.test(accountId) && (
+        <AgentRehearsal key={accountId} accountId={accountId} />
+      )}
     </>
   );
 }
