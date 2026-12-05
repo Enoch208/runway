@@ -19,6 +19,16 @@
       "commit": "d344c6c95095d6d72f188da8fc598c5bb154522c",
       "block": 12274465,
       "independentBlockReference": "https://sepolia.etherscan.io/block/12274465"
+    },
+    {
+      "kind": "Bloxchain BasicFactory and third-party BasicAccount clone",
+      "network": "eip155:11155111",
+      "subject": "0xAdbC3a4A3CD29F987e966394048f50b3D1754a94",
+      "artifact": "particlecs-sepolia-read.json",
+      "artifactSha256": "a6936255e98b3799fabf37689b57e0a6b7b99bef2bb056487a07d6ff7087aba4",
+      "commit": "aeb5e2e84259ce2003b5b33c52557408f728c74c",
+      "block": 12274469,
+      "independentBlockReference": "https://sepolia.etherscan.io/block/12274469"
     }
   ],
   "confirmedDefiTransactions": [],

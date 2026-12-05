@@ -14,6 +14,9 @@ try {
   } else if (command === "replay" && filename) {
     const bundle = JSON.parse(await readFile(filename, "utf8"));
     verifyBundle(bundle, option);
+    if (bundle.riskSource?.status === "APPLIED") {
+      console.log("Replayed supplemental invoice stress at recorded Sepolia block", bundle.riskSource.approval.blockNumber);
+    }
     for (const trace of bundle.roleTraces ?? []) {
       if (!trace.ensProof) continue;
       if (trace.role !== "Adversary" || trace.status !== "OK") throw new Error("Unexpected ENS role proof");

@@ -44,6 +44,7 @@ export function Decisions({
   full?: boolean;
 }) {
   const [viewId, setViewId] = useState("");
+  const source = agents?.bundle.riskSource;
   const selected =
     result.alternatives.find((c) => c.id === viewId) ??
     result.selected ??
@@ -248,9 +249,19 @@ export function Decisions({
             {agents.status === "DEGRADED" ? "Degraded" : "Complete"}
           </h3>
           <p className="text-xs dim my-2">
-            {agents.contribution.additionalCandidates} additional candidates ·{" "}
+            From specialist roles · {agents.contribution.additionalCandidates} additional candidates ·{" "}
             {agents.contribution.additionalScenarios} additional scenarios
           </p>
+          <div className="text-sm my-2">
+            <b>Supplemental risk source</b> · {source?.status ?? "Not configured"}
+            {source?.status === "APPLIED" && <p className="dim">Tested an extra invoice of {source.pack.invoiceStressBps / 100}% against every candidate.</p>}
+            {source?.status === "DENIED" && <p className="dim">The governed registry denied this source.</p>}
+            {(source?.status === "UNAVAILABLE" || source?.status === "SKIPPED") && <p className="dim">{source.reason}</p>}
+            {(source?.status === "APPLIED" || source?.status === "DENIED") &&
+              <a className="text-action" target="_blank" rel="noreferrer" href={`https://sepolia.etherscan.io/block/${source.approval.blockHash}`}>
+                Finalized Sepolia block {source.approval.blockNumber}
+              </a>}
+          </div>
           {agents.traces.map((t) => (
             <p className="text-sm my-1" key={t.role}>
               <b>{t.role}</b> · {t.status} · {t.summary}

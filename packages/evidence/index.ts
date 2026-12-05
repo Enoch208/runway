@@ -1,8 +1,11 @@
 import type { AdversaryProof } from "../agents/adversary-protocol.ts";
-import { createHash } from "node:crypto";
+import { hashJSON } from "./hash.ts";
+import { verifyRiskSource, type RiskSourceTrace } from "../agents/risk-pack.ts";
 import { ENGINE_VERSION } from "../domain/index.ts";
 import { normalizeProposals, planTreasury } from "../optimizer/index.ts";
 import type { PlannerInput, PlannerResult } from "../domain/index.ts";
+
+export { canonicalJSON, hashJSON } from "./hash.ts";
 
 export interface RoleTrace {
   role: "Strategist" | "Adversary";
@@ -24,30 +27,23 @@ export interface LocalBundle {
   input: PlannerInput;
   candidateInputsTinybars: string[];
   roleTraces?: RoleTrace[];
+  riskSource?: RiskSourceTrace;
   result: PlannerResult;
   digest: string;
 }
 
-/** JSON primitives, safe integer numbers, arrays in order, and objects sorted by UTF-16 key. */
-export function canonicalJSON(value: unknown): string {
-  if (value === null || typeof value === "string" || typeof value === "boolean") return JSON.stringify(value);
-  if (typeof value === "number" && Number.isSafeInteger(value)) return JSON.stringify(value);
-  if (Array.isArray(value)) return "[" + value.map(canonicalJSON).join(",") + "]";
-  if (value && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype) {
-    const record = value as Record<string, unknown>;
-    return "{" + Object.keys(record).sort().map(k => JSON.stringify(k) + ":" + canonicalJSON(record[k])).join(",") + "}";
-  }
-  throw new Error("Unsupported evidence value");
-}
-
-export const hashJSON = (value: unknown) => createHash("sha256").update(canonicalJSON(value), "utf8").digest("hex");
-
-export function createBundle(input: PlannerInput, candidateInputsTinybars: string[] = [], roleTraces?: RoleTrace[]): LocalBundle {
+export function createBundle(
+  input: PlannerInput,
+  candidateInputsTinybars: string[] = [],
+  roleTraces?: RoleTrace[],
+  riskSource?: RiskSourceTrace,
+): LocalBundle {
   const proposals = normalizeProposals(candidateInputsTinybars);
   const payload = {
     schema: "runway.simulation.v1" as const, mode: "SIMULATION" as const, anchor: "LOCAL_ONLY" as const,
     engineVersion: ENGINE_VERSION, input: structuredClone(input), candidateInputsTinybars: proposals, result: planTreasury(input, proposals),
     ...(roleTraces ? { roleTraces: structuredClone(roleTraces) } : {}),
+    ...(riskSource ? { riskSource: structuredClone(riskSource) } : {}),
   };
   return { ...payload, digest: hashJSON(payload) };
 }
@@ -60,6 +56,7 @@ export function verifyBundle(bundle: LocalBundle, expectedDigest?: string): true
   if (hashJSON(payload) !== digest || (expectedDigest !== undefined && digest !== expectedDigest)) {
     throw new Error("Evidence digest mismatch");
   }
-  if (createBundle(bundle.input, bundle.candidateInputsTinybars, bundle.roleTraces).digest !== digest) throw new Error("Decision replay mismatch");
+  if (bundle.riskSource) verifyRiskSource(bundle.input, bundle.riskSource);
+  if (createBundle(bundle.input, bundle.candidateInputsTinybars, bundle.roleTraces, bundle.riskSource).digest !== digest) throw new Error("Decision replay mismatch");
   return true;
 }

@@ -1,4 +1,5 @@
 import { discoveredProvider } from "../../../../../packages/agents/discovered-provider.ts";
+import { applyRiskSource } from "../../../../../packages/agents/risk-source.ts";
 import { configuredProvider } from "../../../../../packages/agents/provider.ts";
 import { evaluateSimulation } from "../../../../../packages/agents/evaluate.ts";
 import { validateInput, type PlannerInput } from "../../../../../packages/domain/index.ts";
@@ -34,8 +35,9 @@ export async function POST(request: Request) {
     } catch {
       // Closed budget storage or invalid configuration disables paid calls.
     }
-    const analysis = await evaluateSimulation(input, provider);
-    const bundle = createBundle(analysis.evaluatedInput, analysis.candidateInputsTinybars, analysis.traces);
+    const source = await applyRiskSource(input, process.env.RUNWAY_RISK_SOURCE_URL);
+    const analysis = await evaluateSimulation(source.input, provider);
+    const bundle = createBundle(analysis.evaluatedInput, analysis.candidateInputsTinybars, analysis.traces, source.trace);
     return Response.json({ ...analysis, bundle }, { headers: { "cache-control": "no-store" } });
   } finally {
     active--;

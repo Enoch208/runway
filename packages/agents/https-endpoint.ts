@@ -27,16 +27,24 @@ export function publicAddress(address: string) {
 }
 
 export async function postToEndpoint(url: URL, body: object): Promise<unknown> {
-  const payload = JSON.stringify(body);
+  return requestJson(url, JSON.stringify(body));
+}
+
+/** Fetch a bounded JSON document from the public HTTPS endpoint already admitted by policy. */
+export function getFromEndpoint(url: URL): Promise<unknown> {
+  return requestJson(url);
+}
+
+function requestJson(url: URL, payload?: string): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const req = request(
       url,
       {
-        method: "POST",
+        method: payload === undefined ? "GET" : "POST",
         agent: false,
         signal: AbortSignal.timeout(20_000),
         headers: {
-          "content-type": "application/json",
+          ...(payload === undefined ? {} : { "content-type": "application/json" }),
           accept: "application/json",
         },
         lookup(host, options, callback) {
@@ -69,14 +77,14 @@ export async function postToEndpoint(url: URL, body: object): Promise<unknown> {
             )
           ) {
             throw new Error(
-              "Agent endpoint did not return a successful JSON response",
+              "Endpoint did not return a successful JSON response",
             );
           }
           const chunks: Buffer[] = [];
           let size = 0;
           for await (const chunk of response) {
             size += chunk.length;
-            if (size > 16_384) throw new Error("Agent reply too large");
+            if (size > 16_384) throw new Error("Endpoint reply too large");
             chunks.push(chunk);
           }
           resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));

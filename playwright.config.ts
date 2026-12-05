@@ -15,7 +15,7 @@ export default defineConfig({
     url: baseURL,
     env: {
       RUNWAY_MODEL: "", RUNWAY_MODEL_API_KEY: "",
-      RUNWAY_ADVERSARY_ENS_NAME: "", RUNWAY_ADVERSARY_MESSAGE_KEY: ""
+      RUNWAY_ADVERSARY_ENS_NAME: "", RUNWAY_ADVERSARY_MESSAGE_KEY: "", RUNWAY_RISK_SOURCE_URL: ""
     },
     timeout: 30_000
   }

@@ -25,7 +25,8 @@ export function Evidence({
   localBundle: LocalBundle | null;
   events: LogEntry[];
 }) {
-  const [bundle, setBundle] = useState<LocalBundle | null>(localBundle);
+  const [baseBundle, setBaseBundle] = useState<LocalBundle | null>(null);
+  const bundle = localBundle ?? baseBundle;
   const [quote, setQuote] = useState<Quote | null>(null);
   const [loading, setLoading] = useState("");
   const [err, setErr] = useState("");
@@ -43,8 +44,8 @@ export function Evidence({
         const json = await response.json();
         if (!response.ok) throw Error(json.error ?? "Evidence unavailable.");
         data = json as LocalBundle;
+        setBaseBundle(data);
       }
-      setBundle(data);
       const url = URL.createObjectURL(
         new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
       );

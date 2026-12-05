@@ -1,6 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { verifyBundle } from "../../packages/evidence/index.ts";
+import { createRequire } from "node:module";
+import { applyRiskSource } from "../../packages/agents/risk-source.ts";
+import { evaluateSimulation } from "../../packages/agents/evaluate.ts";
+import { createBundle, verifyBundle } from "../../packages/evidence/index.ts";
 
 test("an operator can start a sandbox, restrict it and independently replay its evidence", async ({ page }) => {
   await page.goto("/");
@@ -20,6 +23,7 @@ test("an operator can start a sandbox, restrict it and independently replay its 
   await nav.getByRole("link", {name:"Decision explorer"}).click();
   await page.getByRole("button", {name:"Compare with agents"}).click();
   await expect(page.getByText("Specialist evaluation · Degraded")).toBeVisible();
+  await expect(page.getByText("Supplemental risk source · Not configured")).toBeVisible();
 
   await nav.getByRole("link", {name:"Activity & evidence"}).click();
   const ready = page.waitForEvent("download");
@@ -53,4 +57,85 @@ test("the evidence view explains unavailable ENS configuration", async ({ page }
   await page.goto("/workspace#evidence");
   await page.getByRole("button", { name: "Check ENS records" }).click();
   await expect(page.getByText("RUNWAY has no agent name configured.")).toBeVisible();
+});
+
+test("a governed simulation shows the consumed stress and downloads its replayable evidence", async ({
+  page,
+  request,
+}) => {
+  const sourceUrl = "https://risk.example/invoices";
+  const { id } = createRequire(
+    new URL("../../packages/agents/package.json", import.meta.url),
+  )("ethers");
+  // No project-owned deployment exists. Exercise the UI with a controlled registry response.
+  const approval = {
+    approved: true,
+    chainId: 11155111,
+    blockNumber: "432",
+    blockHash: "0x" + "ab".repeat(32),
+    registry: "0x" + "12".repeat(20),
+    account: "0x" + "34".repeat(20),
+    sourceId: id(sourceUrl),
+  };
+  await page.route("**/api/evaluate", async (route) => {
+    const { input } = route.request().postDataJSON();
+    const source = await applyRiskSource(
+      input,
+      sourceUrl,
+      async () => approval,
+      async () => {
+        const response = await request.get("/api/risk/invoice-stress");
+        expect(response.ok()).toBeTruthy();
+        return response.json();
+      },
+    );
+    const analysis = await evaluateSimulation(source.input, null);
+    const bundle = createBundle(
+      analysis.evaluatedInput,
+      analysis.candidateInputsTinybars,
+      analysis.traces,
+      source.trace,
+    );
+    await route.fulfill({ json: { ...analysis, bundle } });
+  });
+  await page.goto("/workspace#decision");
+  await page.getByRole("button", { name: "Compare with agents" }).click();
+  await expect(
+    page.getByText("Tested an extra invoice of 25% against every candidate."),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Finalized Sepolia block 432" }),
+  ).toHaveAttribute(
+    "href",
+    "https://sepolia.etherscan.io/block/" + approval.blockHash,
+  );
+  await page
+    .getByRole("navigation", { name: "Workspace navigation" })
+    .getByRole("link", { name: "Activity & evidence" })
+    .click();
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download evidence" }).click();
+  const path = await (await downloading).path();
+  const bundle = JSON.parse(await readFile(path!, "utf8"));
+  expect(bundle.riskSource.status).toBe("APPLIED");
+  expect(verifyBundle(bundle)).toBe(true);
+
+  // An operator can re-evaluate from the inspector while the evidence view stays mounted.
+  approval.approved = false;
+  await page.getByRole("button", { name: "Show agent inspector" }).click();
+  const response = page.waitForResponse(
+    (res) => new URL(res.url()).pathname === "/api/evaluate",
+  );
+  await page.getByRole("button", { name: "Run specialist evaluation" }).click();
+  const denied = (await (await response).json()).bundle;
+  expect(denied.riskSource.status).toBe("DENIED");
+  await expect(page.getByText(denied.digest, { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Close agent inspector" }).click();
+  const updated = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download evidence" }).click();
+  const latest = JSON.parse(
+    await readFile((await (await updated).path())!, "utf8"),
+  );
+  expect(latest.digest).toBe(denied.digest);
+  expect(verifyBundle(latest)).toBe(true);
 });
