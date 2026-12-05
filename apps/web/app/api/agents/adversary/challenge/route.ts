@@ -8,7 +8,7 @@ import { readSmallJson } from "../../../../../../api/request.ts";
 import { reserveModelEvaluation } from "../../../../../../api/model-budget.ts";
 
 export const runtime = "nodejs";
-const headers = { "cache-control": "no-store" };
+const headers = { "cache-control": "no-store", link: '</api/agents/adversary/identity>; rel="describedby"' };
 let active = 0;
 
 export async function POST(request: Request) {

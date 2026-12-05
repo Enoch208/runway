@@ -15,6 +15,7 @@
     "typecheck": "tsc -p tsconfig.json && pnpm --filter @runway/web typecheck",
     "quote": "node packages/hedera/src/cli.ts quote",
     "benchmark": "node benchmarks/run.ts",
+    "hcs14": "node packages/identity/cli.ts",
     "hcs": "node packages/evidence/hcs-cli.ts",
     "replay": "node packages/evidence/cli.ts replay",
     "test:web": "playwright test"

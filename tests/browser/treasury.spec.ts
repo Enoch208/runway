@@ -251,3 +251,23 @@ test("prepare the current decision and download the exact local commitment artif
   expect(Buffer.byteLength(messageText)).toBeLessThanOrEqual(1024);
   expect(verifyBundle(JSON.parse(raw.toString("utf8")))).toBe(true);
 });
+
+test("operator downloads the HCS-14 identity and sees when a fresh lookup fails", async ({ page }) => {
+  await page.goto("/workspace#evidence");
+  const check = page.getByRole("button", { name: "Check Hedera identity" });
+  await check.click();
+  await expect(page.getByText("Local identifier · No RUNWAY testnet profile configured.")).toBeVisible();
+  const ready = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download identity report" }).click();
+  const download = await ready;
+  const saved = JSON.parse(await readFile((await download.path())!, "utf8"));
+  expect(saved.binding.status).toBe("NOT_CONFIGURED");
+  expect(saved.subject.uaid).toMatch(/^uaid:aid:/);
+  await expect(page.getByText(saved.subject.uaid, { exact: true })).toBeVisible();
+  await page.route("**/api/agents/adversary/identity", route => route.fulfill({
+    status: 503, json: { ...saved, binding: { status: "UNAVAILABLE", reason: "Profile binding unavailable." } },
+  }));
+  await check.click();
+  await expect(page.getByText("Profile binding unavailable.")).toBeVisible();
+  await expect(page.getByText("Local identifier · No RUNWAY testnet profile configured.")).toHaveCount(0);
+});

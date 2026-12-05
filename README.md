@@ -44,6 +44,12 @@ The [testnet spike guide](docs/HEDERA_SPIKE.md) covers balances, the quote reade
 
 The Adversary can now be discovered through ENSv2 on Sepolia. In the workspace, open **Activity & evidence → Check ENS records** to inspect the configured identity. **Decision explorer → Compare with agents** resolves the records again and verifies the remote role’s signature before applying its response. This checkout has no registered RUNWAY name. A [public Sepolia observation](evidence/ens-sepolia-read.json) and a [signed integration test](tests/discovered-adversary.test.ts) cover the resolver and decision path separately. The [ENS Adversary guide](docs/ENS_ADVERSARY.md) describes configuration and replay.
 
+### Hedera HCS-14 agent identity
+
+Open **Activity & evidence → Check Hedera identity** to inspect the Adversary’s Universal Agent ID (UAID) and download the profile check. The challenge service links to its identity report at `GET /api/agents/adversary/identity`. An operator with an existing RUNWAY testnet profile can pin its account and topic in `RUNWAY_HCS14_PROFILE_ACCOUNT_ID` and `RUNWAY_HCS14_PROFILE_TOPIC_ID` to check the binding through the mirror node. The public endpoint accepts no caller-selected pins. Set the public HTTPS challenge URL in `RUNWAY_ADVERSARY_SERVICE_URL` to derive the deployment’s UAID. The default preview uses the local development service.
+
+`pnpm hcs14 preview` prints the local identity offline. `pnpm hcs14 check` reports the binding and exits successfully only when it verifies. With the same independent pins, `pnpm hcs14 verify <report.json>` repeats a successful report’s mirror reads at its recorded block. RUNWAY has no published profile in this checkout. A separate public observation follows a third-party account’s memo to its agent profile and checks the bytes against the profile topic’s hash. [HCS-14 guide](docs/HCS14.md) · [Third-party testnet evidence](evidence/hcs14-testnet-profile-read.json)
+
 ### Hedera HCS decision and execution history
 
 Open **Activity & evidence → Prepare decision commitment** to replay the current decision, inspect its proposed HCS message and download the exact bytes named by its SHA-256. Agent evaluations include the same preview. The public sample contains the built-in synthetic treasury. Edited simulations and specialist evaluations are available as local downloads. [Canonical sample](apps/web/public/evidence/36add9c2896e86558d8ae917c1b85efdf7ee324b8dcb62b2bbaf7b0b5c357b3b.json)

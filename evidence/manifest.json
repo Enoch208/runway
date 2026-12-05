@@ -47,6 +47,16 @@
       "commit": "02833dd211038042a38c28635db3a7cd5c8a2469",
       "observedAt": "2026-12-05T08:38:37.000Z",
       "sourceUrl": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.7564584/messages/671083"
+    },
+    {
+      "kind": "Third-party HCS-11 agent profile containing an HCS-14 UAID",
+      "network": "hedera:testnet",
+      "subject": "0.0.2656337",
+      "artifact": "hcs14-testnet-profile-read.json",
+      "artifactSha256": "90c37078df1cf2a6ef9ed2d2d4dba4ee5f4b76241208a56c486022abc6de9876",
+      "commit": "41b6225043a2e3c98dfd98509b56647813b7d5d9",
+      "block": 43963038,
+      "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43963038"
     }
   ],
   "confirmedDefiTransactions": [],

@@ -129,8 +129,7 @@ function reassemble(response: Record<string, unknown>, topicId: string, from: st
   return { compressed: base64(ordered.join("").slice(prefix.length)), messages };
 }
 
-function checkProfile(bytes: Uint8Array, accountKey: string) {
-  const { uaid, name } = previewHcs14Identity();
+function checkProfile(bytes: Uint8Array, accountKey: string, { uaid, name }: ReturnType<typeof previewHcs14Identity>) {
   const profile = parseObject(bytes);
   onlyFields(profile, ["version", "type", "display_name", "uaid", "alias", "aiAgent", "bio"]);
   check((profile.version === "1.0" || profile.version === "1.1") && profile.type === 1 &&
@@ -154,14 +153,25 @@ function checkProfile(bytes: Uint8Array, accountKey: string) {
 export interface Hcs14BindingPin { accountId: string; topicId: string }
 
 /** Read a pinned profile at one mirror block. Any unsupported or inconsistent evidence throws. */
-export async function probeHcs14Binding({ accountId, topicId }: Hcs14BindingPin) {
+export async function probeHcs14Binding(
+  { accountId, topicId }: Hcs14BindingPin,
+  { serviceUrl, atBlock }: { serviceUrl?: string; atBlock?: number } = {},
+) {
   const entity = /^0\.0\.[1-9]\d{0,9}$/;
   check(typeof accountId === "string" && entity.test(accountId) &&
     typeof topicId === "string" && entity.test(topicId) && accountId !== topicId, "Invalid testnet account or topic pin");
+  const subject = previewHcs14Identity(serviceUrl);
+  check(atBlock === undefined || (Number.isSafeInteger(atBlock) && atBlock > 0), "Invalid testnet block height");
   const signal = AbortSignal.timeout(12_000);
-  const head = await readMirror(mirror + "/blocks?order=desc&limit=1", signal);
-  check(Array.isArray(head.blocks) && head.blocks.length === 1, "Missing testnet mirror block");
-  const block = record(head.blocks[0]);
+  let block;
+  if (atBlock === undefined) {
+    const head = await readMirror(mirror + "/blocks?order=desc&limit=1", signal);
+    check(Array.isArray(head.blocks) && head.blocks.length === 1, "Missing testnet mirror block");
+    block = record(head.blocks[0]);
+  } else {
+    block = await readMirror(mirror + "/blocks/" + atBlock, signal);
+    check(block.number === atBlock, "Wrong testnet block height");
+  }
   const blockNumber = block.number;
   check(typeof blockNumber === "number" && Number.isSafeInteger(blockNumber) && blockNumber > 0 &&
     typeof block.hash === "string" && /^0x[0-9a-f]{96}$/.test(block.hash), "Invalid mirror block");
@@ -195,10 +205,10 @@ export async function probeHcs14Binding({ accountId, topicId }: Hcs14BindingPin)
   check(Buffer.isBuffer(file) && record(decoded.engine).bytesWritten === compressed.length, "Incomplete compressed file consumption");
   const profileSha256 = sha256(file);
   check(profileSha256 === memo[1], "HCS-1 profile bytes differ from the topic memo digest");
-  const { subjectDid, subjectUaid } = checkProfile(file, accountKey);
+  const { subjectDid, subjectUaid } = checkProfile(file, accountKey, subject);
   return {
     status: "VERIFIED_PROFILE_BINDING" as const, network: "hedera:testnet" as const,
-    uaid: previewHcs14Identity().uaid, accountId, topicId, registryStatus: "NOT_CHECKED" as const,
+    uaid: subject.uaid, accountId, topicId, registryStatus: "NOT_CHECKED" as const,
     evidence: { blockNumber, blockHash: block.hash, blockTimestamp, blockUrl,
       accountUrl, accountMemo, topicUrl, topicMemo: topic.memo as string, topicStateFrom: stateFrom,
       messagesUrl, messages, profileSha256, profileByteLength: file.byteLength, subjectDid, subjectUaid },

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test, { type TestContext } from "node:test";
 import { brotliCompressSync, zstdCompressSync } from "node:zlib";
+import { readAdversaryIdentity, verifyAdversaryIdentityReport } from "../packages/identity/report.ts";
 import { previewHcs14Identity } from "../packages/identity/hcs14.ts";
 import { probeHcs14Binding } from "../packages/identity/hcs14-probe.ts";
 
@@ -50,7 +51,7 @@ function fixture(source = JSON.stringify(profile), codec: "brotli" | "zstd" = "b
 
 function mockMirror(t: TestContext, data: ReturnType<typeof fixture>) {
   const responses = new Map<string, unknown>([
-    [urls[0], data.head], [accountUrl, data.account], [topicUrl, data.topic], [messagesUrl, data.page],
+    [urls[0], data.head], [root + "/blocks/100", data.head.blocks[0]], [accountUrl, data.account], [topicUrl, data.topic], [messagesUrl, data.page],
   ]);
   return t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
     assert.ok(responses.has(url), "unexpected GET " + url);
@@ -194,4 +195,26 @@ test("read failures do not produce a binding", async (t) => {
     assert.equal(fetch.mock.callCount(), 1);
     fetch.mock.restore();
   }
+});
+
+test("a downloaded verified report replays at its recorded height and rejects edited evidence", async t => {
+  const env = { RUNWAY_HCS14_PROFILE_ACCOUNT_ID: pins.accountId, RUNWAY_HCS14_PROFILE_TOPIC_ID: pins.topicId,
+    HEDERA_NETWORK: "testnet", RUNWAY_ADVERSARY_SERVICE_URL: "" };
+  for (const [key, value] of Object.entries(env)) {
+    const previous = process.env[key];
+    process.env[key] = value;
+    t.after(() => { if (previous === undefined) delete process.env[key]; else process.env[key] = previous; });
+  }
+  const data = fixture();
+  const mock = mockMirror(t, data);
+  const report = await readAdversaryIdentity();
+  assert.equal(report.binding.status, "VERIFIED_PROFILE_BINDING");
+  const saved = JSON.parse(JSON.stringify(report));
+  const replay = await verifyAdversaryIdentityReport(saved);
+  assert.deepEqual(replay.binding, report.binding);
+  assert.equal(mock.mock.calls[4].arguments[0], root + "/blocks/100");
+  saved.binding.evidence.subjectDid = "did:key:wrong";
+  await assert.rejects(verifyAdversaryIdentityReport(saved), /did not reproduce/);
+  data.head.blocks[0].number = 101;
+  await assert.rejects(verifyAdversaryIdentityReport(report), /did not reproduce/);
 });
