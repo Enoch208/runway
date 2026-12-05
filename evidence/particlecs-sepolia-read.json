@@ -1,0 +1,22 @@
+{
+  "subject": "Public Bloxchain deployment and third-party control clone on Ethereum Sepolia",
+  "observedAt": "2026-12-05T07:10:25.960Z",
+  "sdkVersion": "2.0.2",
+  "contractsVersion": "2.0.0",
+  "chainId": 11155111,
+  "catalog": "createx-v1.1.0",
+  "blockTag": "finalized",
+  "blockNumber": "12274469",
+  "blockHash": "0x739f528bbf40ab2ebc46b78e9afc664c32022236f83a4854027acb57228b0255",
+  "blockTimestamp": "2026-12-05T06:57:24.000Z",
+  "factory": "0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8",
+  "factoryRuntimeHash": "0x3823949c8494f7ca4fba953bbd199c4c3f2c4284ebf0de5d519857a07c121a8c",
+  "factoryImplementation": "0xcD82b509a099B69e612eBC8c20bBe9f900b17402",
+  "implementationRuntimeHash": "0xbc19cb62a87e3377559bf79e909d8e3e71d6e2621de1df57fe4e4a01e7e9adfd",
+  "publicControlClone": "0xAdbC3a4A3CD29F987e966394048f50b3D1754a94",
+  "factoryIsClone": true,
+  "proxyMatchesImplementation": true,
+  "cloneTimeLockSeconds": "172800",
+  "minTimeLockSeconds": "86400",
+  "maxTimeLockSeconds": "7776000"
+}
