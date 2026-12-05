@@ -29,6 +29,15 @@
       "commit": "aeb5e2e84259ce2003b5b33c52557408f728c74c",
       "block": 12274469,
       "independentBlockReference": "https://sepolia.etherscan.io/block/12274469"
+    },
+    {
+      "kind": "Blocky402 testnet facilitator capabilities",
+      "network": "hedera:testnet",
+      "artifact": "x402-blocky402-testnet.json",
+      "artifactSha256": "58851562271d2fc43842a751e513364f31e371bd8ae0f818e4ce209f230507ff",
+      "commit": "8e448415cb137150177cfe0c287b809056a4aade",
+      "observedAt": "2026-12-05T08:03:46Z",
+      "sourceUrl": "https://api.testnet.blocky402.com/supported"
     }
   ],
   "confirmedDefiTransactions": [],

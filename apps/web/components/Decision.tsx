@@ -45,6 +45,7 @@ export function Decisions({
 }) {
   const [viewId, setViewId] = useState("");
   const source = agents?.bundle.riskSource;
+  const payment = agents?.bundle.riskPayment;
   const selected =
     result.alternatives.find((c) => c.id === viewId) ??
     result.selected ??
@@ -262,6 +263,17 @@ export function Decisions({
                 Finalized Sepolia block {source.approval.blockNumber}
               </a>}
           </div>
+          {payment && <div className="text-sm my-2">
+            <b>x402 risk data</b> · {payment.status === "QUOTED"
+              ? payment.assessment.decision === "WITHIN_CAP" ? "Within cap · read-only" : "Offer declined"
+              : payment.status}
+            {payment.status === "QUOTED" ? <>
+              <p>{payment.assessment.network === "hedera:testnet" && payment.assessment.asset === "0.0.0"
+                ? `${payment.assessment.amount} tinybars` : `${payment.assessment.amount} atomic units · ${payment.assessment.asset}`}
+                {" · "}{payment.assessment.network} · payee {payment.assessment.payTo}</p>
+              <p className="dim">{payment.assessment.reason} Spent 0. The planner used its existing scenarios.</p>
+            </> : <p className="dim">{payment.reason}</p>}
+          </div>}
           {agents.traces.map((t) => (
             <p className="text-sm my-1" key={t.role}>
               <b>{t.role}</b> · {t.status} · {t.summary}

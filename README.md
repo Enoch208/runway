@@ -44,6 +44,12 @@ The [testnet spike guide](docs/HEDERA_SPIKE.md) covers balances, the quote reade
 
 The Adversary can now be discovered through ENSv2 on Sepolia. In the workspace, open **Activity & evidence → Check ENS records** to inspect the configured identity. **Decision explorer → Compare with agents** resolves the records again and verifies the remote role’s signature before applying its response. This checkout has no registered RUNWAY name. A [public Sepolia observation](evidence/ens-sepolia-read.json) and a [signed integration test](tests/discovered-adversary.test.ts) cover the resolver and decision path separately. The [ENS Adversary guide](docs/ENS_ADVERSARY.md) describes configuration and replay.
 
+### x402 risk-data quotes
+
+Open **Activity & evidence → Check payment support** to read Blocky402’s current Hedera testnet capability and fee payer. This works without a wallet or a registered ENS name. For a configured provider, **Decision explorer → Compare with agents** also requests its unpaid HTTP 402 offer and records the Adversary’s price decision. Hedera payments are paused. Each quote records zero spend and contributes no paid scenario. [x402 integration guide](docs/X402.md)
+
+The team-operated resource advertises native testnet HBAR terms at `GET /api/risk/x402/invoice-stress`. Set the seller’s canonical `RUNWAY_X402_PUBLIC_RESOURCE_URL`, `RUNWAY_X402_PAY_TO`, `RUNWAY_X402_PRICE_ATOMIC` and `RUNWAY_X402_ASSET=0.0.0`. On the worker, pin `RUNWAY_X402_RESOURCE_URL`, `RUNWAY_X402_ALLOWED_PAY_TO`, the same asset and `RUNWAY_X402_MAX_PRICE_ATOMIC`. Prices and caps use tinybars. An enabled risk-source governance configuration also requires finalized approval for the paid URL before the request. The worker discards unsolicited HTTP 200 data from a designated paid resource. [Configuration example](.env.example)
+
 ### ParticleCS risk-source policy
 
 **Decision explorer → Compare with agents** also checks the optional risk source. Set `RUNWAY_RISK_SOURCE_URL` on the server to the exact public HTTPS resource the worker may read. Set `RUNWAY_GOVERNANCE_RPC_URL`, `RUNWAY_GOVERNANCE_ACCOUNT` and `RUNWAY_GOVERNANCE_REGISTRY` for a verified Sepolia deployment. Each evaluation requires finalized approval for the full URL before it sends a GET. Revocation, an unverifiable deployment or a stale pack leaves the original simulation available. With an empty source URL the worker skips this integration. [Registry setup and account roles](docs/PARTICLECS.md)

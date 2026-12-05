@@ -1,4 +1,5 @@
 import { discoveredProvider } from "../../../../../packages/agents/discovered-provider.ts";
+import { inspectRiskPayment, sameRiskResource } from "../../../../../packages/agents/x402-risk.ts";
 import { applyRiskSource } from "../../../../../packages/agents/risk-source.ts";
 import { configuredProvider } from "../../../../../packages/agents/provider.ts";
 import { evaluateSimulation } from "../../../../../packages/agents/evaluate.ts";
@@ -35,9 +36,17 @@ export async function POST(request: Request) {
     } catch {
       // Closed budget storage or invalid configuration disables paid calls.
     }
-    const source = await applyRiskSource(input, process.env.RUNWAY_RISK_SOURCE_URL);
-    const analysis = await evaluateSimulation(source.input, provider);
-    const bundle = createBundle(analysis.evaluatedInput, analysis.candidateInputsTinybars, analysis.traces, source.trace);
+    const free = process.env.RUNWAY_RISK_SOURCE_URL;
+    const paid = process.env.RUNWAY_X402_RESOURCE_URL;
+    const source = await applyRiskSource(input, sameRiskResource(free, paid) ? undefined : free);
+    const governance = Boolean(free || process.env.RUNWAY_GOVERNANCE_RPC_URL ||
+      process.env.RUNWAY_GOVERNANCE_REGISTRY || process.env.RUNWAY_GOVERNANCE_ACCOUNT);
+    const analysis = await evaluateSimulation(source.input, provider, () => inspectRiskPayment(source.input, {
+      endpoint: paid, governance, maxPriceAtomic: process.env.RUNWAY_X402_MAX_PRICE_ATOMIC,
+      asset: process.env.RUNWAY_X402_ASSET, payTo: process.env.RUNWAY_X402_ALLOWED_PAY_TO,
+    }));
+    const bundle = createBundle(analysis.evaluatedInput, analysis.candidateInputsTinybars, analysis.traces,
+      source.trace, analysis.riskPayment);
     return Response.json({ ...analysis, bundle }, { headers: { "cache-control": "no-store" } });
   } finally {
     active--;

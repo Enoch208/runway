@@ -11,7 +11,7 @@ import {
   type RiskSourceTrace,
 } from "./risk-pack.ts";
 
-const readFinalizedApproval = async (endpoint: string) => {
+export const readFinalizedApproval = async (endpoint: string) => {
   const { readSourceApproval } = await import("../governance/index.ts");
   return readSourceApproval(endpoint);
 };

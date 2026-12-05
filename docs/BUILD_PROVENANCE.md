@@ -27,6 +27,7 @@ The reference is [Ovrane at the source revision](https://github.com/Enoch208/ovr
 | Role orchestration, app routes and model budget | New RUNWAY integration under `packages/agents`, `apps/api` and `apps/web/app/api`. |
 | ENSv2 discovery, signed Adversary requests and replay | New resolver and read-only Sepolia probe in `packages/identity`, message protocol and checked HTTPS transport in `packages/agents`, Next.js routes, workspace controls and tests. The resolver and signature verification use the same pinned ethers version as the Hedera integration. |
 | ParticleCS governance and supplemental simulation data | New RUNWAY registry, Sepolia reader and checks under `packages/governance`. The source policy, risk pack validation, sample HTTP resource and evidence replay are event-specific additions in `packages/agents`, `apps/web` and `packages/evidence`. |
+| x402 risk-data quotation | New paid resource route, unsigned Adversary quote handling, workspace evidence and tests. The payments package uses the x402 v2 wire format and reads the Blocky402 testnet capability. |
 | Development assistance | AI tooling assisted implementation of the code and tests listed above, integration checks, and documentation. Live model contributions to a treasury decision are tracked independently in the role traces. |
 
 ## Development directions
@@ -46,6 +47,8 @@ The build used the supplied PRD/TRD, its section 23 implementation directive, an
 > Continue without a registered name for now
 
 > open another chat to start the ParticleCS stretch goal per the PRD and TRD, keep Hedera read-only and leave the ENS name for later
+
+> open another chat to start the x402 risk data integration per the PRD and TRD. keep Hedera read-only for now and leave the ENS name for later
 
 The work was divided into a real testnet quote and guarded CLI, a deterministic swap-only planner with replay, and an Ovrane UI port with RUNWAY interactions. The application role instructions are in [the model provider](../packages/agents/provider.ts). Before submitting, the team should complete its record of actual member contributions, any further development prompts, and reused assets. [Submission rules](https://ethglobal.com/events/agenticmarkets/info/details)
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { OrvButton, Card, Chip } from "./orv";
+import { RiskPaymentSupport } from "./RiskPaymentSupport";
 import { AgentIdentity } from "./AgentIdentity";
 import { PageHeader } from "./PageHeader";
 import { displayUnits, type PlannerInput } from "@/lib/treasury";
@@ -150,6 +151,7 @@ export function Evidence({
           </OrvButton>
         </div>
       </Card>
+      <RiskPaymentSupport />
       <AgentIdentity />
       {err && (
         <p className="error" role="alert">

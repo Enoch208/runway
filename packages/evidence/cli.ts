@@ -17,6 +17,9 @@ try {
     if (bundle.riskSource?.status === "APPLIED") {
       console.log("Replayed supplemental invoice stress at recorded Sepolia block", bundle.riskSource.approval.blockNumber);
     }
+    if (bundle.riskPayment?.status === "QUOTED") {
+      console.log("Read-only x402 offer", bundle.riskPayment.assessment.decision, "· spent 0 atomic units");
+    }
     for (const trace of bundle.roleTraces ?? []) {
       if (!trace.ensProof) continue;
       if (trace.role !== "Adversary" || trace.status !== "OK") throw new Error("Unexpected ENS role proof");

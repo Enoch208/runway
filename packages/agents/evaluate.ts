@@ -1,3 +1,4 @@
+import type { ReadOnlyPaymentTrace } from "./x402-evidence.ts";
 import { hashJSON, type RoleTrace } from "../evidence/index.ts";
 import { HORIZON_MS, units, validateInput } from "../domain/index.ts";
 import type { PlannerInput, Scenario } from "../domain/index.ts";
@@ -44,7 +45,11 @@ async function runRole<T>(role: Role, provider: RoleProvider | null, context: ob
   }
 }
 
-export async function evaluateSimulation(input: PlannerInput, provider: RoleProvider | null) {
+export async function evaluateSimulation(
+  input: PlannerInput,
+  provider: RoleProvider | null,
+  inspectRiskPayment?: () => Promise<ReadOnlyPaymentTrace | undefined>,
+) {
   validateInput(input);
   const baseline = planTreasury(input);
   const now = Date.parse(input.observedAt);
@@ -77,6 +82,8 @@ export async function evaluateSimulation(input: PlannerInput, provider: RoleProv
     return { value: sizes, summary: `${reason} · proposed ${sizes.length} swap size(s).` };
   });
   const sizes = proposal.value ?? [];
+  // The Adversary can inspect a price even without model credentials. Only a settled pack could add paid data.
+  const riskPayment = await inspectRiskPayment?.();
   const challenge = await runRole("Adversary", provider, { ...context, strategistAmounts: sizes }, (value) => {
     const { obligationIndex, extraBps, reason } = record(value, ["obligationIndex", "extraBps", "reason"]);
     if (typeof obligationIndex !== "number" || !Number.isSafeInteger(obligationIndex) || obligationIndex < 0 ||
@@ -101,6 +108,7 @@ export async function evaluateSimulation(input: PlannerInput, provider: RoleProv
   return {
     status: traces.every(t => t.status === "OK") ? "AI_EVALUATED" as const : "DEGRADED" as const,
     mode: "SIMULATION" as const, result, traces, evaluatedInput, candidateInputsTinybars: sizes,
+    ...(riskPayment ? {riskPayment} : {}),
     contribution: {
       additionalCandidates: sizes.filter(size => !known.has(size) && evaluated.has(size)).length,
       additionalScenarios: challenge.value ? 1 : 0

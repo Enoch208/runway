@@ -9,22 +9,13 @@ import {
   PaymentRequirementsV2Schema,
 } from "@x402/core/schemas";
 import { z } from "zod";
+import { account, atomic, positiveAtomic } from "./hedera-terms.ts";
 import { canonicalSource } from "../agents/risk-pack.ts";
 
 const network = "hedera:testnet";
 const nativeHbar = "0.0.0";
 const supportedUrl = "https://api.testnet.blocky402.com/supported";
 const maxTimeoutSeconds = 60;
-const maxInt64 = (1n << 63n) - 1n;
-const atomic = z
-  .string()
-  .regex(/^(0|[1-9][0-9]{0,18})$/, { abort: true })
-  .refine((v) => BigInt(v) <= maxInt64);
-const positiveAtomic = atomic.refine((v) => v !== "0");
-const account = z
-  .string()
-  .regex(/^0\.0\.[1-9][0-9]{0,18}$/, { abort: true })
-  .refine((v) => BigInt(v.slice(4)) <= maxInt64);
 const identifier = z
   .string()
   .min(1)

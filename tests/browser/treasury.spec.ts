@@ -139,3 +139,93 @@ test("a governed simulation shows the consumed stress and downloads its replayab
   expect(latest.digest).toBe(denied.digest);
   expect(verifyBundle(latest)).toBe(true);
 });
+
+test("the evidence view reads the x402 fee payer without a wallet and clears stale results", async ({
+  page,
+}) => {
+  let available = true;
+  await page.route("**/api/testnet/x402", (route) =>
+    route.fulfill(
+      available
+        ? {
+            json: {
+              network: "hedera:testnet",
+              scheme: "exact",
+              x402Version: 2,
+              feePayer: "0.0.7162784",
+              observedAt: "2026-12-05T08:03:46Z",
+            },
+          }
+        : { status: 503, json: { error: "unavailable" } },
+    ),
+  );
+  await page.goto("/workspace#evidence");
+  const check = page.getByRole("button", { name: "Check payment support" });
+  await check.click();
+  await expect(
+    page.getByText("Exact payments · fee payer 0.0.7162784"),
+  ).toBeVisible();
+  available = false;
+  await check.click();
+  await expect(
+    page.getByText("Blocky402 testnet support is unavailable."),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Exact payments · fee payer 0.0.7162784"),
+  ).toHaveCount(0);
+});
+
+test("a declined x402 offer stays visible in the operator's replayable evidence", async ({
+  page,
+}) => {
+  await page.route("**/api/evaluate", async (route) => {
+    const { input } = route.request().postDataJSON();
+    const observed = {
+      mode: "READ_ONLY" as const,
+      spentAtomic: "0" as const,
+      observedAt: new Date().toISOString(),
+      status: "QUOTED" as const,
+      endpoint: "https://risk.example/paid",
+      paymentRequiredSha256: "5".repeat(64),
+      policy: { asset: "0.0.0", payTo: "0.0.12345", maxPriceAtomic: "499" },
+      assessment: {
+        decision: "DECLINED" as const,
+        reason: "The exact amount exceeds the per-request cap.",
+        network: "hedera:testnet",
+        asset: "0.0.0",
+        amount: "500",
+        payTo: "0.0.12345",
+        feePayer: "0.0.7162784",
+      },
+    };
+    const analysis = await evaluateSimulation(
+      input,
+      null,
+      async () => observed,
+    );
+    const bundle = createBundle(
+      input,
+      [],
+      analysis.traces,
+      undefined,
+      analysis.riskPayment,
+    );
+    await route.fulfill({ json: { ...analysis, bundle } });
+  });
+  await page.goto("/workspace#decision");
+  await page.getByRole("button", { name: "Compare with agents" }).click();
+  await expect(page.getByText("x402 risk data · Offer declined")).toBeVisible();
+  await expect(
+    page.getByText(/The exact amount exceeds the per-request cap/),
+  ).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Workspace navigation" })
+    .getByRole("link", { name: "Activity & evidence" })
+    .click();
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download evidence" }).click();
+  const file = await (await downloading).path();
+  const bundle = JSON.parse(await readFile(file!, "utf8"));
+  expect(bundle.riskPayment.spentAtomic).toBe("0");
+  expect(verifyBundle(bundle)).toBe(true);
+});
