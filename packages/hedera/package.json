@@ -1,0 +1,13 @@
+{
+  "name": "@runway/hedera",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "swap": "node src/cli.ts"
+  },
+  "dependencies": {
+    "@hashgraph/sdk": "2.81.0",
+    "ethers": "6.17.0"
+  }
+}

@@ -1,0 +1,45 @@
+# Hedera testnet swap spike
+
+**Verified through the quote stage on December 5, 2026.** At testnet block 43,951,172, SaucerSwap V1 quoted 247,696 atomic units of test USDC (0.247696) for 0.1 test HBAR. A call through Hashio at the same block returned the same amount as the mirror node. Both services can use Hedera mirror data. The quote expired after 30 seconds. The run used read-only access and produced zero signatures and zero transactions. The agent-selected swap, reconciliation against a live receipt, and HCS commitments remain open. [Captured response and raw cross-check](../evidence/testnet-quote.json)
+
+## Reproduce the read
+
+Run these commands from the repository root with Node 24 and the workspace dependencies installed.
+
+```sh
+pnpm --filter @runway/hedera swap quote
+node packages/hedera/src/cli.ts quote 1000000
+node --test tests/hedera.test.ts
+```
+
+The default input is 10,000,000 tinybars. A custom positive integer input can be as small as the pool will quote and as large as the spike cap of 0.1 test HBAR. The response includes expected output, minimum output, pool reserves, block number, timestamps and router code hash. The quote module reads these sources afresh and checks the pinned router, factory, pair, token order and reserves at the observed block. The settlement unit is the test token identified below. Its price and redemption value in USD are unverified.
+
+| Entity | Verified testnet ID | Source |
+| --- | --- | --- |
+| SaucerSwap V1 RouterV3 | `0.0.19264` | [Official deployments](https://docs.saucerswap.finance/developers/contracts) |
+| V1 factory | `0.0.9959` | [Official deployments](https://docs.saucerswap.finance/developers/contracts) |
+| WHBAR token | `0.0.15058` (8 decimals) | [Testnet token record](https://testnet.mirrornode.hedera.com/api/v1/tokens/0.0.15058) |
+| Settlement token | `0.0.5449`, symbol USDC, 6 decimals | [Testnet token record](https://testnet.mirrornode.hedera.com/api/v1/tokens/0.0.5449) |
+| WHBAR / test USDC pool | `0.0.2661044` | [Pool directory](https://test-api.saucerswap.finance/pools/3), [mirror contract](https://testnet.mirrornode.hedera.com/api/v1/contracts/0.0.2661044) |
+
+The factory returns the pool's EVM address, `0x87664e55d9606657f049139ff654390a72657667`. The route uses the HTS token addresses derived from their numeric IDs. [SaucerSwap V1 quote documentation](https://docs.saucerswap.finance/developers/v1/swap/swap-quote)
+
+## Operator-only manual execution
+
+Use this path for a separately authorized live spike. It has no browser or API entry point. It requires a dedicated funded testnet account with the settlement token already associated. The wallet must have the input, a 2 HBAR fee allowance and a 1 HBAR reserve. Keep the root `.env` operator-only (`chmod 600 .env`). Set `RUNWAY_HEDERA_ACCOUNT_ID` to the numeric ID, `RUNWAY_HEDERA_PRIVATE_KEY` to its private key and `RUNWAY_HEDERA_KEY_TYPE` to `ed25519` or `ecdsa`. Node takes values from the existing shell in preference to the file. The read-only command requires none of these settings. [Hedera testnet account setup](https://docs.hedera.com/learn/getting-started/create-portal-account)
+
+From the repository root, run a fresh quote. Set `MIN_OUT` to the minimum settlement-token amount in atomic units the operator accepts and choose a unique request ID for this economic action.
+
+```sh
+node packages/hedera/src/cli.ts quote 10000000
+node --env-file=.env packages/hedera/src/cli.ts execute runway-spike-001 10000000 "${MIN_OUT:?supply the accepted floor in atomic units}"
+node --env-file=.env packages/hedera/src/cli.ts reconcile runway-spike-001
+```
+
+The executor reloads the quote, checks the account key, association, gas reserve, fee estimate and balance, then simulates the exact payable router call. It encodes the higher of the operator's floor and the refreshed 1%-slippage floor, keeps the output in the same account, and signs an expiring `swapExactETHForTokens` call. It caps principal at 0.1 HBAR per call and 1 HBAR per account per rolling 24 hours. No token spending approval is needed for this native HBAR input. [SaucerSwap HBAR-to-token reference](https://docs.saucerswap.finance/developers/v1/swap/swap-hbar-for-tokens)
+
+A local SQLite journal holds the original request, SDK transaction ID, input, signing limits and state before broadcast. Keep a single persistent journal and worker for that account. Its default path is `~/.local/state/runway/hedera-testnet.sqlite`. To use a persistent mounted directory, set `RUNWAY_HEDERA_STATE_DIR` before the first operation and retain that same directory for recovery.
+
+If submission or receipt lookup times out, use `reconcile` with the original request ID. `SUBMITTING` means settlement is unknown. `SDK_CONFIRMED` means an SDK receipt arrived while the independent mirror checks are pending. Either state holds the treasury lock. A crash in `PREPARED` can release its reservation after the quote expires because the journal records a separate transition before network submission. Reconciliation checks the exact calldata, input, destination, sender, transfer event, output amount and post-block settlement balance. Balance changes across the full block can include other activity. The transaction-scoped transfer amount is reported separately. Exit code 2 means an existing attempt requires inspection, and exit code 1 indicates a command or preflight error.
+
+The manual path has no decision certificate or HCS publisher. A qualifying automated run also needs a fresh, policy-bound planner decision using the observed treasury and a confirmed decision commitment before signing. Tests cover an offline SDK signature and receipt decoding, bounds, a journal reopened across connections and indexed/missing mock receipts. Live signing and reconciliation still require the authorized end-to-end run.
