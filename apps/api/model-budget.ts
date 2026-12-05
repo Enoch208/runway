@@ -9,7 +9,8 @@ export function reserveModelEvaluation(): boolean {
   const limit = Number(process.env.RUNWAY_MODEL_EVALUATIONS_PER_HOUR ?? 10);
   if (!Number.isInteger(limit) || limit < 1 || limit > 120) return false;
   if (!db) {
-    const dir = resolve(process.env.RUNWAY_STATE_DIR ?? ".runway");
+    // The state directory is created on the persistent runtime volume.
+    const dir = resolve(/* turbopackIgnore: true */ process.env.RUNWAY_STATE_DIR ?? ".runway");
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     const opened = new DatabaseSync(join(dir, "evaluations.sqlite"));
     try {
