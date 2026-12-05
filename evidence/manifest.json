@@ -1,0 +1,20 @@
+{
+  "network": "hedera:testnet",
+  "readOnlyObservations": [
+    {
+      "kind": "SaucerSwap V1 exact-input quote",
+      "artifact": "testnet-quote.json",
+      "artifactSha256": "5a2bb95166c722b2980aaae8454122dc85f12ae266035e4c2689520ba03c0bb3",
+      "commit": "42b8fadbc41d6e944327e097da313f123b2a714c",
+      "block": 43951172,
+      "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43951172"
+    }
+  ],
+  "confirmedDefiTransactions": [],
+  "decisionCommitments": [],
+  "executionCommitments": [],
+  "registeredAgentNames": [],
+  "agentIdentities": [],
+  "settledDataPayments": [],
+  "governedAccountTransactions": []
+}

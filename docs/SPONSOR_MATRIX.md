@@ -1,6 +1,6 @@
 # RUNWAY sponsor evidence
 
-Reviewed December 5, 2026. All three prize tracks are **unqualified** in this checkout. It contains the proposed design. A row is ready for judging when a reviewer can reproduce the behavior and inspect the corresponding live evidence.
+Reviewed December 5, 2026. All three prize tracks are **unqualified** in this checkout. The first build has a live read-only SaucerSwap quote and an editable simulation. A row is ready for judging when a reviewer can reproduce the behavior and inspect the corresponding live evidence.
 
 | Priority and track | What the sponsor asks judges to verify | Evidence RUNWAY needs |
 | --- | --- | --- |
@@ -9,6 +9,13 @@ Reviewed December 5, 2026. All three prize tracks are **unqualified** in this ch
 | Stretch · ParticleCS governed agentic app | Use current public Bloxchain SDK and contracts, official deployment addresses and a governed Account on a supported network. Show one permitted operation and one on-chain rejection in the video. Publish setup, architecture and explorer links. | On Sepolia, demonstrate two actors attempting risk-source registry updates. Record both transaction links and the effect of the authorized update on RUNWAY. Publish root-level `FEEDBACK.md`, send its link and the repository URL through the builder form, and record completion in the submission. |
 
 The [official prize criteria](https://ethglobal.com/events/agenticmarkets/prizes) govern eligibility. The [PRD/TRD](RUNWAY_PRD_TRD.md) sets additional engineering requirements. For example, Hedera awards bonus credit for HCS history, while RUNWAY requires a decision commitment before autonomous execution and a second commitment after reconciliation. Keep live triggers, two model roles, paid x402 data and HCS-14 identity individually traceable. The optional Sepolia Account governs the choice of risk sources. The Hedera treasury has its own signer and policy checks.
+
+## First build evidence
+
+- **Hedera.** The [quote reader](../packages/hedera/src/quote.ts) verifies the pinned router, pool and settlement token on testnet. The simulation and local decision replay are available in the [optimizer](../packages/optimizer/index.ts) and [evidence module](../packages/evidence/index.ts). A submitted, reconciled agent-selected swap, HCS commitments and demo timestamps remain outstanding.
+- **ENSv2.** Registered names, a verified remote role invocation and a hosted discovery demo remain outstanding.
+- **ParticleCS.** The Sepolia risk-source registry, governed Account, both receipts and builder feedback remain outstanding.
+- **Track eligibility.** This build incorporates the owner’s earlier Ovrane UI. Disclose the reuse and confirm the applicable continuity track before selecting prizes. See [build provenance](BUILD_PROVENANCE.md).
 
 ## Comparable hackathon projects
 

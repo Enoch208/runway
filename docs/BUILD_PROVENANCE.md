@@ -1,0 +1,42 @@
+# RUNWAY build provenance
+
+## Existing work
+
+RUNWAY began from the supplied [product and technical specification](RUNWAY_PRD_TRD.md). The initial repository held that specification, a short README and ignore rules. The first local commit also records the [sponsor review](SPONSOR_MATRIX.md). The project owner supplied the specification and directed the implementation and design reuse. The authorship and original development history of that specification have not been independently verified.
+
+The landing page and workspace use the owner's existing Ovrane interface. Ovrane was built for the Builder.io Agent-Native Hackathon before Agentic Markets. The reference checkout was at commit `8414198710c20fc88cc59654f95dffc9ccef17d3`. The owner authorized a 1:1 port with changes to colors, text and optionally images. Treat the UI design and reused assets as pre-event work in any submission. The repository contains project-specific materials from another event and cannot be represented as a fresh Classic build. Continuity eligibility for each desired prize needs confirmation against the selected track. [Event participation rules](https://ethglobal.com/events/agenticmarkets/info/start)
+
+### UI source mapping
+
+The reference is [Ovrane at the source revision](https://github.com/Enoch208/ovrane/tree/8414198710c20fc88cc59654f95dffc9ccef17d3). The following paths identify reusable presentation work separately from RUNWAY’s financial logic.
+
+| Ovrane source | RUNWAY port |
+| --- | --- |
+| `app/components/landing/`, `app/components/orv/`, `app/global.css` | Landing sections, display typography, motion, navigation, glass surfaces and visual tokens in `apps/web/components/landing/`, `apps/web/components/orv/` and `apps/web/app/globals.css`. |
+| `app/components/landing/HeroPreview.tsx` and its data helpers | The preview retains the KPI tiles, chart, donut, table and three-way switch. RUNWAY computes its values in `apps/web/content/hero-data.ts`. |
+| `app/components/layout/`, `app/components/incident/` and `app/components/recovery/` | The rail, header, inspector and plan comparison patterns in `apps/web/components/Workspace.tsx`, `WorkspaceTools.tsx` and `Decision.tsx`. RUNWAY supplies the data, routes and actions. |
+| `public/images/landing/` | Reused atmospheric photography under `apps/web/public/images/landing/`. |
+
+## Work in this repository
+
+| Area | Origin |
+| --- | --- |
+| Landing and workspace presentation in `apps/web` | Existing Ovrane design and implementation adapted to RUNWAY. |
+| Synthetic treasury accounting, swap sizing, stress evaluation, benchmarks and local replay | New implementation for the RUNWAY specification under `packages/domain`, `packages/simulator`, `packages/optimizer`, `packages/evidence` and `benchmarks`. |
+| Hedera quote, deployment checks, restricted CLI, journal and receipt verification | New testnet integration under `packages/hedera`, using the public Hedera SDK, ethers and Hedera mirror API. |
+| Role orchestration, app routes and model budget | New RUNWAY integration under `packages/agents`, `apps/api` and `apps/web/app/api`. |
+| Development assistance | AI tooling assisted implementation of the code and tests listed above, integration checks, and documentation. Live model contributions to a treasury decision are tracked independently in the role traces. |
+
+## Development directions
+
+The build used the supplied PRD/TRD, its section 23 implementation directive, and the following project instructions from the owner:
+
+> yes start building RUNWAY based on the PRD and TRD. start with the Hedera testnet swap, follow the hackathon rules and keep ENS and the ParticleCS stretch goal in scope too.
+
+> like i mean you should copy it 1:1
+
+> but the onely thing to change is color, text and maybe images too
+
+> Keep working with read-only testnet access for now
+
+The work was divided into a real testnet quote and guarded CLI, a deterministic swap-only planner with replay, and an Ovrane UI port with RUNWAY interactions. The application role instructions are in [the model provider](../packages/agents/provider.ts). Before submitting, the team should complete its record of actual member contributions, any further development prompts, and reused assets. [Submission rules](https://ethglobal.com/events/agenticmarkets/info/details)
