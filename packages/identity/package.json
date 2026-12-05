@@ -3,8 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./hcs14": "./hcs14.ts",
+    "./hcs14-probe": "./hcs14-probe.ts"
+  },
   "dependencies": {
+    "@scure/base": "1.2.6",
     "ethers": "6.17.0"
   }
 }

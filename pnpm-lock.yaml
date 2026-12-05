@@ -118,6 +118,9 @@ importers:
 
   packages/identity:
     dependencies:
+      '@scure/base':
+        specifier: 1.2.6
+        version: 1.2.6
       ethers:
         specifier: 6.17.0
         version: 6.17.0
