@@ -1,0 +1,29 @@
+# RUNWAY sponsor evidence
+
+Reviewed December 5, 2026. All three prize tracks are **unqualified** in this checkout. It contains the proposed design. A row is ready for judging when a reviewer can reproduce the behavior and inspect the corresponding live evidence.
+
+| Priority and track | What the sponsor asks judges to verify | Evidence RUNWAY needs |
+| --- | --- | --- |
+| Primary · Hedera Smartest DeFi Agent | The agent chooses and executes a DeFi operation on Hedera. The public repository explains setup, architecture and decision logic. The video shows the choice and action. | Capture the agent's candidates, binding payment deadline, policy checks, confirmed testnet swap and reconciled balance changes. Link the code, test, HashScan transaction and demo timestamp. |
+| Secondary · ENSv2 agent integration | Registered agent names resolve on Sepolia or Mainnet. A working hosted demo uses the records for identity or discovery. | Resolve the Adversary or risk provider, call the returned endpoint and show the effect of changing its record. Link the name, resolver, integration test and hosted interaction. |
+| Stretch · ParticleCS governed agentic app | Use current public Bloxchain SDK and contracts, official deployment addresses and a governed Account on a supported network. Show one permitted operation and one on-chain rejection in the video. Publish setup, architecture and explorer links. | On Sepolia, demonstrate two actors attempting risk-source registry updates. Record both transaction links and the effect of the authorized update on RUNWAY. Publish root-level `FEEDBACK.md`, send its link and the repository URL through the builder form, and record completion in the submission. |
+
+The [official prize criteria](https://ethglobal.com/events/agenticmarkets/prizes) govern eligibility. The [PRD/TRD](RUNWAY_PRD_TRD.md) sets additional engineering requirements. For example, Hedera awards bonus credit for HCS history, while RUNWAY requires a decision commitment before autonomous execution and a second commitment after reconciliation. Keep live triggers, two model roles, paid x402 data and HCS-14 identity individually traceable. The optional Sepolia Account governs the choice of risk sources. The Hedera treasury has its own signer and policy checks.
+
+## Comparable hackathon projects
+
+These earlier projects are references for the demo. Their showcase descriptions are the teams' accounts of their own work.
+
+| Project | What the team demonstrated or described | What a judge should be able to try in RUNWAY |
+| --- | --- | --- |
+| [CounterAgents · Open Agents](https://ethglobal.com/showcase/counteragents-bnrf7) | A multi-agent treasury reads merchant policy from ENS and coordinates bounded swaps. | Leave the portfolio fixed and change the obligation or trade cap. Inspect why holding, swapping or escalating wins against the same stress cases. |
+| [ASM-Endersift · ETHGlobal Mumbai](https://ethglobal.com/showcase/asm-endersift-3w86f) | An agent discovers data providers through ENS records and pays for data on Hedera. | Trace a resolved provider and a settled data purchase to the specific scenario input the planner consumed. |
+| [Branch Zero · ETHOnline 2026](https://ethglobal.com/showcase/branch-zero-iuo33) | A Sepolia governed account gives routine payments and timelocked wires different permissions. | Follow both explorer receipts for a risk-source update, then check which source the Hedera worker actually accepts. |
+
+## Submission rules
+
+- Submit by **Sunday, December 6 at 6 PM WAT**. RUNWAY's internal cutoff is **3 PM WAT**. Select up to three partners and record which gates were met.
+- Classic requires project-specific work to start during the event. If extending earlier work, document its provenance, isolate the event changes and check eligibility for the chosen continuity track. Keep the development commit history.
+- The event requires a human-narrated, 2–4 minute demo at 720p or higher. The team must make meaningful contributions, identify AI-assisted files or assets in the submission and include the project specs, development prompts and planning artifacts used.
+
+Source: [ETHGlobal submission and judging rules](https://ethglobal.com/events/agenticmarkets/info/details).
