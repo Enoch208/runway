@@ -1,0 +1,33 @@
+{
+  "kind": "Third-party HCS-11 agent profile containing an HCS-14 UAID",
+  "network": "hedera:testnet",
+  "observedAt": "2026-12-05T12:54:27.003Z",
+  "sourceExample": "https://hol.org/docs/standards/hcs-14/",
+  "block": 43963038,
+  "blockTimestamp": "1796475263.885070422",
+  "blockUrl": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43963038",
+  "accountId": "0.0.2656337",
+  "accountMemo": "hcs-11:hcs://1/0.0.7123610",
+  "accountUrl": "https://testnet.mirrornode.hedera.com/api/v1/accounts/0.0.2656337?transactions=false&timestamp=1796475263.885070422",
+  "topicId": "0.0.7123610",
+  "topicUrl": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.7123610",
+  "topicMemo": "c82400292ea37c2732604dcdb9262356d1f7ea927f65cc6038de6da87a72308a:brotli:base64",
+  "messagesUrl": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.7123610/messages?order=asc&limit=10&timestamp=lte:1796475263.885070422",
+  "messages": [
+    {
+      "sequence": 1,
+      "consensusTimestamp": "1761331671.565907000",
+      "chunkSha256": "e9227db57a905b6d20f6a73faffddd23cab38148d707fb17682748f93daa1d8f"
+    },
+    {
+      "sequence": 2,
+      "consensusTimestamp": "1761331674.472856000",
+      "chunkSha256": "e9227db57a905b6d20f6a73faffddd23cab38148d707fb17682748f93daa1d8f"
+    }
+  ],
+  "profileSha256": "c82400292ea37c2732604dcdb9262356d1f7ea927f65cc6038de6da87a72308a",
+  "profileByteLength": 430,
+  "displayName": "HCS-10 Demo Agent",
+  "uaid": "uaid:did:8bcjsCorEwqZ7yDiv4fvBY5pERn8XvtzcDD62iKhCV3H_0.0.7123608;uid=0.0.7123607@0.0.2656337;proto=hcs-10;nativeId=hedera:testnet:0.0.2656337",
+  "scope": "Account memo and hash-checked profile contents of a third-party demo agent. DID control and RUNWAY registration were not verified."
+}
