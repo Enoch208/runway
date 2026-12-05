@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo, type ReactNode } from "react";
 import {
   Activity,
   Bot,
@@ -10,12 +10,13 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  PanelRightOpen,
   ShieldCheck,
   Wallet,
   X,
 } from "lucide-react";
 import { OrvaneMark, Card, Chip } from "./orv";
-import { Payments, Policy, Scenarios } from "./Editors";
+import { Payments, Policy, Scenarios, TradeCapEditor } from "./Editors";
 import { Decisions, type AgentEvaluation } from "./Decision";
 import { Evidence, type LogEntry } from "./Evidence";
 import { PageHeader } from "./PageHeader";
@@ -50,11 +51,13 @@ function Metric({
   value,
   sub,
   accent = false,
+  children,
 }: {
   label: string;
   value: string;
   sub: string;
   accent?: boolean;
+  children?: ReactNode;
 }) {
   return (
     <div
@@ -65,6 +68,7 @@ function Metric({
         {value}
       </p>
       <p className={`t-micro mt-1.5 ${accent ? "opacity-90" : "dim"}`}>{sub}</p>
+      {children ? <div className="mt-auto pt-3">{children}</div> : null}
     </div>
   );
 }
@@ -327,8 +331,7 @@ export default function Workspace() {
             aria-expanded={inspect}
             onClick={() => setInspect((v) => !v)}
           >
-            <Bot size={16} />
-            <span>Agent</span>
+            <PanelRightOpen size={16} />
           </button>
         </header>
         <main id="work-content" className="work-main">
@@ -348,7 +351,9 @@ export default function Workspace() {
               <>
                 <header className="flex flex-wrap items-end justify-between gap-4">
                   <div className="flex flex-col gap-3">
-                    <h1 className="t-title-l">Treasury liquidity review</h1>
+                    <h1 className="t-title-l">
+                      Treasury coverage for the next 72 hours
+                    </h1>
                     <div className="flex gap-2">
                       <Chip tone="info" dot>
                         Simulation
@@ -373,7 +378,7 @@ export default function Workspace() {
                 </header>
                 <section
                   aria-label="Treasury impact"
-                  className="grid grid-cols-4 gap-3 max-[1199.98px]:grid-cols-2"
+                  className="treasury-impact grid grid-cols-4 gap-3 max-[1199.98px]:grid-cols-2"
                 >
                   <Metric
                     accent
@@ -390,7 +395,9 @@ export default function Workspace() {
                     label="Trade cap"
                     value={displayUnits(input.policy.maxTradeTinybars, 8)}
                     sub="HBAR per modeled swap"
-                  />
+                  >
+                    <TradeCapEditor input={input} save={save} />
+                  </Metric>
                   <Metric
                     label="Earliest deadline"
                     value={first ? dateLabel(first.dueAt) : "—"}

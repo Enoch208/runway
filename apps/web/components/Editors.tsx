@@ -383,3 +383,79 @@ export function Scenarios({ input, save }: Props) {
     </>
   );
 }
+
+/** The recovery room's inline budget editor, bound to RUNWAY's per-swap input limit. */
+export function TradeCapEditor({ input, save }: Props) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  let atomic: string | null = null;
+  try {
+    atomic = parseAmount(draft, 8);
+  } catch {}
+  if (!editing)
+    return (
+      <button
+        type="button"
+        className="text-[12px] text-primary underline-offset-4 hover:underline"
+        onClick={() => {
+          setDraft(displayUnits(input.policy.maxTradeTinybars, 8, 8, false));
+          setEditing(true);
+        }}
+      >
+        Edit trade cap
+      </button>
+    );
+  return (
+    <form
+      className="flex flex-wrap items-center gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (atomic === null) return;
+        if (
+          save(
+            {
+              ...input,
+              policy: {
+                ...input.policy,
+                maxTradeTinybars: atomic,
+                version: "policy-" + crypto.randomUUID().slice(0, 8),
+              },
+            },
+            "Trade cap saved and alternatives recomputed.",
+          )
+        )
+          setEditing(false);
+      }}
+    >
+      <label htmlFor="quick-cap" className="sr-only">
+        Trade cap (HBAR)
+      </label>
+      <input
+        id="quick-cap"
+        className="tnum h-7 w-20 rounded-md border border-border bg-background px-2 text-[13px]"
+        autoFocus
+        inputMode="decimal"
+        value={draft}
+        aria-invalid={draft !== "" && atomic === null}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setEditing(false);
+        }}
+      />
+      <button
+        type="submit"
+        disabled={atomic === null}
+        className="h-7 cursor-pointer rounded-md bg-primary px-2.5 text-[12px] font-medium text-primary-foreground disabled:opacity-50"
+      >
+        Save
+      </button>
+      <button
+        type="button"
+        className="text-[12px] text-orv-ink-2"
+        onClick={() => setEditing(false)}
+      >
+        Cancel
+      </button>
+    </form>
+  );
+}

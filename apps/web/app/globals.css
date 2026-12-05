@@ -1086,3 +1086,9 @@ input[type="radio"] {
     display: grid;
   }
 }
+
+@media (max-width: 809.98px) {
+  .treasury-impact > :nth-child(3) {
+    min-height: 145px;
+  }
+}
