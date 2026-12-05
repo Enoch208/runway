@@ -474,6 +474,7 @@ export default function Workspace() {
                 key={revision}
                 input={input}
                 localBundle={agents?.bundle ?? null}
+                localPreview={agents?.hcs}
                 events={logs}
               />
             )}

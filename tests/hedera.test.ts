@@ -139,3 +139,49 @@ test('missing mirror receipt cannot trigger resubmission; indexed receipt reconc
     assert.equal(fetch.mock.callCount(),4);
   } finally { journal.db.close(); }
 });
+
+test('execution evidence rechecks a reconciled entry read-only and keeps it unlinked', async t => {
+  const { inspectReconciledExecution } = await import('../packages/hedera/src/execution-observation.ts');
+  const { hashJSON } = await import('../packages/evidence/index.ts');
+  const dir = mkdtempSync(join(tmpdir(), 'runway-hcs-execution-'));
+  const file = join(dir, 'testnet.sqlite');
+  const journal = new Journal(file);
+  t.after(() => { journal.db.close(); rmSync(dir, {recursive: true, force: true}); });
+  journal.reserve(intent);
+  const balance = (100n + BigInt(quote.expectedOutputUnits)).toString();
+  const evidence = { consensusStatus: 'SUCCESS', consensusTimestamp: confirmed.timestamp,
+    blockNumber: confirmed.block_number, actualFeeTinybar: '45000', outputUnits: quote.expectedOutputUnits,
+    tokenBalanceAtEndOfBlock: balance };
+  let liveFee = 45000;
+  const reads = t.mock.method(globalThis, 'fetch', async (url: string, options: RequestInit) => {
+    if (url === MIRROR + '/contracts/call') {
+      const call = JSON.parse(String(options.body));
+      assert.equal(options.method, 'POST');
+      assert.equal(call.to, address(TOKEN));
+      assert.equal(call.block, '0x1e');
+      assert.equal(call.data, '0x70a08231' + recipient.slice(2).padStart(64, '0'));
+      return Response.json({ result: '0x' + BigInt(balance).toString(16).padStart(64, '0') });
+    }
+    assert.equal(options.method, 'GET');
+    if (url === MIRROR + '/accounts/' + account + '?transactions=false')
+      return Response.json({ account, evm_address: recipient });
+    if (url === MIRROR + '/transactions/' + intent.mirrorId)
+      return Response.json({ transactions: [{ nonce:0, scheduled:false, transaction_id:intent.mirrorId,
+        name:'CONTRACTCALL', result:'SUCCESS', charged_tx_fee:liveFee, consensus_timestamp:confirmed.timestamp }] });
+    assert.equal(url, MIRROR + '/contracts/' + ROUTER + '/results/' + confirmed.timestamp);
+    return Response.json(confirmed);
+  });
+  await assert.rejects(inspectReconciledExecution(file, account, intent.requestId), /reconciled journal/);
+  assert.equal(reads.mock.callCount(), 0);
+  journal.transition(intent, 'PREPARED', 'RECONCILED', evidence);
+  const before = journal.get(account, intent.requestId);
+  const found = await inspectReconciledExecution(file, account, intent.requestId);
+  assert.equal(found.status, 'UNLINKED_EXECUTION');
+  assert.equal(found.decisionCommitment, null);
+  assert.equal(found.executionCommitment, null);
+  assert.equal(found.poolCreditUnits, quote.expectedOutputUnits);
+  assert.equal(found.postStateHash, hashJSON(found.postState));
+  liveFee++;
+  await assert.rejects(inspectReconciledExecution(file, account, intent.requestId), /disagree on actualFeeTinybar/);
+  assert.deepEqual(journal.get(account, intent.requestId), before);
+});

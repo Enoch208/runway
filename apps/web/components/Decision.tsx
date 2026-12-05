@@ -8,6 +8,7 @@ import {
   type PlannerInput,
   type PlannerResult,
 } from "@/lib/treasury";
+import type { DecisionCommitmentPreview } from "../../../packages/evidence/hcs.ts";
 import type { LocalBundle, RoleTrace } from "../../../packages/evidence/index.ts";
 
 export interface AgentEvaluation {
@@ -15,6 +16,7 @@ export interface AgentEvaluation {
   result: PlannerResult;
   evaluatedInput: PlannerInput;
   bundle: LocalBundle;
+  hcs?: DecisionCommitmentPreview;
   traces: RoleTrace[];
   contribution: { additionalCandidates: number; additionalScenarios: number };
 }

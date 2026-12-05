@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { applyRiskSource } from "../../packages/agents/risk-source.ts";
 import { evaluateSimulation } from "../../packages/agents/evaluate.ts";
@@ -34,6 +35,9 @@ test("an operator can start a sandbox, restrict it and independently replay its 
   const bundle = JSON.parse(await readFile(path!, "utf8"));
   expect(verifyBundle(bundle)).toBe(true);
   expect(bundle.anchor).toBe("LOCAL_ONLY");
+  const bytes = await readFile(path!);
+  const artifactHash = createHash("sha256").update(bytes).digest("hex");
+  await expect(page.getByText(artifactHash, { exact: true })).toBeVisible();
   expect(bundle.result.decision).toBe("ESCALATE");
   expect(bundle.roleTraces.map((t: {status: string}) => t.status)).toEqual(["UNAVAILABLE", "UNAVAILABLE"]);
 });
@@ -228,4 +232,22 @@ test("a declined x402 offer stays visible in the operator's replayable evidence"
   const bundle = JSON.parse(await readFile(file!, "utf8"));
   expect(bundle.riskPayment.spentAtomic).toBe("0");
   expect(verifyBundle(bundle)).toBe(true);
+});
+
+test("prepare the current decision and download the exact local commitment artifact", async ({ page }) => {
+  await page.goto("/workspace#evidence");
+  await page.getByRole("button", {name: "Prepare decision commitment"}).click();
+  await expect(page.getByText("Decision · Prepared locally")).toBeVisible();
+  await expect(page.getByText("Execution · Unavailable for a simulation")).toBeVisible();
+  const ready = page.waitForEvent("download");
+  await page.getByRole("button", {name: "Download evidence"}).click();
+  const download = await ready;
+  const raw = await readFile((await download.path())!);
+  const hash = createHash("sha256").update(raw).digest("hex");
+  await expect(page.getByText(hash, {exact: true})).toBeVisible();
+  await page.getByText("Inspect proposed HCS message").click();
+  const messageText = await page.locator("details").filter({hasText:"Inspect proposed HCS message"}).locator("code").innerText();
+  expect(messageText).toContain(hash);
+  expect(Buffer.byteLength(messageText)).toBeLessThanOrEqual(1024);
+  expect(verifyBundle(JSON.parse(raw.toString("utf8")))).toBe(true);
 });

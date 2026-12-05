@@ -1,12 +1,13 @@
 import { AccountId, Client, ContractExecuteTransaction, Hbar, PrivateKey, TransactionId } from '@hashgraph/sdk';
-import { getBytes, Interface } from 'ethers';
-import { abi, address, checkFresh, contractCall, MAX_INPUT, MIRROR, mirror, MirrorError, path, POOL_ADDRESS, readTestnetQuote, ROUTER, TOKEN, units } from './quote.ts';
+import { getBytes } from 'ethers';
+import { abi, address, checkFresh, contractCall, MAX_INPUT, mirror, path, readTestnetQuote, ROUTER, TOKEN, units } from './quote.ts';
 import { Journal, type Attempt, type Intent } from './journal.ts';
+import { readSwapOutcome } from './swap-receipt.ts';
+export { verifyTransfer, type ChainResult } from './swap-receipt.ts';
 
 const MAX_FEE = 200_000_000n;
 const GAS_BUFFER = 100_000_000n;
 const GAS_LIMIT = 350000;
-const tokenAbi = new Interface(['function balanceOf(address) view returns (uint256)']);
 
 export function dedicatedAccount() {
   const account = process.env.RUNWAY_HEDERA_ACCOUNT_ID;
@@ -36,59 +37,15 @@ export function preflight(account: string, wallet: Treasury, associations: Assoc
   return { recipient, tokenBalanceBefore: String(token.balance), balanceBeforeTinybar: String(wallet.balance.balance) };
 }
 
-export function verifyTransfer(intent: Intent, result: ChainResult) {
-  if (result.contract_id !== ROUTER || result.to?.toLowerCase() !== address(ROUTER) || String(result.amount) !== intent.inputTinybar ||
-      ![address(intent.account), intent.recipient.toLowerCase()].includes(result.from?.toLowerCase()) ||
-      result.function_parameters?.toLowerCase() !== intent.data.toLowerCase() || result.result !== 'SUCCESS') {
-    throw new Error('Mirror call does not match the saved transaction');
-  }
-  const amounts: bigint[] = abi.decodeFunctionResult('swapExactETHForTokens', result.call_result)[0];
-  let credited = 0n;
-  for (const log of result.logs) {
-    if (log.address.toLowerCase() !== address(TOKEN)) continue;
-    const transfer = abi.parseLog(log);
-    if (transfer?.name === 'Transfer' && transfer.args.from.toLowerCase() === POOL_ADDRESS &&
-        [intent.recipient.toLowerCase(), address(intent.account)].includes(transfer.args.to.toLowerCase())) credited += transfer.args.value;
-  }
-  if (amounts.length !== 2 || amounts[0] !== BigInt(intent.inputTinybar) || credited !== amounts[1] || credited < BigInt(intent.minOut)) {
-    throw new Error('Settlement token transfer does not match the router return and signed floor');
-  }
-  return credited;
-}
-
-export interface ChainResult {
-  contract_id:string; to:string; from:string; amount:number; function_parameters:string; result:string; call_result:string;
-  timestamp:string; block_number:number; logs:{ address:string; data:string; topics:string[] }[];
-}
-
 export async function reconcile(journal: Journal, a: Attempt) {
   if (a.status === 'RECONCILED' || a.status === 'FAILED') return a;
   if (a.status === 'PREPARED') {
     if (Date.now() >= Date.parse(a.quote.expiresAt)) journal.transition(a, 'PREPARED', 'FAILED', { reason: 'Expired before broadcast was armed' });
     return journal.get(a.account, a.requestId)!;
   }
-  try {
-    const txs = await mirror<{transactions: {nonce:number; scheduled:boolean; transaction_id:string; name:string; entity_id:string; result:string; charged_tx_fee:number; consensus_timestamp:string}[]}>('/transactions/' + a.mirrorId);
-    const parent = txs.transactions.find(t => t.transaction_id === a.mirrorId && t.nonce === 0 && !t.scheduled && t.name === 'CONTRACTCALL' && t.result !== 'DUPLICATE_TRANSACTION');
-    if (parent && parent.result !== 'SUCCESS') {
-      journal.transition(a, a.status, 'FAILED', { consensusStatus: parent.result, consensusTimestamp: parent.consensus_timestamp });
-    } else if (parent) {
-      const result = await mirror<ChainResult>('/contracts/' + ROUTER + '/results/' + parent.consensus_timestamp);
-      const credited = verifyTransfer(a, result);
-      if (!Number.isSafeInteger(result.block_number) || result.timestamp !== parent.consensus_timestamp) throw new Error('Missing confirmed block');
-      const balanceData = tokenAbi.encodeFunctionData('balanceOf', [a.recipient]);
-      const rawBalance = await contractCall(address(TOKEN), balanceData, '0x' + result.block_number.toString(16));
-      const postBalance = tokenAbi.decodeFunctionResult('balanceOf', rawBalance)[0] as bigint;
-      journal.transition(a, a.status, 'RECONCILED', {
-        ...a.evidence, consensusStatus: parent.result, consensusTimestamp: result.timestamp, blockNumber: result.block_number,
-        outputUnits: credited.toString(), actualFeeTinybar: String(parent.charged_tx_fee), tokenBalanceAtEndOfBlock: postBalance.toString(),
-        balanceChangeSincePreflight: (postBalance - BigInt(a.tokenBalanceBefore)).toString(),
-        transactionUrl: MIRROR + '/transactions/' + a.mirrorId, explorer: 'https://hashscan.io/testnet/transaction/' + a.mirrorId,
-      });
-    }
-  } catch (err) {
-    if (!(err instanceof MirrorError && err.status === 404)) throw err;
-  }
+  const outcome = await readSwapOutcome(a);
+  if (outcome) journal.transition(a, a.status, outcome.status,
+    outcome.status === 'RECONCILED' ? { ...a.evidence, ...outcome.evidence } : outcome.evidence);
   return journal.get(a.account, a.requestId)!;
 }
 

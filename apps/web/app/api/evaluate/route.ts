@@ -4,6 +4,7 @@ import { applyRiskSource } from "../../../../../packages/agents/risk-source.ts";
 import { configuredProvider } from "../../../../../packages/agents/provider.ts";
 import { evaluateSimulation } from "../../../../../packages/agents/evaluate.ts";
 import { validateInput, type PlannerInput } from "../../../../../packages/domain/index.ts";
+import { previewDecisionCommitment } from "../../../../../packages/evidence/hcs.ts";
 import { createBundle } from "../../../../../packages/evidence/index.ts";
 import { reserveModelEvaluation } from "../../../../api/model-budget.ts";
 import { readSmallJson } from "../../../../api/request.ts";
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
     }));
     const bundle = createBundle(analysis.evaluatedInput, analysis.candidateInputsTinybars, analysis.traces,
       source.trace, analysis.riskPayment);
-    return Response.json({ ...analysis, bundle }, { headers: { "cache-control": "no-store" } });
+    return Response.json({ ...analysis, bundle, hcs: previewDecisionCommitment(bundle) }, { headers: { "cache-control": "no-store" } });
   } finally {
     active--;
   }

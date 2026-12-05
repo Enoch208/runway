@@ -38,6 +38,15 @@
       "commit": "8e448415cb137150177cfe0c287b809056a4aade",
       "observedAt": "2026-12-05T08:03:46Z",
       "sourceUrl": "https://api.testnet.blocky402.com/supported"
+    },
+    {
+      "kind": "Third-party Hedera testnet HCS message lookup",
+      "network": "hedera:testnet",
+      "artifact": "hcs-testnet-mirror-read.json",
+      "artifactSha256": "de619f69f2220031455670c96bfbfc1113771eb0f74f26449dd050beee8caaa8",
+      "commit": "02833dd211038042a38c28635db3a7cd5c8a2469",
+      "observedAt": "2026-12-05T08:38:37.000Z",
+      "sourceUrl": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.7564584/messages/671083"
     }
   ],
   "confirmedDefiTransactions": [],

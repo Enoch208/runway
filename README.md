@@ -44,6 +44,18 @@ The [testnet spike guide](docs/HEDERA_SPIKE.md) covers balances, the quote reade
 
 The Adversary can now be discovered through ENSv2 on Sepolia. In the workspace, open **Activity & evidence → Check ENS records** to inspect the configured identity. **Decision explorer → Compare with agents** resolves the records again and verifies the remote role’s signature before applying its response. This checkout has no registered RUNWAY name. A [public Sepolia observation](evidence/ens-sepolia-read.json) and a [signed integration test](tests/discovered-adversary.test.ts) cover the resolver and decision path separately. The [ENS Adversary guide](docs/ENS_ADVERSARY.md) describes configuration and replay.
 
+### Hedera HCS decision and execution history
+
+Open **Activity & evidence → Prepare decision commitment** to replay the current decision, inspect its proposed HCS message and download the exact bytes named by its SHA-256. Agent evaluations include the same preview. The public sample contains the built-in synthetic treasury. Edited simulations and specialist evaluations are available as local downloads. [Canonical sample](apps/web/public/evidence/36add9c2896e86558d8ae917c1b85efdf7ee324b8dcb62b2bbaf7b0b5c357b3b.json)
+
+```sh
+pnpm hcs prepare apps/web/public/evidence/36add9c2896e86558d8ae917c1b85efdf7ee324b8dcb62b2bbaf7b0b5c357b3b.json .runway/hcs
+```
+
+This stores the canonical artifact locally and prints the proposed single HCS message. With an independently obtained testnet topic and sequence, run `pnpm hcs verify-decision <canonical-file> <topic> <sequence>` to replay the file and compare it with the exact bytes at that position on the mirror. For repeated publications of the same decision, pass all observed sequence numbers. The verifier retains the earliest supplied match and lists the duplicates. A simulation cannot serve as the pre-trade commitment for an execution. A live pair needs a treasury-bound decision anchored before submission, a reconciled swap and a later linked execution record. [HCS guide](docs/HCS.md)
+
+For a previously reconciled spike swap, `pnpm hcs inspect-execution <journal.sqlite> <treasury-account> <request-id>` opens the journal read-only. It checks the original transaction, router call, treasury recipient, settlement-token pool credit, fee and block-end token balance against the testnet mirror. It returns an unlinked execution observation with a post-state hash. An existing spike trade has no recorded pre-trade decision anchor.
+
 ### x402 risk-data quotes
 
 Open **Activity & evidence → Check payment support** to read Blocky402’s current Hedera testnet capability and fee payer. This works without a wallet or a registered ENS name. For a configured provider, **Decision explorer → Compare with agents** also requests its unpaid HTTP 402 offer and records the Adversary’s price decision. Hedera payments are paused. Each quote records zero spend and contributes no paid scenario. [x402 integration guide](docs/X402.md)
