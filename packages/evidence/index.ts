@@ -1,3 +1,4 @@
+import type { AdversaryProof } from "../agents/adversary-protocol.ts";
 import { createHash } from "node:crypto";
 import { ENGINE_VERSION } from "../domain/index.ts";
 import { normalizeProposals, planTreasury } from "../optimizer/index.ts";
@@ -12,6 +13,7 @@ export interface RoleTrace {
   outputHash: string | null;
   latencyMs: number;
   summary: string;
+  ensProof?: AdversaryProof;
 }
 
 export interface LocalBundle {

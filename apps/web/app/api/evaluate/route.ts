@@ -1,3 +1,4 @@
+import { discoveredProvider } from "../../../../../packages/agents/discovered-provider.ts";
 import { configuredProvider } from "../../../../../packages/agents/provider.ts";
 import { evaluateSimulation } from "../../../../../packages/agents/evaluate.ts";
 import { validateInput, type PlannerInput } from "../../../../../packages/domain/index.ts";
@@ -24,7 +25,11 @@ export async function POST(request: Request) {
     }
     let provider = null;
     try {
-      const configured = configuredProvider();
+      const local = configuredProvider();
+      const name = process.env.RUNWAY_ADVERSARY_ENS_NAME;
+      const configured = name
+        ? discoveredProvider({ name, origin: process.env.RUNWAY_ADVERSARY_HTTPS_ORIGIN ?? "" }, local)
+        : local;
       if (configured && reserveModelEvaluation()) provider = configured;
     } catch {
       // Closed budget storage or invalid configuration disables paid calls.

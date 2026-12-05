@@ -74,12 +74,12 @@ test('normalizes the name, resolves the two records at one block, and observes r
   const { state, blockCalls } = fixture(t);
   const first = await resolveAdversary('ADVERSARY.Example.ETH');
   assert.deepEqual(first, { name, endpoint: state.endpoint, signer: '0x52908400098527886E0F7030069857D2E4169EE7',
-    blockNumber: '100', chainId: 11155111 });
+    blockNumber: '100', blockHash: '0x' + '64'.padStart(64, '0'), chainId: 11155111 });
   state.number++;
   state.endpoint = 'https://agent.example.org/v2/challenge';
   state.signer = '0x3333333333333333333333333333333333333333';
   assert.deepEqual(await resolveAdversary(name), {
-    ...first, endpoint: state.endpoint, signer: state.signer, blockNumber: '101',
+    ...first, endpoint: state.endpoint, signer: state.signer, blockNumber: '101', blockHash: '0x' + '65'.padStart(64, '0'),
   });
   assert.deepEqual(blockCalls, [100, 100, 101, 101]);
 });

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { OrvButton, Card, Chip } from "./orv";
+import { AgentIdentity } from "./AgentIdentity";
 import { PageHeader } from "./PageHeader";
 import { displayUnits, type PlannerInput } from "@/lib/treasury";
 import type { LocalBundle } from "../../../packages/evidence/index.ts";
@@ -148,6 +149,7 @@ export function Evidence({
           </OrvButton>
         </div>
       </Card>
+      <AgentIdentity />
       {err && (
         <p className="error" role="alert">
           {err}

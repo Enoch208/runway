@@ -8,19 +8,14 @@ import {
   type PlannerInput,
   type PlannerResult,
 } from "@/lib/treasury";
-import type { LocalBundle } from "../../../packages/evidence/index.ts";
+import type { LocalBundle, RoleTrace } from "../../../packages/evidence/index.ts";
 
 export interface AgentEvaluation {
   status: "DEGRADED" | "AI_EVALUATED";
   result: PlannerResult;
   evaluatedInput: PlannerInput;
   bundle: LocalBundle;
-  traces: {
-    role: string;
-    status: string;
-    model: string | null;
-    summary: string;
-  }[];
+  traces: RoleTrace[];
   contribution: { additionalCandidates: number; additionalScenarios: number };
 }
 
@@ -259,6 +254,7 @@ export function Decisions({
           {agents.traces.map((t) => (
             <p className="text-sm my-1" key={t.role}>
               <b>{t.role}</b> · {t.status} · {t.summary}
+              {t.ensProof && <span className="block dim">Signed by {t.ensProof.challenge.name} · Sepolia block {t.ensProof.challenge.blockNumber}</span>}
             </p>
           ))}
         </section>

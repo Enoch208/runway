@@ -1,0 +1,11 @@
+{
+  "name": "@runway/agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ethers": "6.17.0",
+    "ipaddr.js": "2.5.0",
+    "zod": "4.6.7"
+  }
+}

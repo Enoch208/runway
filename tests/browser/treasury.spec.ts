@@ -48,3 +48,9 @@ test("mobile navigation opens the dated payment editor without horizontal overfl
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBe(0);
 });
+
+test("the evidence view explains unavailable ENS configuration", async ({ page }) => {
+  await page.goto("/workspace#evidence");
+  await page.getByRole("button", { name: "Check ENS records" }).click();
+  await expect(page.getByText("RUNWAY has no agent name configured.")).toBeVisible();
+});

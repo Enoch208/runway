@@ -14,6 +14,13 @@ try {
   } else if (command === "replay" && filename) {
     const bundle = JSON.parse(await readFile(filename, "utf8"));
     verifyBundle(bundle, option);
+    for (const trace of bundle.roleTraces ?? []) {
+      if (!trace.ensProof) continue;
+      if (trace.role !== "Adversary" || trace.status !== "OK") throw new Error("Unexpected ENS role proof");
+      const { verifyProof } = await import("../agents/adversary-protocol.ts");
+      verifyProof(trace.ensProof, trace.inputHash, trace.model, trace.outputHash);
+      console.log("Verified signed Adversary reply against recorded signer", trace.ensProof.signer);
+    }
     console.log(`LOCAL_ONLY SIMULATION replay verified · ${bundle.result.decision} · SHA-256 ${bundle.digest}`);
   } else {
     throw new Error("Usage: cli.ts demo [bundle.json] | plan input.json [bundle.json] | replay bundle.json [expected-sha256]");

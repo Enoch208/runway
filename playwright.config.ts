@@ -13,7 +13,10 @@ export default defineConfig({
   webServer: {
     command: "pnpm --filter @runway/web exec next start --hostname 127.0.0.1 --port 3136",
     url: baseURL,
-    env: { RUNWAY_MODEL: "", RUNWAY_MODEL_API_KEY: "" },
+    env: {
+      RUNWAY_MODEL: "", RUNWAY_MODEL_API_KEY: "",
+      RUNWAY_ADVERSARY_ENS_NAME: "", RUNWAY_ADVERSARY_MESSAGE_KEY: ""
+    },
     timeout: 30_000
   }
 });

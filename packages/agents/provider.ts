@@ -1,7 +1,20 @@
+import type { AdversaryProof } from "./adversary-protocol.ts";
+
+export class DiscoveryError extends Error {
+  code: "CONFIGURATION" | "RESOLUTION" | "ORIGIN" | "TRANSPORT" | "REPLY";
+  httpStatus: number;
+  constructor(code: DiscoveryError["code"], message: string, httpStatus = 503) {
+    super(message);
+    this.code = code;
+    this.httpStatus = httpStatus;
+  }
+}
+
 export type Role = "Strategist" | "Adversary";
 
 export interface ModelReply {
   value: unknown;
+  proof?: AdversaryProof;
   model: string;
 }
 export interface RoleProvider {

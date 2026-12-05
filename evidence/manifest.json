@@ -7,7 +7,18 @@
       "artifactSha256": "5a2bb95166c722b2980aaae8454122dc85f12ae266035e4c2689520ba03c0bb3",
       "commit": "42b8fadbc41d6e944327e097da313f123b2a714c",
       "block": 43951172,
-      "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43951172"
+      "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43951172",
+      "network": "hedera:testnet"
+    },
+    {
+      "kind": "ENSv2 public resolver control",
+      "network": "eip155:11155111",
+      "subject": "ur.integration-tests.eth",
+      "artifact": "ens-sepolia-read.json",
+      "artifactSha256": "c893431ac4773cb9e451ac1d9cc35c4575f014d14daaad1ba881b22402580c15",
+      "commit": "d344c6c95095d6d72f188da8fc598c5bb154522c",
+      "block": 12274465,
+      "independentBlockReference": "https://sepolia.etherscan.io/block/12274465"
     }
   ],
   "confirmedDefiTransactions": [],

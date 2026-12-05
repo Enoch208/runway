@@ -1,6 +1,6 @@
 # RUNWAY sponsor evidence
 
-Reviewed December 5, 2026. All three prize tracks are **unqualified** in this checkout. The first build has a live read-only SaucerSwap quote and an editable simulation. A row is ready for judging when a reviewer can reproduce the behavior and inspect the corresponding live evidence.
+Reviewed December 5, 2026. All three prize tracks are **unqualified** in this checkout. This checkout has a live read-only SaucerSwap quote, an editable simulation and a read-only Sepolia ENSv2 observation. A row is ready for judging when a reviewer can reproduce the behavior and inspect the corresponding live evidence.
 
 | Priority and track | What the sponsor asks judges to verify | Evidence RUNWAY needs |
 | --- | --- | --- |
@@ -13,8 +13,8 @@ The [official prize criteria](https://ethglobal.com/events/agenticmarkets/prizes
 ## First build evidence
 
 - **Hedera.** The [quote reader](../packages/hedera/src/quote.ts) verifies the pinned router, pool and settlement token on testnet. The simulation and local decision replay are available in the [optimizer](../packages/optimizer/index.ts) and [evidence module](../packages/evidence/index.ts). A submitted, reconciled agent-selected swap, HCS commitments and demo timestamps remain outstanding.
-- **ENSv2.** Registered names, a verified remote role invocation and a hosted discovery demo remain outstanding.
-- **ParticleCS.** The Sepolia risk-source registry, governed Account, both receipts and builder feedback remain outstanding.
+- **ENSv2.** The [public Sepolia read](../evidence/ens-sepolia-read.json) confirms ENSv2 resolution for an ENS Labs test name. The [signed Adversary test](../tests/discovered-adversary.test.ts) uses fixtures to exercise record rotation, rejection of a mismatched signer, simulation and certificate replay. The worker and challenge service are implemented. Remaining prize evidence includes a registered RUNWAY name, a signed call to its published service, an on-chain record change reflected in the worker and a hosted demo. [Integration guide](ENS_ADVERSARY.md)
+- **ParticleCS.** After the primary and secondary gates, the planned Sepolia governed Account will control risk-source registry updates. The governed Account, permitted and rejected transaction receipts, worker consumption of the approved source and builder feedback remain outstanding.
 - **Track eligibility.** This build incorporates the owner’s earlier Ovrane UI. Disclose the reuse and confirm the applicable continuity track before selecting prizes. See [build provenance](BUILD_PROVENANCE.md).
 
 ## Comparable hackathon projects

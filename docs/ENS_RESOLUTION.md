@@ -12,10 +12,10 @@ At block **12274465**, the canonical Universal Resolver returned `isENSv2() == t
 import { resolveAdversary } from './packages/identity/index.ts';
 
 const identity = await resolveAdversary(name);
-// Promise<{ name: string, endpoint: string, signer: string, chainId: number, blockNumber: string }>
+// Promise<{ name: string, endpoint: string, signer: string, chainId: number, blockNumber: string, blockHash: string }>
 ```
 
-Set `RUNWAY_ENS_RPC_URL` on the evaluation worker to a trusted HTTPS Sepolia JSON-RPC provider with EIP-1898 block-hash support. The API returns the ENSIP-15 normalized name, serialized HTTPS URL, checksummed ETH address, chain ID `11155111`, and decimal block number. `signer` is the address the name resolves to. Possession of its key is established separately when the caller verifies a signature on the service response. The caller also checks its approved HTTPS origin and the addresses used for the outbound connection. [Name normalization](https://docs.ens.domains/ensip/15/) · [Block-hash calls](https://eips.ethereum.org/EIPS/eip-1898)
+Set `RUNWAY_ENS_RPC_URL` on the evaluation worker to a trusted HTTPS Sepolia JSON-RPC provider with EIP-1898 block-hash support. The API returns the ENSIP-15 normalized name, serialized HTTPS URL, checksummed ETH address, chain ID `11155111`, decimal block number and block hash. `signer` is the address the name resolves to. Possession of its key is established separately when the caller verifies a signature on the service response. The caller also checks its approved HTTPS origin and the addresses used for the outbound connection. [Name normalization](https://docs.ens.domains/ensip/15/) · [Block-hash calls](https://eips.ethereum.org/EIPS/eip-1898)
 
 Each lookup reads the chain ID and latest header, obtains the canonical Universal Resolver proxy from ethers 6.17.0’s Sepolia configuration, and checks its ENSv2 marker. The two record reads share a single ENSIP-23 `resolve(dnsName, multicall([addr(node), text(node, key)]))`. Both the marker check and the resolution use the same block hash with `requireCanonical: true`. The read has a ten-second deadline, accepts blocks less than 120 seconds old with at most twelve seconds of future clock skew, and bypasses HTTP and application caching. An endpoint or signer rotation becomes visible on the next lookup whose head includes it. [Official deployments](https://docs.ens.domains/learn/deployments/) · [Universal Resolver V2](https://docs.ens.domains/ensv2/universal-resolver-v2/) · [ENSIP-23 multicall](https://docs.ens.domains/ensip/23/)
 

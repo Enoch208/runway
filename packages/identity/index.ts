@@ -8,6 +8,7 @@ export interface AdversaryIdentity {
   signer: string;
   chainId: number;
   blockNumber: string;
+  blockHash: string;
 }
 
 function httpsEndpoint(value: string) {
@@ -32,6 +33,6 @@ export async function resolveAdversary(name: string): Promise<AdversaryIdentity>
   if (record.signer === ZeroAddress) throw new Error(`ENS_SIGNER_MISSING: addr(bytes32) is zero for ${record.name}`);
   return {
     name: record.name, endpoint: httpsEndpoint(record.endpoint), signer: record.signer,
-    chainId: record.chainId, blockNumber: record.blockNumber,
+    chainId: record.chainId, blockNumber: record.blockNumber, blockHash: record.blockHash,
   };
 }

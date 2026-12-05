@@ -2,7 +2,7 @@ import { hashJSON, type RoleTrace } from "../evidence/index.ts";
 import { HORIZON_MS, units, validateInput } from "../domain/index.ts";
 import type { PlannerInput, Scenario } from "../domain/index.ts";
 import { planTreasury } from "../optimizer/index.ts";
-import type { Role, RoleProvider } from "./provider.ts";
+import { DiscoveryError, type Role, type RoleProvider } from "./provider.ts";
 
 const traceVersion = "roles-v1";
 function record(value: unknown, keys: string[]): Record<string, unknown> {
@@ -27,8 +27,15 @@ async function runRole<T>(role: Role, provider: RoleProvider | null, context: ob
     trace.outputHash = hashJSON(reply.value);
     const parsed = parse(reply.value);
     Object.assign(trace, { status: "OK", summary: parsed.summary });
+    if (reply.proof) trace.ensProof = reply.proof;
     return { trace, value: parsed.value };
   } catch (err) {
+    if (err instanceof DiscoveryError) {
+      trace.model = null;
+      trace.status = err.code === "REPLY" || err.code === "ORIGIN" ? "INVALID" : "UNAVAILABLE";
+      trace.summary = err.message;
+      return { trace, value: null };
+    }
     if (err instanceof SyntaxError) trace.status = "INVALID";
     trace.summary = trace.status === "INVALID" ? "Discarded invalid role output." : "Role call unavailable.";
     return { trace, value: null };
