@@ -24,6 +24,16 @@ The default input is 10,000,000 tinybars. A custom positive integer input can be
 
 The factory returns the pool's EVM address, `0x87664e55d9606657f049139ff654390a72657667`. The route uses the HTS token addresses derived from their numeric IDs. [SaucerSwap V1 quote documentation](https://docs.saucerswap.finance/developers/v1/swap/swap-quote)
 
+## Inspect a public account
+
+The snapshot command accepts a numeric public account ID and never loads a signer. For example, inspect the SaucerSwap pool contract's account with:
+
+```sh
+node packages/hedera/src/cli.ts snapshot 0.0.2661044
+```
+
+This example is a protocol-owned account. Supply the public ID of the treasury you intend to inspect. The server-side entry point is `readTestnetSnapshot(accountId)` in [snapshot.ts](../packages/hedera/src/snapshot.ts). It anchors the Hashio HBAR balance and mirror HTS token balance to the same testnet block, reporting integer tinybars and six-decimal test USDC atomic units. Each observation includes its source, network and retrieval time. Balance reads older than 30 seconds are marked stale. Account and association lookups return current records without consensus read timestamps, so their freshness is unknown. An unavailable account or balance and an absent token association yield a null balance with a reason.
+
 ## Operator-only manual execution
 
 Use this path for a separately authorized live spike. It has no browser or API entry point. It requires a dedicated funded testnet account with the settlement token already associated. The wallet must have the input, a 2 HBAR fee allowance and a 1 HBAR reserve. Keep the root `.env` operator-only (`chmod 600 .env`). Set `RUNWAY_HEDERA_ACCOUNT_ID` to the numeric ID, `RUNWAY_HEDERA_PRIVATE_KEY` to its private key and `RUNWAY_HEDERA_KEY_TYPE` to `ed25519` or `ecdsa`. Node takes values from the existing shell in preference to the file. The read-only command requires none of these settings. [Hedera testnet account setup](https://docs.hedera.com/learn/getting-started/create-portal-account)

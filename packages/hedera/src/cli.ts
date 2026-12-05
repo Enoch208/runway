@@ -3,6 +3,10 @@ import { readTestnetQuote } from './quote.ts';
 async function run(args: string[]) {
   const [command = 'quote', ...rest] = args;
   if (command === 'quote' && rest.length <= 1) return readTestnetQuote(rest[0]);
+  if (command === 'snapshot' && rest.length === 1) {
+    const { readTestnetSnapshot } = await import('./snapshot.ts');
+    return readTestnetSnapshot(rest[0]);
+  }
   if ((command === 'execute' && rest.length === 3) || (command === 'reconcile' && rest.length === 1)) {
     const { dedicatedAccount, execute, checkRequestId, reconcile } = await import('./execute.ts');
     const { Journal } = await import('./journal.ts');
@@ -16,7 +20,7 @@ async function run(args: string[]) {
       return await reconcile(journal,attempt);
     } finally { journal.db.close(); }
   }
-  throw new Error('Usage: swap quote [inputTinybar] | execute <requestId> <inputTinybar> <minOutputUnits> | reconcile <requestId>');
+  throw new Error('Usage: swap quote [inputTinybar] | snapshot <public-account-id> | execute <requestId> <inputTinybar> <minOutputUnits> | reconcile <requestId>');
 }
 
 try {
