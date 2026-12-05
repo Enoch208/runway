@@ -3,3 +3,9 @@ node_modules/
 .env
 .env.*
 !.env.example
+.next/
+*.tsbuildinfo
+coverage/
+.runway/
+playwright-report/
+test-results/
