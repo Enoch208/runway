@@ -28,8 +28,11 @@ test("two distinct roles can change the search and stress result, and the decisi
   assert.deepEqual(analysis.contribution, { additionalCandidates: 1, additionalScenarios: 1 });
   assert.equal(input.scenarios.length, 2);
   assert.equal(analysis.traces[0].model, "test-version");
-  const bundle = createBundle(analysis.evaluatedInput, analysis.candidateInputsTinybars);
+  const bundle = createBundle(analysis.evaluatedInput, analysis.candidateInputsTinybars, analysis.traces);
   assert.ok(verifyBundle(bundle));
+  const edited = structuredClone(bundle);
+  edited.roleTraces![0].summary = "Changed after evaluation";
+  assert.throws(() => verifyBundle(edited, bundle.digest), /digest mismatch/);
   assert.equal(bundle.result.decision, analysis.result.decision);
   assert.notEqual(bundle.result.baseline.worstShortfall, createBundle(input).result.baseline.worstShortfall);
 });

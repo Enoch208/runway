@@ -3,6 +3,17 @@ import { ENGINE_VERSION } from "../domain/index.ts";
 import { normalizeProposals, planTreasury } from "../optimizer/index.ts";
 import type { PlannerInput, PlannerResult } from "../domain/index.ts";
 
+export interface RoleTrace {
+  role: "Strategist" | "Adversary";
+  status: "OK" | "INVALID" | "UNAVAILABLE";
+  model: string | null;
+  version: string;
+  inputHash: string;
+  outputHash: string | null;
+  latencyMs: number;
+  summary: string;
+}
+
 export interface LocalBundle {
   schema: "runway.simulation.v1";
   mode: "SIMULATION";
@@ -10,6 +21,7 @@ export interface LocalBundle {
   engineVersion: string;
   input: PlannerInput;
   candidateInputsTinybars: string[];
+  roleTraces?: RoleTrace[];
   result: PlannerResult;
   digest: string;
 }
@@ -28,11 +40,12 @@ export function canonicalJSON(value: unknown): string {
 
 export const hashJSON = (value: unknown) => createHash("sha256").update(canonicalJSON(value), "utf8").digest("hex");
 
-export function createBundle(input: PlannerInput, candidateInputsTinybars: string[] = []): LocalBundle {
+export function createBundle(input: PlannerInput, candidateInputsTinybars: string[] = [], roleTraces?: RoleTrace[]): LocalBundle {
   const proposals = normalizeProposals(candidateInputsTinybars);
   const payload = {
     schema: "runway.simulation.v1" as const, mode: "SIMULATION" as const, anchor: "LOCAL_ONLY" as const,
     engineVersion: ENGINE_VERSION, input: structuredClone(input), candidateInputsTinybars: proposals, result: planTreasury(input, proposals),
+    ...(roleTraces ? { roleTraces: structuredClone(roleTraces) } : {}),
   };
   return { ...payload, digest: hashJSON(payload) };
 }
@@ -45,6 +58,6 @@ export function verifyBundle(bundle: LocalBundle, expectedDigest?: string): true
   if (hashJSON(payload) !== digest || (expectedDigest !== undefined && digest !== expectedDigest)) {
     throw new Error("Evidence digest mismatch");
   }
-  if (createBundle(bundle.input, bundle.candidateInputsTinybars).digest !== digest) throw new Error("Decision replay mismatch");
+  if (createBundle(bundle.input, bundle.candidateInputsTinybars, bundle.roleTraces).digest !== digest) throw new Error("Decision replay mismatch");
   return true;
 }

@@ -1,16 +1,10 @@
-import { hashJSON } from "../evidence/index.ts";
+import { hashJSON, type RoleTrace } from "../evidence/index.ts";
 import { HORIZON_MS, units, validateInput } from "../domain/index.ts";
 import type { PlannerInput, Scenario } from "../domain/index.ts";
 import { planTreasury } from "../optimizer/index.ts";
 import type { Role, RoleProvider } from "./provider.ts";
 
 const traceVersion = "roles-v1";
-type Status = "OK" | "INVALID" | "UNAVAILABLE";
-interface Trace {
-  role: Role; status: Status; summary: string; model: string | null;
-  version: string; latencyMs: number; inputHash: string; outputHash: string | null;
-}
-
 function record(value: unknown, keys: string[]): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value) ||
       Object.keys(value).sort().join(",") !== [...keys].sort().join(",")) throw new Error("Invalid response fields");
@@ -18,9 +12,9 @@ function record(value: unknown, keys: string[]): Record<string, unknown> {
 }
 
 async function runRole<T>(role: Role, provider: RoleProvider | null, context: object,
-  parse: (value: unknown) => { value: T; summary: string }): Promise<{ trace: Trace; value: T | null }> {
+  parse: (value: unknown) => { value: T; summary: string }): Promise<{ trace: RoleTrace; value: T | null }> {
   const start = performance.now();
-  const trace: Trace = {
+  const trace: RoleTrace = {
     role, status: "UNAVAILABLE", model: provider?.model ?? null, version: traceVersion,
     summary: "Model unavailable. Using the deterministic scenario set.", latencyMs: 0,
     inputHash: hashJSON(context), outputHash: null

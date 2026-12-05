@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       // Closed budget storage or invalid configuration disables paid calls.
     }
     const analysis = await evaluateSimulation(input, provider);
-    const bundle = createBundle(analysis.evaluatedInput, analysis.candidateInputsTinybars);
+    const bundle = createBundle(analysis.evaluatedInput, analysis.candidateInputsTinybars, analysis.traces);
     return Response.json({ ...analysis, bundle }, { headers: { "cache-control": "no-store" } });
   } finally {
     active--;
