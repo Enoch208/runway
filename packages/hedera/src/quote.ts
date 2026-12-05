@@ -9,7 +9,7 @@ export const WHBAR = '0.0.15058';
 export const TOKEN = '0.0.5449';
 export const POOL = '0.0.2661044';
 export const POOL_ADDRESS = '0x87664e55d9606657f049139ff654390a72657667';
-const ROUTER_CODE_HASH = '679317e7886a5610f67187ab208f70c3476541200fb517d04fd4bbf9f3047fb7';
+export const ROUTER_CODE_HASH = '679317e7886a5610f67187ab208f70c3476541200fb517d04fd4bbf9f3047fb7';
 export const MAX_INPUT = 10_000_000n; // 0.1 test HBAR
 export const QUOTE_TTL = 30_000;
 export const SLIPPAGE_BPS = 100n;
@@ -31,6 +31,14 @@ export function address(id: string) {
 }
 
 export const path = [address(WHBAR), address(TOKEN)];
+export const SWAP_GAS = 350_000;
+export const SWAP_METHOD = 'swapExactETHForTokens';
+
+export function encodeRouterSwap(minOutput: string, recipient: string, expiresAt: string) {
+  const deadlineSeconds = Math.floor(Date.parse(expiresAt) / 1000);
+  const data = abi.encodeFunctionData(SWAP_METHOD, [minOutput, path, recipient, deadlineSeconds]);
+  return { data, deadlineSeconds };
+}
 export function units(raw: string) {
   if (!/^[1-9]\d{0,18}$/.test(raw)) throw new Error('Amount must be a positive integer in atomic units');
   return BigInt(raw);

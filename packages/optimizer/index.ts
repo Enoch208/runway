@@ -33,9 +33,9 @@ export function planTreasury(input: PlannerInput, candidateInputsTinybars: strin
 }
 
 /** Server-built projections of observed testnet balances with an illustrative liability and policy. */
-export function planObservedRehearsal(input: PlannerInput): PlannerResult {
+export function planObservedRehearsal(input: PlannerInput, candidateInputsTinybars: string[] = []): PlannerResult {
   validateInput(input, "TESTNET_REHEARSAL");
-  return search(input, []);
+  return search(input, candidateInputsTinybars);
 }
 
 function search(input: PlannerInput, candidateInputsTinybars: string[]): PlannerResult {

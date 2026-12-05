@@ -1,13 +1,12 @@
 import { AccountId, Client, ContractExecuteTransaction, Hbar, PrivateKey, TransactionId } from '@hashgraph/sdk';
 import { getBytes } from 'ethers';
-import { abi, address, checkFresh, contractCall, MAX_INPUT, mirror, path, readTestnetQuote, ROUTER, TOKEN, units } from './quote.ts';
+import { abi, address, checkFresh, contractCall, encodeRouterSwap, MAX_INPUT, mirror, readTestnetQuote, ROUTER, SWAP_GAS, SWAP_METHOD, TOKEN, units } from './quote.ts';
 import { Journal, type Attempt, type Intent } from './journal.ts';
 import { readSwapOutcome } from './swap-receipt.ts';
 export { verifyTransfer, type ChainResult } from './swap-receipt.ts';
 
 const MAX_FEE = 200_000_000n;
 const GAS_BUFFER = 100_000_000n;
-const GAS_LIMIT = 350000;
 
 export function dedicatedAccount() {
   const account = process.env.RUNWAY_HEDERA_ACCOUNT_ID;
@@ -53,7 +52,7 @@ export function buildSwapTransaction(inputTinybar: string, data: string, txId: T
   return new ContractExecuteTransaction()
     .setContractId(ROUTER)
     .setPayableAmount(Hbar.fromTinybars(inputTinybar))
-    .setGas(GAS_LIMIT)
+    .setGas(SWAP_GAS)
     .setFunctionParameters(getBytes(data))
     .setMaxTransactionFee(Hbar.fromTinybars(MAX_FEE.toString()))
     .setTransactionId(txId)
@@ -83,16 +82,15 @@ export async function execute(journal: Journal, account: string, requestId: stri
     mirror<{ fees: { transaction_type:string; gas:number }[] }>('/network/fees'),
   ]);
   const gasPrice = networkFees.fees.find(fee => fee.transaction_type === 'ContractCall')?.gas;
-  if (!Number.isSafeInteger(gasPrice) || !gasPrice || gasPrice < 0 || BigInt(gasPrice) * BigInt(GAS_LIMIT) > MAX_FEE) {
+  if (!Number.isSafeInteger(gasPrice) || !gasPrice || gasPrice < 0 || BigInt(gasPrice) * BigInt(SWAP_GAS) > MAX_FEE) {
     throw new Error('GAS_RESERVE: estimated gas exceeds spike fee budget');
   }
   const treasury = preflight(account, wallet, association.tokens, key.publicKey.toStringRaw(), input);
   if (BigInt(quote.expectedOutputUnits) < requested) throw new Error('Refreshed quote is below the requested floor');
   const minOut = (BigInt(quote.minOutputUnits) > requested ? BigInt(quote.minOutputUnits) : requested).toString();
-  const deadline = Math.floor(Date.parse(quote.expiresAt) / 1000);
-  const data = abi.encodeFunctionData('swapExactETHForTokens', [minOut,path,treasury.recipient,deadline]);
-  const simulated = await contractCall(address(ROUTER),data,'latest',{ from:treasury.recipient, value:Number(input), gas:GAS_LIMIT });
-  const amounts: bigint[] = abi.decodeFunctionResult('swapExactETHForTokens',simulated)[0];
+  const { data } = encodeRouterSwap(minOut, treasury.recipient, quote.expiresAt);
+  const simulated = await contractCall(address(ROUTER),data,'latest',{ from:treasury.recipient, value:Number(input), gas:SWAP_GAS });
+  const amounts: bigint[] = abi.decodeFunctionResult(SWAP_METHOD,simulated)[0];
   if (amounts.length !== 2 || amounts[0] !== input || amounts[1] < BigInt(minOut)) throw new Error('Swap preflight failed');
   const txId = TransactionId.generate(AccountId.fromString(account));
   const start = txId.validStart!;

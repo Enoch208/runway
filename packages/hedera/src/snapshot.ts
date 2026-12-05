@@ -2,7 +2,7 @@ import { Interface } from 'ethers';
 import { address, contractCall, mirror, MIRROR, MirrorError, QUOTE_TTL, TOKEN } from './quote.ts';
 import { nanoseconds, isoTime, type MirrorBlock } from './block.ts';
 
-const RELAY = 'https://testnet.hashio.io/api';
+export const RELAY = 'https://testnet.hashio.io/api';
 const balanceAbi = new Interface(['function balanceOf(address) view returns (uint256)']);
 const network = 'hedera:testnet' as const;
 type Freshness = 'FRESH' | 'STALE' | 'CLOCK_SKEW' | 'UNKNOWN';
@@ -99,7 +99,7 @@ export async function readTestnetSnapshot(accountId: string) {
   ]);
 
   return {
-    kind:'READ_ONLY_SNAPSHOT' as const, network, accountId, accountStatus,
+    kind:'READ_ONLY_SNAPSHOT' as const, network, accountId, accountStatus, evmAddress,
     accountSource:source(MIRROR + accountPath,null,account.receivedAt,account.reason),
     blockNumber:block?.number ?? null, blockHash:block?.hash ?? null, blockSource:source(MIRROR + headPath,timestamp,head.receivedAt,head.reason),
     native:{ balanceTinybar:native.value, decimals:8, source:source(RELAY,native.value === null ? null : timestamp,native.receivedAt,native.reason) },

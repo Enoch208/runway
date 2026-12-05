@@ -55,14 +55,24 @@ export type TestnetRehearsal = ReadyRehearsal | UnavailableRehearsal;
 const dayMs = 24 * 60 * 60 * 1000;
 const gasTinybars = '200000000'; // Illustrative 2 HBAR fee allowance, denominated in tinybars.
 const poolFeeBps = 30;
-const policy: PlannerInput['policy'] = Object.freeze({
+export const rehearsalPolicy: PlannerInput['policy'] = Object.freeze({
   version: 'testnet-rehearsal-v1', paused: false, maxTradeTinybars: MAX_INPUT.toString(),
   dailyLimitTinybars: '100000000', spentTodayTinybars: '0', minGasTinybars: '100000000',
   minSettlementReserve: '0', maxSlippageBps: Number(SLIPPAGE_BPS), quoteMaxAgeMs: QUOTE_TTL,
   horizonYieldBps: 0, optionalPenaltyBps: 0,
 });
 
-function projection(snapshot: TestnetSnapshot, quote: TestnetQuote, invoice: ReadyRehearsal['invoice'], dueAt: string): PlannerInput {
+export function illustrativeInvoice(snapshot: TestnetSnapshot, quote: TestnetQuote): ReadyRehearsal['invoice'] {
+  // Scale a hypothetical bill to the public account, leaving half the reference quote to raise.
+  const gap = (BigInt(quote.minOutputUnits) + 1n) / 2n;
+  return {
+    classification: 'ILLUSTRATIVE', label: 'Illustrative supplier invoice',
+    amountUnits: (BigInt(snapshot.settlement.balanceUnits!) + gap).toString(),
+    sizing: 'The example adds half the minimum output for 0.1 HBAR to the observed test USDC balance, rounding up to the nearest 0.000001 test USDC.',
+  };
+}
+
+export function projection(snapshot: TestnetSnapshot, quote: TestnetQuote, invoice: ReadyRehearsal['invoice'], dueAt: string, policy = rehearsalPolicy): PlannerInput {
   return {
     mode: 'SIMULATION', observedAt: quote.observedAt,
     provenance: {
@@ -100,7 +110,7 @@ function comparison(plan: PlannerResult, dueAt: string, inHorizon: boolean, rout
   };
 }
 
-function snapshotIssues(snapshot: TestnetSnapshot) {
+export function snapshotIssues(snapshot: TestnetSnapshot) {
   const reasons = new Set<string>();
   if (snapshot.accountStatus !== 'ACTIVE') reasons.add('ACCOUNT_' + snapshot.accountStatus);
   const { native, settlement, blockSource } = snapshot;
@@ -124,7 +134,12 @@ function snapshotIssues(snapshot: TestnetSnapshot) {
 
 const readers = { snapshot: readTestnetSnapshot, quote: readTestnetQuote, output: routerOutputAtBlock };
 
-export async function readTestnetRehearsal(accountId: string, read = readers): Promise<TestnetRehearsal> {
+function quoteFailure(error: unknown) {
+  return error instanceof MirrorError ? 'QUOTE_MIRROR_HTTP_' + error.status :
+    error instanceof Error && ['QUOTE_EXPIRED', 'INSUFFICIENT_LIQUIDITY'].includes(error.message) ? error.message : 'QUOTE_OR_MODEL_UNAVAILABLE';
+}
+
+export async function readRehearsalObservations(accountId: string, read = readers) {
   if (!isTestnetAccountId(accountId)) throw new Error('Use a numeric Hedera testnet account ID.');
   const base = { kind: 'READ_ONLY_REHEARSAL', network: 'hedera:testnet', executionAuthority: false, accountId } as const;
   let snapshot: TestnetSnapshot | null = null;
@@ -151,13 +166,21 @@ export async function readTestnetRehearsal(accountId: string, read = readers): P
     checkFresh(quote.observedAt);
     if (issues.size) return unavailable(issues);
 
-    // Scale a hypothetical bill to the public account, leaving half the reference quote to raise.
-    const gap = (BigInt(quote.minOutputUnits) + 1n) / 2n;
-    const invoice: ReadyRehearsal['invoice'] = {
-      classification: 'ILLUSTRATIVE', label: 'Illustrative supplier invoice',
-      amountUnits: (BigInt(snapshot.settlement.balanceUnits!) + gap).toString(),
-      sizing: 'The example adds half the minimum output for 0.1 HBAR to the observed test USDC balance, rounding up to the nearest 0.000001 test USDC.',
-    };
+    return { ...base, status: 'READY', snapshot, quote } as const;
+  } catch (error) {
+    issues.add(quoteFailure(error));
+    return unavailable(issues);
+  }
+}
+
+export async function readTestnetRehearsal(accountId: string, read = readers): Promise<TestnetRehearsal> {
+  const base = await readRehearsalObservations(accountId, read);
+  if (base.status === 'UNAVAILABLE') return base;
+  const { snapshot, quote } = base;
+  const blockNumber = quote.blockNumber;
+  const unavailable = (reasons: string[]): UnavailableRehearsal => ({ ...base, status: 'UNAVAILABLE', reasons });
+  try {
+    const invoice = illustrativeInvoice(snapshot, quote);
     const observed = Date.parse(quote.observedAt);
     const nextWeekDue = new Date(observed + 7 * dayMs).toISOString();
     const tomorrowDue = new Date(observed + dayMs).toISOString();
@@ -179,15 +202,12 @@ export async function readTestnetRehearsal(accountId: string, read = readers): P
     return {
       ...base, status: 'READY', snapshot, quote, invoice, engineVersion: tomorrow.engineVersion,
       assumptions: {
-        horizonHours: HORIZON_MS / 3_600_000, gasTinybars, poolFeeBps, slippageBps: Number(SLIPPAGE_BPS), policy,
+        horizonHours: HORIZON_MS / 3_600_000, gasTinybars, poolFeeBps, slippageBps: Number(SLIPPAGE_BPS), policy: rehearsalPolicy,
         description: 'Illustrative spending policy and fee allowance. All observed balances are assumed free, with no other invoices, reservations or prior spend.',
       },
       nextWeek: comparison(nextWeek, nextWeekDue, false, null), tomorrow: comparison(tomorrow, tomorrowDue, true, proposedOutput),
     };
   } catch (error) {
-    const reason = error instanceof MirrorError ? 'QUOTE_MIRROR_HTTP_' + error.status :
-      error instanceof Error && ['QUOTE_EXPIRED', 'INSUFFICIENT_LIQUIDITY'].includes(error.message) ? error.message : 'QUOTE_OR_MODEL_UNAVAILABLE';
-    issues.add(reason);
-    return unavailable(issues);
+    return unavailable([quoteFailure(error)]);
   }
 }

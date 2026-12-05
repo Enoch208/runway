@@ -1,12 +1,10 @@
-import { discoveredProvider } from "../../../../../packages/agents/discovered-provider.ts";
 import { inspectRiskPayment, sameRiskResource } from "../../../../../packages/agents/x402-risk.ts";
 import { applyRiskSource } from "../../../../../packages/agents/risk-source.ts";
-import { configuredProvider } from "../../../../../packages/agents/provider.ts";
 import { evaluateSimulation } from "../../../../../packages/agents/evaluate.ts";
 import { validateInput, type PlannerInput } from "../../../../../packages/domain/index.ts";
 import { previewDecisionCommitment } from "../../../../../packages/evidence/hcs.ts";
 import { createBundle } from "../../../../../packages/evidence/index.ts";
-import { reserveModelEvaluation } from "../../../../api/model-budget.ts";
+import { reserveEvaluationProvider } from "../../../../api/evaluation-provider.ts";
 import { readSmallJson } from "../../../../api/request.ts";
 
 export const runtime = "nodejs";
@@ -26,17 +24,7 @@ export async function POST(request: Request) {
     } catch {
       return Response.json({ error: "Supply a valid simulation with up to 12 obligations and 12 stress cases." }, { status: 400 });
     }
-    let provider = null;
-    try {
-      const local = configuredProvider();
-      const name = process.env.RUNWAY_ADVERSARY_ENS_NAME;
-      const configured = name
-        ? discoveredProvider({ name, origin: process.env.RUNWAY_ADVERSARY_HTTPS_ORIGIN ?? "" }, local)
-        : local;
-      if (configured && reserveModelEvaluation()) provider = configured;
-    } catch {
-      // Closed budget storage or invalid configuration disables paid calls.
-    }
+    const { provider } = reserveEvaluationProvider();
     const free = process.env.RUNWAY_RISK_SOURCE_URL;
     const paid = process.env.RUNWAY_X402_RESOURCE_URL;
     const source = await applyRiskSource(input, sameRiskResource(free, paid) ? undefined : free);
