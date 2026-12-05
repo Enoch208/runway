@@ -1,22 +1,12 @@
 import { Interface } from 'ethers';
 import { address, contractCall, mirror, MIRROR, MirrorError, QUOTE_TTL, TOKEN } from './quote.ts';
+import { nanoseconds, isoTime, type MirrorBlock } from './block.ts';
 
 const RELAY = 'https://testnet.hashio.io/api';
 const balanceAbi = new Interface(['function balanceOf(address) view returns (uint256)']);
 const network = 'hedera:testnet' as const;
 type Freshness = 'FRESH' | 'STALE' | 'CLOCK_SKEW' | 'UNKNOWN';
 type AssociationState = 'ASSOCIATED' | 'NOT_ASSOCIATED' | 'UNAVAILABLE';
-
-function nanoseconds(consensus: string | null) {
-  if (!consensus || !/^\d{1,11}\.\d{1,9}$/.test(consensus)) return null;
-  const [seconds, nanos] = consensus.split('.');
-  return BigInt(seconds) * 1_000_000_000n + BigInt(nanos.padEnd(9,'0'));
-}
-
-function isoTime(consensus: string | null) {
-  const nanos = nanoseconds(consensus);
-  return nanos === null ? null : new Date(Number(nanos / 1_000_000n)).toISOString();
-}
 
 function source(url: string, consensus: string | null, receivedAt: string, reason: string | null) {
   const observedAt = isoTime(consensus);
@@ -39,8 +29,7 @@ async function observation<T>(get: () => Promise<T>) {
 }
 
 interface Account { account: string; deleted: boolean; evm_address: string | null; created_timestamp: string }
-interface Block { number: number; timestamp: { to: string } }
-interface Relationship { token_id: string; decimals: number; created_timestamp: string }
+interface Relationship { token_id: string; decimals: number; created_timestamp: string; freeze_status: string; kyc_status: string }
 
 async function nativeAtBlock(account: string, block: string) {
   const response = await fetch(RELAY, {
@@ -55,14 +44,18 @@ async function nativeAtBlock(account: string, block: string) {
   return (weibar / 10_000_000_000n).toString();
 }
 
+export function isTestnetAccountId(value: string | null): value is string {
+  return value !== null && /^0\.0\.[1-9]\d{0,17}$/.test(value);
+}
+
 export async function readTestnetSnapshot(accountId: string) {
-  if (!/^0\.0\.[1-9]\d{0,17}$/.test(accountId)) throw new Error('Use a numeric Hedera testnet account ID, such as 0.0.1234');
+  if (!isTestnetAccountId(accountId)) throw new Error('Use a numeric Hedera testnet account ID, such as 0.0.1234');
   const accountPath = '/accounts/' + accountId + '?transactions=false';
   const headPath = '/blocks?limit=1&order=desc';
   const relationPath = '/accounts/' + accountId + '/tokens?token.id=' + TOKEN;
   const [account, head, relationship] = await Promise.all([
     observation(() => mirror<Account>(accountPath)),
-    observation(() => mirror<{ blocks:Block[] }>(headPath)),
+    observation(() => mirror<{ blocks:MirrorBlock[] }>(headPath)),
     observation(() => mirror<{ tokens:Relationship[]; links:{next:string|null} }>(relationPath)),
   ]);
   const wallet = account.value;
@@ -108,12 +101,12 @@ export async function readTestnetSnapshot(accountId: string) {
   return {
     kind:'READ_ONLY_SNAPSHOT' as const, network, accountId, accountStatus,
     accountSource:source(MIRROR + accountPath,null,account.receivedAt,account.reason),
-    blockNumber:block?.number ?? null, blockSource:source(MIRROR + headPath,timestamp,head.receivedAt,head.reason),
+    blockNumber:block?.number ?? null, blockHash:block?.hash ?? null, blockSource:source(MIRROR + headPath,timestamp,head.receivedAt,head.reason),
     native:{ balanceTinybar:native.value, decimals:8, source:source(RELAY,native.value === null ? null : timestamp,native.receivedAt,native.reason) },
     settlement:{
       tokenId:TOKEN, symbol:'USDC', decimals:6, balanceUnits:settlement.value,
       source:source(MIRROR + '/contracts/call',settlement.value === null ? null : timestamp,settlement.receivedAt,settlement.reason),
-      association, associationCreatedAt,
+      association, associationCreatedAt, freezeStatus:relation?.freeze_status ?? null, kycStatus:relation?.kyc_status ?? null,
       associationSource:source(MIRROR + relationPath,null,relationship.receivedAt,relationship.reason ?? (association === 'UNAVAILABLE' ? 'ASSOCIATION_UNAVAILABLE' : null)),
     },
   };

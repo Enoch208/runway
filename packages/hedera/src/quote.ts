@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Interface } from 'ethers';
+import { isoTime, type MirrorBlock } from './block.ts';
 
 export const MIRROR = 'https://testnet.mirrornode.hedera.com/api/v1';
 export const ROUTER = '0.0.19264';
@@ -11,7 +12,7 @@ export const POOL_ADDRESS = '0x87664e55d9606657f049139ff654390a72657667';
 const ROUTER_CODE_HASH = '679317e7886a5610f67187ab208f70c3476541200fb517d04fd4bbf9f3047fb7';
 export const MAX_INPUT = 10_000_000n; // 0.1 test HBAR
 export const QUOTE_TTL = 30_000;
-const SLIPPAGE_BPS = 100n;
+export const SLIPPAGE_BPS = 100n;
 export const abi = new Interface([
   'function factory() view returns (address)',
   'function whbar() view returns (address)',
@@ -76,16 +77,29 @@ interface Token {
   custom_fees: { fixed_fees: unknown[]; fractional_fees: unknown[] };
 }
 
-export async function readTestnetQuote(inputTinybar = '10000000') {
+export async function routerOutputAtBlock(input: bigint, blockNumber: number) {
+  if (input <= 0n || input > MAX_INPUT) throw new Error('Input outside testnet trade limit');
+  const pin = '0x' + blockNumber.toString(16);
+  const [amounts] = await view(address(ROUTER), 'getAmountsOut', [input, path], pin);
+  if (amounts.length !== 2 || amounts[0] !== input || amounts[1] <= 0n) throw new Error('INSUFFICIENT_LIQUIDITY');
+  return amounts[1] as bigint;
+}
+
+export function minimumTestnetOutput(output: bigint) {
+  return output - output * SLIPPAGE_BPS / 10000n;
+}
+
+export async function readTestnetQuote(inputTinybar = '10000000', pinnedBlock?: MirrorBlock) {
   const input = units(inputTinybar);
   if (input > MAX_INPUT) throw new Error('POLICY_LIMIT: maximum spike trade is 0.1 test HBAR');
-  const [head, router, pool, token] = await Promise.all([
-    mirror<{ blocks: { number: number; hash: string; timestamp: { to: string } }[] }>('/blocks?limit=1&order=desc'),
+  const [block, router, pool, token] = await Promise.all([
+    pinnedBlock ?? mirror<{ blocks: MirrorBlock[] }>('/blocks?limit=1&order=desc').then(head => head.blocks[0]),
     mirror<Contract>('/contracts/' + ROUTER), mirror<Contract>('/contracts/' + POOL), mirror<Token>('/tokens/' + TOKEN),
   ]);
-  const block = head.blocks[0];
-  if (!block || !Number.isSafeInteger(block.number) || !/^\d+\.\d+$/.test(block.timestamp.to)) throw new Error('Missing consensus block');
-  const observedAt = new Date(Number(block.timestamp.to) * 1000).toISOString();
+  const observedAt = isoTime(block?.timestamp?.to ?? null);
+  if (!block || !Number.isSafeInteger(block.number) || block.number < 0 || !/^0x[\da-f]{96}$/i.test(block.hash) || !observedAt) {
+    throw new Error('Missing consensus block');
+  }
   checkFresh(observedAt);
   const pin = '0x' + block.number.toString(16);
   const runtimeHash = createHash('sha256').update(Buffer.from(router.runtime_bytecode.slice(2), 'hex')).digest('hex');
@@ -96,23 +110,21 @@ export async function readTestnetQuote(inputTinybar = '10000000') {
   if (token.token_id !== TOKEN || token.decimals !== '6' || token.symbol !== 'USDC' || token.deleted !== false ||
       token.type !== 'FUNGIBLE_COMMON' || !['UNPAUSED', 'NOT_APPLICABLE'].includes(token.pause_status) ||
       token.custom_fees.fixed_fees.length || token.custom_fees.fractional_fees.length) throw new Error('Unsupported settlement token');
-  const [factory, whbar, pair, token0, token1, reserves, quote] = await Promise.all([
+  const [factory, whbar, pair, token0, token1, reserves, output] = await Promise.all([
     view(router.evm_address, 'factory', [], pin), view(router.evm_address, 'whbar', [], pin),
     view(address(FACTORY), 'getPair', path, pin), view(POOL_ADDRESS, 'token0', [], pin), view(POOL_ADDRESS, 'token1', [], pin),
-    view(POOL_ADDRESS, 'getReserves', [], pin), view(router.evm_address, 'getAmountsOut', [input, path], pin),
+    view(POOL_ADDRESS, 'getReserves', [], pin), routerOutputAtBlock(input, block.number),
   ]);
   if (factory[0].toLowerCase() !== address(FACTORY) || whbar[0].toLowerCase() !== path[0] || pair[0].toLowerCase() !== POOL_ADDRESS ||
       token0[0].toLowerCase() !== path[1] || token1[0].toLowerCase() !== path[0]) throw new Error('Testnet route identity mismatch');
   const [settlementReserve, nativeReserve] = reserves as unknown as [bigint, bigint];
-  const amounts: bigint[] = quote[0];
-  if (amounts.length !== 2 || amounts[0] !== input || amounts[1] <= 0n || nativeReserve <= 0n || settlementReserve <= amounts[1]) {
+  if (nativeReserve <= 0n || settlementReserve <= output) {
     throw new Error('INSUFFICIENT_LIQUIDITY');
   }
-  const output = amounts[1];
   const expectedNoCosts = input * settlementReserve / nativeReserve;
   // Spread includes the published LP fee. Compare the executable quote to this pool's own spot ratio.
   if (output * 10000n < expectedNoCosts * 9900n || output > expectedNoCosts) throw new Error('Quote differs from pool spot by more than 1%');
-  const floor = output - output * SLIPPAGE_BPS / 10000n;
+  const floor = minimumTestnetOutput(output);
   checkFresh(observedAt);
   return {
     kind: 'READ_ONLY_QUOTE' as const, network: 'hedera:testnet' as const, protocol: 'SaucerSwap V1',

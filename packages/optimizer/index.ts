@@ -29,6 +29,16 @@ function rank(a: CandidateResult, b: CandidateResult) {
 
 export function planTreasury(input: PlannerInput, candidateInputsTinybars: string[] = []): PlannerResult {
   validateInput(input);
+  return search(input, candidateInputsTinybars);
+}
+
+/** Server-built projections of observed testnet balances with an illustrative liability and policy. */
+export function planObservedRehearsal(input: PlannerInput): PlannerResult {
+  validateInput(input, "TESTNET_REHEARSAL");
+  return search(input, []);
+}
+
+function search(input: PlannerInput, candidateInputsTinybars: string[]): PlannerResult {
   const proposals = normalizeProposals(candidateInputsTinybars);
   const paths = timelines(input);
   const baseline = evaluateCandidate(input, paths, 0n);

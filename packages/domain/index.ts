@@ -29,7 +29,7 @@ export interface Scenario {
 export interface PlannerInput {
   mode: "SIMULATION";
   observedAt: string;
-  provenance: { source: string; classification: "SYNTHETIC"; seed: number };
+  provenance: { source: string; classification: "SYNTHETIC" | "TESTNET_REHEARSAL"; seed: number };
   hbarTinybars: string;
   settlementFree: string;
   obligations: Obligation[];
@@ -148,13 +148,13 @@ function fields(value: unknown, allowed: string[]) {
   if (unexpected !== undefined) throw new Error("Unexpected simulation field");
 }
 
-export function validateInput(input: PlannerInput) {
+export function validateInput(input: PlannerInput, classification: PlannerInput['provenance']['classification'] = "SYNTHETIC") {
   fields(input, ["mode", "observedAt", "provenance", "hbarTinybars", "settlementFree", "obligations", "quote", "policy", "scenarios"]);
   fields(input.provenance, ["source", "classification", "seed"]);
   fields(input.quote, ["observedAt", "reserveTinybars", "reserveSettlement", "feeBps", "slippageBps", "gasTinybars"]);
   fields(input.policy, ["version", "paused", "maxTradeTinybars", "dailyLimitTinybars", "spentTodayTinybars", "minGasTinybars", "minSettlementReserve", "maxSlippageBps", "quoteMaxAgeMs", "horizonYieldBps", "optionalPenaltyBps"]);
-  if (input.mode !== "SIMULATION" || input.provenance.classification !== "SYNTHETIC") {
-    throw new Error("This planner accepts synthetic simulation inputs only");
+  if (input.mode !== "SIMULATION" || input.provenance.classification !== classification) {
+    throw new Error("Unsupported simulation mode or provenance");
   }
   label(input.provenance.source, "simulation source");
   integer(input.provenance.seed, 0, 0xffffffff, "seed");

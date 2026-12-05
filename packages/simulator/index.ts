@@ -1,11 +1,14 @@
 import { BPS, HORIZON_MS, ceilDiv, max, min } from "../domain/index.ts";
 import type { CandidateResult, Deadline, PlannerInput, Scenario, ScenarioResult } from "../domain/index.ts";
 
-export function quoteSwap(input: PlannerInput, principal: bigint) {
+export function expectedSwapOutput(input: PlannerInput, principal: bigint) {
   const q = input.quote;
   const afterFee = principal * (BPS - BigInt(q.feeBps));
-  const expected = afterFee * BigInt(q.reserveSettlement) / (BigInt(q.reserveTinybars) * BPS + afterFee);
-  return expected * (BPS - BigInt(q.slippageBps)) / BPS;
+  return afterFee * BigInt(q.reserveSettlement) / (BigInt(q.reserveTinybars) * BPS + afterFee);
+}
+
+export function quoteSwap(input: PlannerInput, principal: bigint) {
+  return expectedSwapOutput(input, principal) * (BPS - BigInt(input.quote.slippageBps)) / BPS;
 }
 
 /** Exact inverse of the conservative constant-product quote, rounding the input up. */

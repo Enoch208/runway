@@ -1,0 +1,152 @@
+{
+  "kind": "READ_ONLY_REHEARSAL",
+  "network": "hedera:testnet",
+  "executionAuthority": false,
+  "accountId": "0.0.3923",
+  "status": "READY",
+  "snapshot": {
+    "kind": "READ_ONLY_SNAPSHOT",
+    "network": "hedera:testnet",
+    "accountId": "0.0.3923",
+    "accountStatus": "ACTIVE",
+    "accountSource": {
+      "network": "hedera:testnet",
+      "url": "https://testnet.mirrornode.hedera.com/api/v1/accounts/0.0.3923?transactions=false",
+      "consensusTimestamp": null,
+      "observedAt": null,
+      "receivedAt": "2026-12-05T22:17:08.213Z",
+      "freshness": "UNKNOWN",
+      "reason": null
+    },
+    "blockNumber": 43979561,
+    "blockHash": "0xa3d727cea79fe193d3b516b5765e45b7a4b07ac20b7445c3b2d99195269c0fe503c28bce1564145cfffb8655b585398f",
+    "blockSource": {
+      "network": "hedera:testnet",
+      "url": "https://testnet.mirrornode.hedera.com/api/v1/blocks?limit=1&order=desc",
+      "consensusTimestamp": "1796509024.819721842",
+      "observedAt": "2026-12-05T22:17:04.819Z",
+      "receivedAt": "2026-12-05T22:17:08.213Z",
+      "freshness": "FRESH",
+      "reason": null
+    },
+    "native": {
+      "balanceTinybar": "20563424193441",
+      "decimals": 8,
+      "source": {
+        "network": "hedera:testnet",
+        "url": "https://testnet.hashio.io/api",
+        "consensusTimestamp": "1796509024.819721842",
+        "observedAt": "2026-12-05T22:17:04.819Z",
+        "receivedAt": "2026-12-05T22:17:08.866Z",
+        "freshness": "FRESH",
+        "reason": null
+      }
+    },
+    "settlement": {
+      "tokenId": "0.0.5449",
+      "symbol": "USDC",
+      "decimals": 6,
+      "balanceUnits": "690239562350527",
+      "source": {
+        "network": "hedera:testnet",
+        "url": "https://testnet.mirrornode.hedera.com/api/v1/contracts/call",
+        "consensusTimestamp": "1796509024.819721842",
+        "observedAt": "2026-12-05T22:17:04.819Z",
+        "receivedAt": "2026-12-05T22:17:08.487Z",
+        "freshness": "FRESH",
+        "reason": null
+      },
+      "association": "ASSOCIATED",
+      "associationCreatedAt": "2024-02-01T20:46:24.648Z",
+      "freezeStatus": "NOT_APPLICABLE",
+      "kycStatus": "NOT_APPLICABLE",
+      "associationSource": {
+        "network": "hedera:testnet",
+        "url": "https://testnet.mirrornode.hedera.com/api/v1/accounts/0.0.3923/tokens?token.id=0.0.5449",
+        "consensusTimestamp": null,
+        "observedAt": null,
+        "receivedAt": "2026-12-05T22:17:08.212Z",
+        "freshness": "UNKNOWN",
+        "reason": null
+      }
+    }
+  },
+  "quote": {
+    "kind": "READ_ONLY_QUOTE",
+    "network": "hedera:testnet",
+    "protocol": "SaucerSwap V1",
+    "inputTinybar": "10000000",
+    "expectedOutputUnits": "244720",
+    "minOutputUnits": "242273",
+    "tokenId": "0.0.5449",
+    "tokenSymbol": "USDC",
+    "tokenDecimals": 6,
+    "whbarId": "0.0.15058",
+    "routerId": "0.0.19264",
+    "routerRuntimeSha256": "679317e7886a5610f67187ab208f70c3476541200fb517d04fd4bbf9f3047fb7",
+    "factoryId": "0.0.9959",
+    "poolId": "0.0.2661044",
+    "poolEvmAddress": "0x87664e55d9606657f049139ff654390a72657667",
+    "poolReserveTinybar": "13007835169062",
+    "poolReserveTokenUnits": "319286757324",
+    "blockNumber": 43979561,
+    "blockHash": "0xa3d727cea79fe193d3b516b5765e45b7a4b07ac20b7445c3b2d99195269c0fe503c28bce1564145cfffb8655b585398f",
+    "observedAt": "2026-12-05T22:17:04.819Z",
+    "receivedAt": "2026-12-05T22:17:09.806Z",
+    "expiresAt": "2026-12-05T22:17:34.819Z",
+    "sourceUrl": "https://testnet.mirrornode.hedera.com/api/v1/contracts/call"
+  },
+  "invoice": {
+    "classification": "ILLUSTRATIVE",
+    "label": "Illustrative supplier invoice",
+    "amountUnits": "690239562471664",
+    "sizing": "The example adds half the minimum output for 0.1 HBAR to the observed test USDC balance, rounding up to the nearest 0.000001 test USDC."
+  },
+  "engineVersion": "swap-planner-v1",
+  "assumptions": {
+    "horizonHours": 72,
+    "gasTinybars": "200000000",
+    "poolFeeBps": 30,
+    "slippageBps": 100,
+    "policy": {
+      "version": "testnet-rehearsal-v1",
+      "paused": false,
+      "maxTradeTinybars": "10000000",
+      "dailyLimitTinybars": "100000000",
+      "spentTodayTinybars": "0",
+      "minGasTinybars": "100000000",
+      "minSettlementReserve": "0",
+      "maxSlippageBps": 100,
+      "quoteMaxAgeMs": 30000,
+      "horizonYieldBps": 0,
+      "optionalPenaltyBps": 0
+    },
+    "description": "Illustrative spending policy and fee allowance. All observed balances are assumed free, with no other invoices, reservations or prior spend."
+  },
+  "nextWeek": {
+    "dueAt": "2026-12-12T22:17:04.819Z",
+    "decision": "NOOP",
+    "reason": "The invoice is due after the 72-hour planning horizon. There is no payment to fund inside this window.",
+    "reasonCodes": [
+      "OUTSIDE_HORIZON"
+    ],
+    "baselineShortfallUnits": "0",
+    "inputTinybars": "0",
+    "modeledMinOutputUnits": "0",
+    "minOutputUnits": "0",
+    "routerExpectedOutputUnits": null
+  },
+  "tomorrow": {
+    "dueAt": "2026-12-06T22:17:04.819Z",
+    "decision": "SWAP",
+    "reason": "This swap meets all mandatory deadlines at the lowest modeled cost among the evaluated sizes.",
+    "reasonCodes": [
+      "OBLIGATION_SHORTFALL"
+    ],
+    "baselineShortfallUnits": "121137",
+    "inputTinybars": "5000025",
+    "modeledMinOutputUnits": "121137",
+    "minOutputUnits": "121138",
+    "routerExpectedOutputUnits": "122361"
+  }
+}
