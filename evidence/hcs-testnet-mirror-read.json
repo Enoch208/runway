@@ -1,0 +1,13 @@
+{
+  "kind": "Third-party Hedera testnet HCS message lookup",
+  "network": "hedera:testnet",
+  "observedAt": "2026-12-05T08:38:37.000Z",
+  "byTimestamp": "https://testnet.mirrornode.hedera.com/api/v1/topics/messages/1796459868.035219796",
+  "bySequence": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.7564584/messages/671083",
+  "topicId": "0.0.7564584",
+  "sequenceNumber": "671083",
+  "consensusTimestamp": "1796459868.035219796",
+  "byteLength": 211,
+  "messageSha256": "0336d03828978adceb2817ee06a76fbabd72f27eb52a23e6b02c6df383d38270",
+  "interpretation": "Both public GETs returned the same message. This is a third-party mirror lookup control. It establishes no RUNWAY decision, execution, or topic ownership."
+}
