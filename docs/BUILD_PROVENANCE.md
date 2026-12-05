@@ -15,7 +15,7 @@ The reference is [Ovrane at the source revision](https://github.com/Enoch208/ovr
 | `app/components/landing/`, `app/components/orv/`, `app/global.css` | Landing sections, display typography, motion, navigation, glass surfaces and visual tokens in `apps/web/components/landing/`, `apps/web/components/orv/` and `apps/web/app/globals.css`. |
 | `app/components/landing/HeroPreview.tsx` and its data helpers | The preview retains the KPI tiles, chart, donut, table and three-way switch. RUNWAY computes its values in `apps/web/content/hero-data.ts`. |
 | `app/components/layout/`, `app/components/incident/` and `app/components/recovery/` | The rail, header, inspector and plan comparison patterns in `apps/web/components/Workspace.tsx`, `WorkspaceTools.tsx` and `Decision.tsx`. RUNWAY supplies the data, routes and actions. |
-| `public/images/landing/` | Reused atmospheric photography under `apps/web/public/images/landing/`. |
+| `public/images/landing/` | Eight reused atmospheric WebP images under `apps/web/public/images/landing/`. |
 
 ## Work in this repository
 
@@ -40,3 +40,9 @@ The build used the supplied PRD/TRD, its section 23 implementation directive, an
 > Keep working with read-only testnet access for now
 
 The work was divided into a real testnet quote and guarded CLI, a deterministic swap-only planner with replay, and an Ovrane UI port with RUNWAY interactions. The application role instructions are in [the model provider](../packages/agents/provider.ts). Before submitting, the team should complete its record of actual member contributions, any further development prompts, and reused assets. [Submission rules](https://ethglobal.com/events/agenticmarkets/info/details)
+
+## Story image
+
+The replacement [story image](../apps/web/public/runway.webp) is an ImageGen asset exported to WebP at 1600 pixels wide. The generation prompt was:
+
+> Use case: photorealistic-natural. Editorial aerial photograph for a wide, short dashboard banner. A small single commercial airplane, seen perfectly overhead on a broad dark graphite airport runway, positioned in the right third and aligned diagonally bottom-left to top-right. Sharp white runway threshold stripes, precise warm amber taxiway lines, small amber floodlights, dense tactile charcoal asphalt at blue hour; aviation photography with subdued slate tones and vivid orange paint highlights. The left half is clean deep near-black tarmac with only soft asphalt grain, reserved for white HTML type. Moody cinematic light, high-end architecture photographic composition, 3:1 panoramic landscape frame. No text, logos, numbers, titles, graphic overlay or watermark.
