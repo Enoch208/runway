@@ -1,0 +1,84 @@
+{
+  "subject": "Blocky402 testnet facilitator capabilities and published Hedera asset mapping",
+  "supported": {
+    "method": "GET",
+    "url": "https://api.testnet.blocky402.com/supported",
+    "httpStatus": 200,
+    "serverDate": "2026-12-05T08:03:46Z",
+    "contentType": "application/json; charset=utf-8",
+    "bodyBytes": 665,
+    "sha256": "3d26bdc78e444209921cc028d178607374b762197405a16fc7f804b659a2363d",
+    "response": {
+      "kinds": [
+        {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:80002"
+        },
+        {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+          "extra": {
+            "feePayer": "7B6Q2MvcJvNcy1A13wHmAzmmdo3L8DVriaXML7bvkojm",
+            "transactionVersions": [
+              0
+            ]
+          }
+        },
+        {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "hedera:testnet",
+          "extra": {
+            "feePayer": "0.0.7162784",
+            "assetTransferMethods": [
+              "cryptoTransfer",
+              "transferExecutor"
+            ],
+            "executors": [
+              "0.0.11141171",
+              "0.0.11223704",
+              "0.0.11426068",
+              "0.0.11712913"
+            ]
+          }
+        }
+      ],
+      "extensions": [
+        "bazaar"
+      ],
+      "signers": {
+        "eip155:*": [
+          "0xDCF7D72C2eE049DE4269ac6AAf925F33efdA18de"
+        ],
+        "solana:*": [
+          "7B6Q2MvcJvNcy1A13wHmAzmmdo3L8DVriaXML7bvkojm"
+        ],
+        "hedera:*": [
+          "0.0.7162784"
+        ]
+      }
+    }
+  },
+  "assetDocumentation": {
+    "method": "GET",
+    "url": "https://blocky402.com/docs/networks/",
+    "httpStatus": 200,
+    "serverDate": "2026-12-05T08:04:50Z",
+    "contentType": "text/html; charset=utf-8",
+    "bodyBytes": 30967,
+    "sha256": "0eaa00fa2ef512b2024c3ad2a308afb6fb194801eca4dd9f4a66f1b8edca1455",
+    "supportedAssetsExcerpt": "HBAR (native, asset id 0.0.0)"
+  },
+  "interpretation": {
+    "network": "hedera:testnet",
+    "scheme": "exact",
+    "feePayer": "0.0.7162784",
+    "asset": "0.0.0",
+    "symbol": "HBAR",
+    "atomicUnit": "tinybar",
+    "assetEvidence": "The facilitator response advertises the network, scheme, signer and transfer methods. Its network guide documents the native HBAR asset ID. The response does not enumerate assets.",
+    "paymentStatus": "Read-only capability discovery. No payment attempt, settlement, resource consumption or configured RUNWAY payee was observed."
+  }
+}
