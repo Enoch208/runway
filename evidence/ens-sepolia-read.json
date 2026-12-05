@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-12-05T06:56:45.914Z",
+  "subject": "ENS public integration test name",
+  "name": "ur.integration-tests.eth",
+  "chainId": 11155111,
+  "blockNumber": "12274465",
+  "blockHash": "0x2f262ed359329450247cb3a7176a6639f732910f1e453aa4046c794e2cd4cfd7",
+  "blockTimestamp": "2026-12-05T06:56:36.000Z",
+  "universalResolver": "0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe",
+  "isENSv2": true,
+  "resolver": "0x2Bb00420fc75aDf5A68F3d657348e01bA2fc708e",
+  "ethereumAddress": "0x2222222222222222222222222222222222222222",
+  "endpointRecord": "agent-endpoint[runway-adversary]",
+  "endpointPresent": false
+}
