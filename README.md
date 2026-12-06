@@ -2,15 +2,19 @@
 
 **How much HBAR should a treasury sell today to cover tomorrow’s USDC bill?** RUNWAY compares holding with several swap sizes over a 72-hour payment schedule. A Strategist proposes alternatives, an Adversary challenges the assumptions, and the operator can approve the exact trade that covers the bill at the lowest modeled cost among the plans tested.
 
-[![RUNWAY demo cover. Click to watch the recorded treasury decision and Hedera testnet swap.](docs/media/runway-cover.jpg)](docs/media/runway-demo.mp4)
+[![RUNWAY demo cover. Download the full treasury decision and Hedera testnet swap recording.](docs/media/runway-cover.jpg)](docs/media/runway-demo.mp4?raw=true)
 
-**[Watch the narrated demo · 2 min 5 sec](docs/media/runway-demo.mp4)** · **[Try the workspace](https://runway-treasury.vercel.app/)** · **[Replay the decision](https://runway-treasury.vercel.app/workspace#settled)** · **[Inspect the swap on HashScan](https://hashscan.io/testnet/transaction/0.0.11758747-1796565267-672140911)**
+**[Download the narrated demo · MP4 · 2 min 5 sec](docs/media/runway-demo.mp4?raw=true)** · **[Try the workspace](https://runway-treasury.vercel.app/)** · **[Replay the decision](https://runway-treasury.vercel.app/workspace#settled)** · **[Inspect the swap on HashScan](https://hashscan.io/testnet/transaction/0.0.11758747-1796565267-672140911)**
 
 Built for ETHGlobal Agentic Markets, targeting Hedera’s **Smartest DeFi Agent** prize. The demo uses an illustrative invoice and an actual SaucerSwap V1 trade on Hedera testnet. Its proceeds went back to the treasury to fund the bill. [Prize criteria](https://ethglobal.com/events/agenticmarkets/prizes) · [Build provenance](docs/BUILD_PROVENANCE.md)
 
 [Recorded decision](#the-recorded-decision) · [Try two deadlines](#try-two-deadlines) · [Architecture](#architecture) · [Decision logic](#how-the-agents-choose) · [Approval and execution](#approval-and-execution) · [Verify the evidence](#verify-the-evidence) · [Benchmark](#how-the-planner-performed) · [Partner integrations](#partner-integrations) · [Local setup](#run-locally)
 
 ## The recorded decision
+
+[![Twelve-second preview of the actual agent decision, operator approval, USDC credit and HCS messages](docs/media/runway-preview.gif)](docs/media/runway-demo.mp4?raw=true)
+
+*Four moments from the recording. The full MP4 above includes the operator’s narration and captions.*
 
 On December 6, treasury `0.0.11758747` held **998.37455211 test HBAR and zero test USDC**. The operator entered a **0.12 test USDC** invoice due December 7 at 11:00 UTC and limited the trade principal to **0.1 test HBAR**. Selling the maximum would raise cash the treasury had no immediate use for. Holding would leave the invoice unfunded.
 
@@ -26,7 +30,7 @@ On December 6, treasury `0.0.11758747` held **998.37455211 test HBAR and zero te
 | --- | --- |
 | [![RUNWAY showing the baseline, agent challenge and revised swap size](docs/media/agent-decision.png)](https://runway-treasury.vercel.app/workspace#settled) | [![RUNWAY showing the approved spend, minimum receive and maximum debit](docs/media/operator-approval.png)](https://runway-treasury.vercel.app/workspace#settled/approval) |
 
-**Follow the recording.** Around 0:20 the workspace shows the bill, 0:40 shows the second-invoice challenge, 1:10 shows approval, 1:30 shows the USDC transfer, and 1:50 shows the two Hedera Consensus Service (HCS) messages. All five views are available for inspection without a wallet. [Video](docs/media/runway-demo.mp4) · [Recorded approval](https://runway-treasury.vercel.app/workspace#settled/approval) · [USDC transfer](https://hashscan.io/testnet/transaction/1796565281.759587107) · [HCS messages](https://hashscan.io/testnet/topic/0.0.11763100/messages)
+**Follow the recording.** Around 0:20 the workspace shows the bill, 0:40 shows the second-invoice challenge, 1:10 shows approval, 1:30 shows the USDC transfer, and 1:50 shows the two Hedera Consensus Service (HCS) messages. All five views are available for inspection without a wallet. [Video](docs/media/runway-demo.mp4?raw=true) · [Recorded approval](https://runway-treasury.vercel.app/workspace#settled/approval) · [USDC transfer](https://hashscan.io/testnet/transaction/1796565281.759587107) · [HCS messages](https://hashscan.io/testnet/topic/0.0.11763100/messages)
 
 ## Try two deadlines
 
