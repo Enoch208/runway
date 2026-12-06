@@ -53,7 +53,7 @@ export interface UnavailableRehearsal extends RehearsalBase {
 export type TestnetRehearsal = ReadyRehearsal | UnavailableRehearsal;
 
 const dayMs = 24 * 60 * 60 * 1000;
-const gasTinybars = '200000000'; // Illustrative 2 HBAR fee allowance, denominated in tinybars.
+export const REHEARSAL_MAX_FEE_TINYBARS = '200000000'; // Illustrative 2 HBAR fee allowance, denominated in tinybars.
 const poolFeeBps = 30;
 export const rehearsalPolicy: PlannerInput['policy'] = Object.freeze({
   version: 'testnet-rehearsal-v1', paused: false, maxTradeTinybars: MAX_INPUT.toString(),
@@ -82,7 +82,7 @@ export function projection(snapshot: TestnetSnapshot, quote: TestnetQuote, invoi
     hbarTinybars: snapshot.native.balanceTinybar!, settlementFree: snapshot.settlement.balanceUnits!,
     quote: {
       observedAt: quote.observedAt, reserveTinybars: quote.poolReserveTinybar, reserveSettlement: quote.poolReserveTokenUnits,
-      feeBps: poolFeeBps, slippageBps: Number(SLIPPAGE_BPS), gasTinybars,
+      feeBps: poolFeeBps, slippageBps: Number(SLIPPAGE_BPS), gasTinybars: REHEARSAL_MAX_FEE_TINYBARS,
     },
     policy, obligations: [{ id: 'invoice', label: invoice.label, amount: invoice.amountUnits, reserved: '0', dueAt }],
     scenarios: [{ id: 'scheduled', label: 'Illustrative invoice only', mandatory: true, extraPayment: '0', extraDueAt: quote.observedAt }],
@@ -202,7 +202,7 @@ export async function readTestnetRehearsal(accountId: string, read = readers): P
     return {
       ...base, status: 'READY', snapshot, quote, invoice, engineVersion: tomorrow.engineVersion,
       assumptions: {
-        horizonHours: HORIZON_MS / 3_600_000, gasTinybars, poolFeeBps, slippageBps: Number(SLIPPAGE_BPS), policy: rehearsalPolicy,
+        horizonHours: HORIZON_MS / 3_600_000, gasTinybars: REHEARSAL_MAX_FEE_TINYBARS, poolFeeBps, slippageBps: Number(SLIPPAGE_BPS), policy: rehearsalPolicy,
         description: 'Illustrative spending policy and fee allowance. All observed balances are assumed free, with no other invoices, reservations or prior spend.',
       },
       nextWeek: comparison(nextWeek, nextWeekDue, false, null), tomorrow: comparison(tomorrow, tomorrowDue, true, proposedOutput),
