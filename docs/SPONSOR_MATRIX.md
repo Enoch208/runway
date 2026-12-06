@@ -1,6 +1,6 @@
 # RUNWAY sponsor evidence
 
-Reviewed December 6, 2026. All three tracks still need submission evidence. The Hedera rehearsal records the agents’ contributions and the result of the exact swap simulation. Its approval review identifies the proposed terms and any blockers. A confirmed agent-selected swap remains outstanding.
+Reviewed December 6, 2026. All three tracks still need submission evidence. The Hedera rehearsal records the agents’ contributions and the result of the exact swap simulation. Its approval review identifies the proposed terms and any blockers. The isolated treasury CLI can request one-time approval of a fresh agent-selected swap, verify its decision commitment and reconcile the exact transaction. A confirmed operator run, HashScan link and both HCS positions remain outstanding.
 
 | Priority and track | What the sponsor asks judges to verify | Evidence RUNWAY needs |
 | --- | --- | --- |

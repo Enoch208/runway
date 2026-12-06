@@ -34,6 +34,8 @@ The reference is [Ovrane at the source revision](https://github.com/Enoch208/ovr
 | Development assistance | AI tooling assisted implementation of the code and tests listed above, integration checks, and documentation. Live model contributions to a treasury decision are tracked independently in the role traces. |
 | Local swap approval review | RUNWAY additions bind the exact agent-selected swap, rehearsal and policy to the operator's local review. The workspace, CLI and tests cover that read-only flow. |
 
+The dedicated treasury CLI, operator mandate, exact-swap signer checks, HCS publisher and regression tests were developed for RUNWAY after the local review flow.
+
 ## Development directions
 
 The build used the supplied PRD/TRD, its section 23 implementation directive, and the following project instructions from the owner:
@@ -63,6 +65,8 @@ The build used the supplied PRD/TRD, its section 23 implementation directive, an
 > open another chat to wire the Strategist and Adversary into the live rehearsal, dry-run the exact swap they select and save the replay. keep Hedera read-only, leave the ENS name for later and keep ParticleCS in scope
 
 > open another chat to prepare the approval flow for the actual agent-selected Hedera testnet swap. keep it read-only for now and tell me what you need from me before signing
+
+> okay lets get the actual Hedera testnet swap ready so i can record the final video. what do you need from me for the account and how do i approve the exact swap before signing?
 
 The work was divided into a real testnet quote and guarded CLI, a deterministic swap-only planner with replay, and an Ovrane UI port with RUNWAY interactions. The application role instructions are in [the model provider](../packages/agents/provider.ts). Before submitting, the team should complete its record of actual member contributions, any further development prompts, and reused assets. [Submission rules](https://ethglobal.com/events/agenticmarkets/info/details)
 

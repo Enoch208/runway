@@ -73,7 +73,49 @@ pnpm review acknowledge <replay.json> <review-digest> <nonce>
 
 The first command verifies the replay and returns the exact terms and a nonce for an eligible request. Inspect those terms before explicitly acknowledging them. The second rechecks the account, replay, policy and expiry before recording one local acknowledgment. The review store lives under `RUNWAY_HEDERA_STATE_DIR` or the operator’s local RUNWAY state directory. Preparing a newer decision there can supersede an older request. To reproduce a blocked review, run `pnpm review prepare evidence/testnet-agent-rehearsal.json`. That historical replay uses a public example account.
 
-The current invoice is illustrative. Before authorizing a real trade, provide the treasury's public testnet ID, dated obligation and applicable reservations and limits. The account needs its test USDC association, the selected HBAR input, a 2 HBAR fee allowance and a 1 HBAR reserve. A future execution path must use a fresh treasury-bound decision, confirm its HCS commitment, recheck the exact terms and consume explicit operator authorization once. The manual spike below generates its own terms and cannot consume a rehearsal acknowledgment. The dedicated signing key belongs only in the isolated operator environment.
+The public workspace uses an illustrative invoice. The isolated operator flow below takes your dated obligation, reserved balances and trade cap. Only its terminal prompt can authorize the two HCS messages and the selected swap.
+
+## Approve the exact treasury swap
+
+Use a dedicated single-key Hedera **testnet** account you control. Associate test USDC `0.0.5449`. Fund it with the trade cap plus a 2 HBAR swap-fee allowance, 1 HBAR minimum remaining balance, 0.2 HBAR for two HCS messages, and any HBAR already reserved. A 0.1 HBAR trade cap with no other reservations requires 3.3 test HBAR **after setup**. The two HCS fees and swap fee are ceilings. Use a testnet HCS topic you may write to, with no custom fees or fee schedule key. An unrestricted submit key or the treasury's own simple submit key works. [Hedera testnet account portal](https://portal.hedera.com/)
+
+Set up these three local files in the repository root:
+
+1. **`.env.treasury-public`** contains the independent public account pin and model settings. Set `HEDERA_NETWORK=testnet`, `RUNWAY_HEDERA_ACCOUNT_ID=0.0.…`, and the same `RUNWAY_MODEL` and `RUNWAY_MODEL_ENDPOINT` used by the rehearsal. The local Gemma setup uses `google/gemma-3-4b` and `http://127.0.0.1:1234/v1/chat/completions`.
+2. **`.env.treasury-signer`** is operator-only. Create it with owner-only permissions (`touch .env.treasury-signer && chmod 600 .env.treasury-signer`), then enter `RUNWAY_HEDERA_KEY_TYPE` (`ed25519` or `ecdsa`) and `RUNWAY_HEDERA_PRIVATE_KEY` in a local editor. Keep this file out of chat, Git, screen recordings and the web host. The CLI loads it after explicit confirmation. An existing dedicated signer environment is supported.
+3. **`.runway/treasury.json`** records the public operator mandate. Replace every angle-bracket field with your own terms. Use a stable invoice ID for the same obligation, six decimal places for test USDC amounts expressed as integers, and eight for HBAR. The reserved amounts are funds committed to other uses.
+
+```json
+{
+  "accountId": "<dedicated 0.0.N account>",
+  "topicId": "<authorized 0.0.N topic>",
+  "invoiceId": "<stable-invoice-id>",
+  "invoiceUnits": "<test USDC in millionths>",
+  "dueAt": "<UTC timestamp in YYYY-MM-DDTHH:mm:ss.sssZ format>",
+  "maxTradeTinybars": "<maximum HBAR in tinybars, up to 10000000>",
+  "reservedTinybars": "0",
+  "reservedUsdcUnits": "0",
+  "paused": false
+}
+```
+
+Run **check** to see the agents' decision, exact dry-run result and terms with no Hedera writes. A hold, escalation, failed simulation or invalid agent contribution stops the flow. When ready to record, **run** computes a fresh decision and displays the exact input, minimum received, recipient, router, fees, topic, UTC expiry and digest. Its approval window ends at the router deadline, up to 30 seconds after the quote observation.
+
+```sh
+pnpm treasury check .runway/treasury.json
+pnpm treasury run .runway/treasury.json
+```
+
+To approve, paste the displayed `APPROVE <full decision digest>` into that same local terminal before expiry. Approval covers that exact swap and two HCS messages capped at 0.1 test HBAR each. The first message can incur a fee even if later checks stop the swap. A fresh quote or policy change requires a fresh decision and approval. To pause a pending signature, set `paused` to `true` in the mandate file. Ctrl-C at the approval prompt cancels before any signature.
+
+The operator process checks the key, association, deployment and live balances. It publishes the decision digest, verifies the message and payer through the mirror, then rechecks the approved calldata, pool, fees and recipient before signing. It retains the original minimum and router deadline. When the swap reconciles, the CLI prints its HashScan link and records the verified execution on the same topic. For the video, show the agent traces, the approval summary and the confirmed transaction. The public web rehearsal remains read-only.
+
+After a timeout, use **status** to inspect the original transaction IDs and **finish** to reconcile the same swap and complete evidence publication. These commands use the stored decision digest and never resubmit the swap. The local ledger lives in `RUNWAY_HEDERA_STATE_DIR` or `~/.local/state/runway`. Preserve it between runs. A prior HCS submission with an uncertain response is queried by its original ID. A failed or unresolved swap under an invoice ID requires inspection before making a new economic decision.
+
+```sh
+pnpm treasury status .runway/treasury.json <decision-digest>
+pnpm treasury finish .runway/treasury.json <decision-digest>
+```
 
 ## Operator-only manual execution
 
