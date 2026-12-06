@@ -1,0 +1,852 @@
+{
+  "schema": "runway.testnet-rehearsal.v1",
+  "network": "hedera:testnet",
+  "executionAuthority": false,
+  "request": {
+    "accountId": "0.0.11758747",
+    "deadline": "operator",
+    "maxTradeTinybars": "10000000"
+  },
+  "initial": {
+    "snapshot": {
+      "kind": "READ_ONLY_SNAPSHOT",
+      "network": "hedera:testnet",
+      "accountId": "0.0.11758747",
+      "accountStatus": "ACTIVE",
+      "evmAddress": "0xee29c7592644245c8db57f6f54678795c6c22f33",
+      "accountSource": {
+        "network": "hedera:testnet",
+        "url": "https://testnet.mirrornode.hedera.com/api/v1/accounts/0.0.11758747?transactions=false",
+        "consensusTimestamp": null,
+        "observedAt": null,
+        "receivedAt": "2026-12-06T19:06:11.100Z",
+        "freshness": "UNKNOWN",
+        "reason": null
+      },
+      "blockNumber": 44015996,
+      "blockHash": "0x18b4b0108ac8f8f6cd4d9263c278a061a499c804ebd35301bcffa978730f4dd99586464c24e239406b8c6fbef87fce4d",
+      "blockSource": {
+        "network": "hedera:testnet",
+        "url": "https://testnet.mirrornode.hedera.com/api/v1/blocks?limit=1&order=desc",
+        "consensusTimestamp": "1796583968.989610104",
+        "observedAt": "2026-12-06T19:06:08.989Z",
+        "receivedAt": "2026-12-06T19:06:11.100Z",
+        "freshness": "FRESH",
+        "reason": null
+      },
+      "native": {
+        "balanceTinybar": "99805941817",
+        "decimals": 8,
+        "source": {
+          "network": "hedera:testnet",
+          "url": "https://testnet.hashio.io/api",
+          "consensusTimestamp": "1796583968.989610104",
+          "observedAt": "2026-12-06T19:06:08.989Z",
+          "receivedAt": "2026-12-06T19:06:12.189Z",
+          "freshness": "FRESH",
+          "reason": null
+        }
+      },
+      "settlement": {
+        "tokenId": "0.0.5449",
+        "symbol": "USDC",
+        "decimals": 6,
+        "balanceUnits": "124243",
+        "source": {
+          "network": "hedera:testnet",
+          "url": "https://testnet.mirrornode.hedera.com/api/v1/contracts/call",
+          "consensusTimestamp": "1796583968.989610104",
+          "observedAt": "2026-12-06T19:06:08.989Z",
+          "receivedAt": "2026-12-06T19:06:11.535Z",
+          "freshness": "FRESH",
+          "reason": null
+        },
+        "association": "ASSOCIATED",
+        "associationCreatedAt": "2026-12-06T11:56:40.438Z",
+        "freezeStatus": "NOT_APPLICABLE",
+        "kycStatus": "NOT_APPLICABLE",
+        "associationSource": {
+          "network": "hedera:testnet",
+          "url": "https://testnet.mirrornode.hedera.com/api/v1/accounts/0.0.11758747/tokens?token.id=0.0.5449",
+          "consensusTimestamp": null,
+          "observedAt": null,
+          "receivedAt": "2026-12-06T19:06:11.084Z",
+          "freshness": "UNKNOWN",
+          "reason": null
+        }
+      }
+    },
+    "quote": {
+      "kind": "READ_ONLY_QUOTE",
+      "network": "hedera:testnet",
+      "protocol": "SaucerSwap V1",
+      "inputTinybar": "10000000",
+      "expectedOutputUnits": "234986",
+      "minOutputUnits": "232637",
+      "tokenId": "0.0.5449",
+      "tokenSymbol": "USDC",
+      "tokenDecimals": 6,
+      "whbarId": "0.0.15058",
+      "routerId": "0.0.19264",
+      "routerRuntimeSha256": "679317e7886a5610f67187ab208f70c3476541200fb517d04fd4bbf9f3047fb7",
+      "factoryId": "0.0.9959",
+      "poolId": "0.0.2661044",
+      "poolEvmAddress": "0x87664e55d9606657f049139ff654390a72657667",
+      "poolReserveTinybar": "13277024637225",
+      "poolReserveTokenUnits": "312931178940",
+      "blockNumber": 44015996,
+      "blockHash": "0x18b4b0108ac8f8f6cd4d9263c278a061a499c804ebd35301bcffa978730f4dd99586464c24e239406b8c6fbef87fce4d",
+      "observedAt": "2026-12-06T19:06:08.989Z",
+      "receivedAt": "2026-12-06T19:06:13.245Z",
+      "expiresAt": "2026-12-06T19:06:38.989Z",
+      "sourceUrl": "https://testnet.mirrornode.hedera.com/api/v1/contracts/call"
+    }
+  },
+  "final": {
+    "snapshot": {
+      "kind": "READ_ONLY_SNAPSHOT",
+      "network": "hedera:testnet",
+      "accountId": "0.0.11758747",
+      "accountStatus": "ACTIVE",
+      "evmAddress": "0xee29c7592644245c8db57f6f54678795c6c22f33",
+      "accountSource": {
+        "network": "hedera:testnet",
+        "url": "https://testnet.mirrornode.hedera.com/api/v1/accounts/0.0.11758747?transactions=false",
+        "consensusTimestamp": null,
+        "observedAt": null,
+        "receivedAt": "2026-12-06T19:06:25.787Z",
+        "freshness": "UNKNOWN",
+        "reason": null
+      },
+      "blockNumber": 44016003,
+      "blockHash": "0x723ba84552e8d17d51957432621124b9a446eb796c64abfd5e85b6bd4ee3771f91fbfd87a1938fa1734699a8cb7ccc2c",
+      "blockSource": {
+        "network": "hedera:testnet",
+        "url": "https://testnet.mirrornode.hedera.com/api/v1/blocks?limit=1&order=desc",
+        "consensusTimestamp": "1796583983.224946458",
+        "observedAt": "2026-12-06T19:06:23.224Z",
+        "receivedAt": "2026-12-06T19:06:25.787Z",
+        "freshness": "FRESH",
+        "reason": null
+      },
+      "native": {
+        "balanceTinybar": "99805941817",
+        "decimals": 8,
+        "source": {
+          "network": "hedera:testnet",
+          "url": "https://testnet.hashio.io/api",
+          "consensusTimestamp": "1796583983.224946458",
+          "observedAt": "2026-12-06T19:06:23.224Z",
+          "receivedAt": "2026-12-06T19:06:27.585Z",
+          "freshness": "FRESH",
+          "reason": null
+        }
+      },
+      "settlement": {
+        "tokenId": "0.0.5449",
+        "symbol": "USDC",
+        "decimals": 6,
+        "balanceUnits": "124243",
+        "source": {
+          "network": "hedera:testnet",
+          "url": "https://testnet.mirrornode.hedera.com/api/v1/contracts/call",
+          "consensusTimestamp": "1796583983.224946458",
+          "observedAt": "2026-12-06T19:06:23.224Z",
+          "receivedAt": "2026-12-06T19:06:26.706Z",
+          "freshness": "FRESH",
+          "reason": null
+        },
+        "association": "ASSOCIATED",
+        "associationCreatedAt": "2026-12-06T11:56:40.438Z",
+        "freezeStatus": "NOT_APPLICABLE",
+        "kycStatus": "NOT_APPLICABLE",
+        "associationSource": {
+          "network": "hedera:testnet",
+          "url": "https://testnet.mirrornode.hedera.com/api/v1/accounts/0.0.11758747/tokens?token.id=0.0.5449",
+          "consensusTimestamp": null,
+          "observedAt": null,
+          "receivedAt": "2026-12-06T19:06:25.787Z",
+          "freshness": "UNKNOWN",
+          "reason": null
+        }
+      }
+    },
+    "quote": {
+      "kind": "READ_ONLY_QUOTE",
+      "network": "hedera:testnet",
+      "protocol": "SaucerSwap V1",
+      "inputTinybar": "10000000",
+      "expectedOutputUnits": "234986",
+      "minOutputUnits": "232637",
+      "tokenId": "0.0.5449",
+      "tokenSymbol": "USDC",
+      "tokenDecimals": 6,
+      "whbarId": "0.0.15058",
+      "routerId": "0.0.19264",
+      "routerRuntimeSha256": "679317e7886a5610f67187ab208f70c3476541200fb517d04fd4bbf9f3047fb7",
+      "factoryId": "0.0.9959",
+      "poolId": "0.0.2661044",
+      "poolEvmAddress": "0x87664e55d9606657f049139ff654390a72657667",
+      "poolReserveTinybar": "13277024637225",
+      "poolReserveTokenUnits": "312931178940",
+      "blockNumber": 44016003,
+      "blockHash": "0x723ba84552e8d17d51957432621124b9a446eb796c64abfd5e85b6bd4ee3771f91fbfd87a1938fa1734699a8cb7ccc2c",
+      "observedAt": "2026-12-06T19:06:23.224Z",
+      "receivedAt": "2026-12-06T19:06:28.605Z",
+      "expiresAt": "2026-12-06T19:06:53.224Z",
+      "sourceUrl": "https://testnet.mirrornode.hedera.com/api/v1/contracts/call"
+    }
+  },
+  "mandate": {
+    "accountId": "0.0.11758747",
+    "topicId": "0.0.11763100",
+    "invoiceId": "RUNWAY-VIDEO-20261207",
+    "invoiceUnits": "120000",
+    "dueAt": "2026-12-07T11:00:00.000Z",
+    "maxTradeTinybars": "10000000",
+    "reservedTinybars": "0",
+    "reservedUsdcUnits": "0",
+    "paused": false
+  },
+  "spentBeforeTinybars": "5244558",
+  "invoice": {
+    "classification": "OPERATOR_SUPPLIED",
+    "label": "RUNWAY-VIDEO-20261207",
+    "amountUnits": "120000",
+    "sizing": "Dated test USDC obligation supplied by the treasury operator."
+  },
+  "dueAt": "2026-12-07T11:00:00.000Z",
+  "policy": {
+    "version": "testnet-treasury-v1",
+    "paused": false,
+    "maxTradeTinybars": "10000000",
+    "dailyLimitTinybars": "100000000",
+    "spentTodayTinybars": "5244558",
+    "minGasTinybars": "120000000",
+    "minSettlementReserve": "0",
+    "maxSlippageBps": 100,
+    "quoteMaxAgeMs": 30000,
+    "horizonYieldBps": 0,
+    "optionalPenaltyBps": 0
+  },
+  "baseline": {
+    "engineVersion": "swap-planner-v1",
+    "mode": "SIMULATION",
+    "decision": "NOOP",
+    "selected": {
+      "id": "noop",
+      "kind": "NOOP",
+      "inputTinybars": "0",
+      "minOutput": "0",
+      "cost": "0",
+      "costs": {
+        "executionLoss": "0",
+        "gas": "0",
+        "foregoneYield": "0",
+        "optionalPenalty": "0"
+      },
+      "policyReasons": [],
+      "reasons": [],
+      "feasible": true,
+      "worstShortfall": "0",
+      "scenarios": [
+        {
+          "id": "scheduled",
+          "worstShortfall": "0",
+          "missedObligations": 0,
+          "normalizedShortfallBps": "0",
+          "terminalHbarMark": "2352363717",
+          "deadlines": [
+            {
+              "dueAt": "2026-12-06T19:06:23.224Z",
+              "due": "0",
+              "newlyDue": "0",
+              "available": "124243",
+              "paid": "0",
+              "shortfall": "0",
+              "coverageBps": null
+            },
+            {
+              "dueAt": "2026-12-07T11:00:00.000Z",
+              "due": "120000",
+              "newlyDue": "120000",
+              "available": "124243",
+              "paid": "120000",
+              "shortfall": "0",
+              "coverageBps": "10353"
+            },
+            {
+              "dueAt": "2026-12-09T19:06:23.224Z",
+              "due": "0",
+              "newlyDue": "0",
+              "available": "4243",
+              "paid": "0",
+              "shortfall": "0",
+              "coverageBps": null
+            }
+          ]
+        }
+      ]
+    },
+    "baseline": {
+      "id": "noop",
+      "kind": "NOOP",
+      "inputTinybars": "0",
+      "minOutput": "0",
+      "cost": "0",
+      "costs": {
+        "executionLoss": "0",
+        "gas": "0",
+        "foregoneYield": "0",
+        "optionalPenalty": "0"
+      },
+      "policyReasons": [],
+      "reasons": [],
+      "feasible": true,
+      "worstShortfall": "0",
+      "scenarios": [
+        {
+          "id": "scheduled",
+          "worstShortfall": "0",
+          "missedObligations": 0,
+          "normalizedShortfallBps": "0",
+          "terminalHbarMark": "2352363717",
+          "deadlines": [
+            {
+              "dueAt": "2026-12-06T19:06:23.224Z",
+              "due": "0",
+              "newlyDue": "0",
+              "available": "124243",
+              "paid": "0",
+              "shortfall": "0",
+              "coverageBps": null
+            },
+            {
+              "dueAt": "2026-12-07T11:00:00.000Z",
+              "due": "120000",
+              "newlyDue": "120000",
+              "available": "124243",
+              "paid": "120000",
+              "shortfall": "0",
+              "coverageBps": "10353"
+            },
+            {
+              "dueAt": "2026-12-09T19:06:23.224Z",
+              "due": "0",
+              "newlyDue": "0",
+              "available": "4243",
+              "paid": "0",
+              "shortfall": "0",
+              "coverageBps": null
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [
+      {
+        "id": "noop",
+        "kind": "NOOP",
+        "inputTinybars": "0",
+        "minOutput": "0",
+        "cost": "0",
+        "costs": {
+          "executionLoss": "0",
+          "gas": "0",
+          "foregoneYield": "0",
+          "optionalPenalty": "0"
+        },
+        "policyReasons": [],
+        "reasons": [],
+        "feasible": true,
+        "worstShortfall": "0",
+        "scenarios": [
+          {
+            "id": "scheduled",
+            "worstShortfall": "0",
+            "missedObligations": 0,
+            "normalizedShortfallBps": "0",
+            "terminalHbarMark": "2352363717",
+            "deadlines": [
+              {
+                "dueAt": "2026-12-06T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "124243",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              },
+              {
+                "dueAt": "2026-12-07T11:00:00.000Z",
+                "due": "120000",
+                "newlyDue": "120000",
+                "available": "124243",
+                "paid": "120000",
+                "shortfall": "0",
+                "coverageBps": "10353"
+              },
+              {
+                "dueAt": "2026-12-09T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "4243",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "swap-5000000",
+        "kind": "SWAP",
+        "inputTinybars": "5000000",
+        "minOutput": "116318",
+        "cost": "4715405",
+        "costs": {
+          "executionLoss": "1529",
+          "gas": "4713876",
+          "foregoneYield": "0",
+          "optionalPenalty": "0"
+        },
+        "policyReasons": [],
+        "reasons": [],
+        "feasible": true,
+        "worstShortfall": "0",
+        "scenarios": [
+          {
+            "id": "scheduled",
+            "worstShortfall": "0",
+            "missedObligations": 0,
+            "normalizedShortfallBps": "0",
+            "terminalHbarMark": "2347531995",
+            "deadlines": [
+              {
+                "dueAt": "2026-12-06T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "240561",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              },
+              {
+                "dueAt": "2026-12-07T11:00:00.000Z",
+                "due": "120000",
+                "newlyDue": "120000",
+                "available": "240561",
+                "paid": "120000",
+                "shortfall": "0",
+                "coverageBps": "20046"
+              },
+              {
+                "dueAt": "2026-12-09T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "120561",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "swap-10000000",
+        "kind": "SWAP",
+        "inputTinybars": "10000000",
+        "minOutput": "232636",
+        "cost": "4716934",
+        "costs": {
+          "executionLoss": "3058",
+          "gas": "4713876",
+          "foregoneYield": "0",
+          "optionalPenalty": "0"
+        },
+        "policyReasons": [],
+        "reasons": [],
+        "feasible": true,
+        "worstShortfall": "0",
+        "scenarios": [
+          {
+            "id": "scheduled",
+            "worstShortfall": "0",
+            "missedObligations": 0,
+            "normalizedShortfallBps": "0",
+            "terminalHbarMark": "2347414149",
+            "deadlines": [
+              {
+                "dueAt": "2026-12-06T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "356879",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              },
+              {
+                "dueAt": "2026-12-07T11:00:00.000Z",
+                "due": "120000",
+                "newlyDue": "120000",
+                "available": "356879",
+                "paid": "120000",
+                "shortfall": "0",
+                "coverageBps": "29739"
+              },
+              {
+                "dueAt": "2026-12-09T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "236879",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reason": "Holding meets all mandatory deadlines at the lowest modeled cost.",
+    "candidateCount": 3,
+    "truncatedCandidates": 0
+  },
+  "augmented": {
+    "engineVersion": "swap-planner-v1",
+    "mode": "SIMULATION",
+    "decision": "NOOP",
+    "selected": {
+      "id": "noop",
+      "kind": "NOOP",
+      "inputTinybars": "0",
+      "minOutput": "0",
+      "cost": "0",
+      "costs": {
+        "executionLoss": "0",
+        "gas": "0",
+        "foregoneYield": "0",
+        "optionalPenalty": "0"
+      },
+      "policyReasons": [],
+      "reasons": [],
+      "feasible": true,
+      "worstShortfall": "0",
+      "scenarios": [
+        {
+          "id": "scheduled",
+          "worstShortfall": "0",
+          "missedObligations": 0,
+          "normalizedShortfallBps": "0",
+          "terminalHbarMark": "2352363717",
+          "deadlines": [
+            {
+              "dueAt": "2026-12-06T19:06:23.224Z",
+              "due": "0",
+              "newlyDue": "0",
+              "available": "124243",
+              "paid": "0",
+              "shortfall": "0",
+              "coverageBps": null
+            },
+            {
+              "dueAt": "2026-12-07T11:00:00.000Z",
+              "due": "120000",
+              "newlyDue": "120000",
+              "available": "124243",
+              "paid": "120000",
+              "shortfall": "0",
+              "coverageBps": "10353"
+            },
+            {
+              "dueAt": "2026-12-09T19:06:23.224Z",
+              "due": "0",
+              "newlyDue": "0",
+              "available": "4243",
+              "paid": "0",
+              "shortfall": "0",
+              "coverageBps": null
+            }
+          ]
+        }
+      ]
+    },
+    "baseline": {
+      "id": "noop",
+      "kind": "NOOP",
+      "inputTinybars": "0",
+      "minOutput": "0",
+      "cost": "0",
+      "costs": {
+        "executionLoss": "0",
+        "gas": "0",
+        "foregoneYield": "0",
+        "optionalPenalty": "0"
+      },
+      "policyReasons": [],
+      "reasons": [],
+      "feasible": true,
+      "worstShortfall": "0",
+      "scenarios": [
+        {
+          "id": "scheduled",
+          "worstShortfall": "0",
+          "missedObligations": 0,
+          "normalizedShortfallBps": "0",
+          "terminalHbarMark": "2352363717",
+          "deadlines": [
+            {
+              "dueAt": "2026-12-06T19:06:23.224Z",
+              "due": "0",
+              "newlyDue": "0",
+              "available": "124243",
+              "paid": "0",
+              "shortfall": "0",
+              "coverageBps": null
+            },
+            {
+              "dueAt": "2026-12-07T11:00:00.000Z",
+              "due": "120000",
+              "newlyDue": "120000",
+              "available": "124243",
+              "paid": "120000",
+              "shortfall": "0",
+              "coverageBps": "10353"
+            },
+            {
+              "dueAt": "2026-12-09T19:06:23.224Z",
+              "due": "0",
+              "newlyDue": "0",
+              "available": "4243",
+              "paid": "0",
+              "shortfall": "0",
+              "coverageBps": null
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [
+      {
+        "id": "noop",
+        "kind": "NOOP",
+        "inputTinybars": "0",
+        "minOutput": "0",
+        "cost": "0",
+        "costs": {
+          "executionLoss": "0",
+          "gas": "0",
+          "foregoneYield": "0",
+          "optionalPenalty": "0"
+        },
+        "policyReasons": [],
+        "reasons": [],
+        "feasible": true,
+        "worstShortfall": "0",
+        "scenarios": [
+          {
+            "id": "scheduled",
+            "worstShortfall": "0",
+            "missedObligations": 0,
+            "normalizedShortfallBps": "0",
+            "terminalHbarMark": "2352363717",
+            "deadlines": [
+              {
+                "dueAt": "2026-12-06T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "124243",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              },
+              {
+                "dueAt": "2026-12-07T11:00:00.000Z",
+                "due": "120000",
+                "newlyDue": "120000",
+                "available": "124243",
+                "paid": "120000",
+                "shortfall": "0",
+                "coverageBps": "10353"
+              },
+              {
+                "dueAt": "2026-12-09T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "4243",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "swap-5000000",
+        "kind": "SWAP",
+        "inputTinybars": "5000000",
+        "minOutput": "116318",
+        "cost": "4715405",
+        "costs": {
+          "executionLoss": "1529",
+          "gas": "4713876",
+          "foregoneYield": "0",
+          "optionalPenalty": "0"
+        },
+        "policyReasons": [],
+        "reasons": [],
+        "feasible": true,
+        "worstShortfall": "0",
+        "scenarios": [
+          {
+            "id": "scheduled",
+            "worstShortfall": "0",
+            "missedObligations": 0,
+            "normalizedShortfallBps": "0",
+            "terminalHbarMark": "2347531995",
+            "deadlines": [
+              {
+                "dueAt": "2026-12-06T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "240561",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              },
+              {
+                "dueAt": "2026-12-07T11:00:00.000Z",
+                "due": "120000",
+                "newlyDue": "120000",
+                "available": "240561",
+                "paid": "120000",
+                "shortfall": "0",
+                "coverageBps": "20046"
+              },
+              {
+                "dueAt": "2026-12-09T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "120561",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "swap-10000000",
+        "kind": "SWAP",
+        "inputTinybars": "10000000",
+        "minOutput": "232636",
+        "cost": "4716934",
+        "costs": {
+          "executionLoss": "3058",
+          "gas": "4713876",
+          "foregoneYield": "0",
+          "optionalPenalty": "0"
+        },
+        "policyReasons": [],
+        "reasons": [],
+        "feasible": true,
+        "worstShortfall": "0",
+        "scenarios": [
+          {
+            "id": "scheduled",
+            "worstShortfall": "0",
+            "missedObligations": 0,
+            "normalizedShortfallBps": "0",
+            "terminalHbarMark": "2347414149",
+            "deadlines": [
+              {
+                "dueAt": "2026-12-06T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "356879",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              },
+              {
+                "dueAt": "2026-12-07T11:00:00.000Z",
+                "due": "120000",
+                "newlyDue": "120000",
+                "available": "356879",
+                "paid": "120000",
+                "shortfall": "0",
+                "coverageBps": "29739"
+              },
+              {
+                "dueAt": "2026-12-09T19:06:23.224Z",
+                "due": "0",
+                "newlyDue": "0",
+                "available": "236879",
+                "paid": "0",
+                "shortfall": "0",
+                "coverageBps": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reason": "Holding meets all mandatory deadlines at the lowest modeled cost.",
+    "candidateCount": 3,
+    "truncatedCandidates": 0
+  },
+  "roles": {
+    "traces": [
+      {
+        "role": "Strategist",
+        "status": "INVALID",
+        "model": "google/gemma-3-4b",
+        "version": "roles-v1",
+        "summary": "Discarded invalid role output.",
+        "latencyMs": 10739,
+        "inputHash": "b8f314a70cc92fc35974c4552420ad55d04e4720534a7f9cafadaca0755bb454",
+        "outputHash": "2cc6b7f43e32d9b080ca76bc2267a60e14edd6238afb245c3be90c904794b0db"
+      },
+      {
+        "role": "Adversary",
+        "status": "OK",
+        "model": "google/gemma-3-4b",
+        "version": "roles-v1",
+        "summary": "LATE_INVOICE · tested an extra invoice for 25% of obligation 1.",
+        "latencyMs": 1084,
+        "inputHash": "a3f65af8ff27c3896ee48f7dff8b1c3bd398dc2f823f01079ec2e2814ddeea06",
+        "outputHash": "f912dea8c03c02b68c2d23d26098ef00378078da64db3832756c33eecf1f55d8"
+      }
+    ],
+    "replies": {
+      "strategist": null,
+      "adversary": {
+        "obligationIndex": 0,
+        "extraBps": 2500,
+        "reason": "LATE_INVOICE"
+      }
+    },
+    "status": "DEGRADED",
+    "applied": false,
+    "reason": "ROLE_FAILURE",
+    "candidateInputsTinybars": [],
+    "additionalCandidates": 0,
+    "additionalScenarios": 0
+  },
+  "preflight": {
+    "callStartedAt": null,
+    "checkedAt": "2026-12-06T19:06:28.606Z",
+    "routerExpectedOutputUnits": null,
+    "returnData": null,
+    "mirrorError": null,
+    "call": null,
+    "outputUnits": null,
+    "status": "SKIPPED",
+    "reason": "NOOP"
+  },
+  "digest": "bf4c44d112906773b12a55182476b0e8d3af46a67dc57998a4f166e7d5b210a3"
+}
