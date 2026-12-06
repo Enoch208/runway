@@ -1,0 +1,4503 @@
+{
+  "cases": 128,
+  "fullyValidated": 117,
+  "changedOpening": 31,
+  "summaries": [
+    {
+      "arm": "planner",
+      "missedObligations": 59,
+      "trades": 49,
+      "costUnits": "116125380",
+      "shortfallUnits": "71525000000"
+    },
+    {
+      "arm": "withRoles",
+      "missedObligations": 59,
+      "trades": 47,
+      "costUnits": "132822794",
+      "shortfallUnits": "71525000000"
+    }
+  ],
+  "rows": [
+    {
+      "seed": 3880590369,
+      "family": "benign",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "3528234572",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "157882",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11506"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "3528234572",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "157882",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11506"
+      }
+    },
+    {
+      "seed": 1942456076,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "777000000",
+        "coverageAtDeadlineBps": "2448"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "777000000",
+        "coverageAtDeadlineBps": "2448"
+      }
+    },
+    {
+      "seed": 3448477435,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "11593236662",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "1885236",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "80171945743",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "1876200",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 154181662,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "725000000",
+        "coverageAtDeadlineBps": "6605"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "725000000",
+        "coverageAtDeadlineBps": "6605"
+      }
+    },
+    {
+      "seed": 3064006885,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1531000000",
+        "coverageAtDeadlineBps": "3040"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1531000000",
+        "coverageAtDeadlineBps": "3040"
+      }
+    },
+    {
+      "seed": 2323948800,
+      "family": "drawdown",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "120029640110",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "2207293",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11929"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "120029640110",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "2207293",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11929"
+      }
+    },
+    {
+      "seed": 1005147231,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1264000000",
+        "coverageAtDeadlineBps": "5618"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1264000000",
+        "coverageAtDeadlineBps": "5618"
+      }
+    },
+    {
+      "seed": 2083329586,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "13202"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "13202"
+      }
+    },
+    {
+      "seed": 2893217769,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1230000000",
+        "coverageAtDeadlineBps": "4365"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1230000000",
+        "coverageAtDeadlineBps": "4365"
+      }
+    },
+    {
+      "seed": 3455961140,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "17257"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "17257"
+      }
+    },
+    {
+      "seed": 1563088387,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "237676875189",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "6363243",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "239950389544",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "6369625",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 4012639110,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "229088507624",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "5655955",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "268525275443",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "5739353",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 1126729005,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1313000000",
+        "coverageAtDeadlineBps": "4347"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1313000000",
+        "coverageAtDeadlineBps": "4347"
+      }
+    },
+    {
+      "seed": 3421676712,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1712000000",
+        "coverageAtDeadlineBps": "2983"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1712000000",
+        "coverageAtDeadlineBps": "2983"
+      }
+    },
+    {
+      "seed": 1506033639,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "283662394445",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "6435978",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "6604548",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 980106266,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "70588279397",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "1379450",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "194868631649",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "3665212",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11096"
+      }
+    },
+    {
+      "seed": 3428670641,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12288"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "19154765156",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "417193",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 3714330204,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11606"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "76262708426",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "1405923",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 3959027211,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "19142"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "19142"
+      }
+    },
+    {
+      "seed": 3611022318,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "60501198439",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "2922029",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "101234007966",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "2693613",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 3005713013,
+      "family": "benign",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "20125"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "20125"
+      }
+    },
+    {
+      "seed": 2617809232,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1789000000",
+        "coverageAtDeadlineBps": "1717"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1789000000",
+        "coverageAtDeadlineBps": "1717"
+      }
+    },
+    {
+      "seed": 2395249775,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "685000000",
+        "coverageAtDeadlineBps": "6045"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "685000000",
+        "coverageAtDeadlineBps": "6045"
+      }
+    },
+    {
+      "seed": 429268738,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 2,
+        "shortfall": "2154000000",
+        "coverageAtDeadlineBps": "1628"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 2,
+        "shortfall": "2154000000",
+        "coverageAtDeadlineBps": "1628"
+      }
+    },
+    {
+      "seed": 1620791929,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "586000000",
+        "coverageAtDeadlineBps": "7604"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "586000000",
+        "coverageAtDeadlineBps": "7604"
+      }
+    },
+    {
+      "seed": 352278916,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "168990494505",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "3148587",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12492"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "169369150440",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "3156049",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 3371505427,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11021"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11021"
+      }
+    },
+    {
+      "seed": 1491972438,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "116497306847",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "2141213",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10028"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "2651901",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 3331274941,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1786000000",
+        "coverageAtDeadlineBps": "2592"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1786000000",
+        "coverageAtDeadlineBps": "2592"
+      }
+    },
+    {
+      "seed": 3972342520,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "175554073263",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "3278369",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12308"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "186031444793",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "3487303",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 949520887,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "40330077963",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "1509322",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "142614283457",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "2635613",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10598"
+      }
+    },
+    {
+      "seed": 1548050154,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "15205"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "15205"
+      }
+    },
+    {
+      "seed": 3567255873,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "950000000",
+        "coverageAtDeadlineBps": "4421"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "950000000",
+        "coverageAtDeadlineBps": "4421"
+      }
+    },
+    {
+      "seed": 3899124140,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "213934356307",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "4054287",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11505"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "1875616",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 1117542683,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "172524675625",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "5051317",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "172524675625",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "5051317",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 2642623422,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14636"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14636"
+      }
+    },
+    {
+      "seed": 1534373893,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "949000000",
+        "coverageAtDeadlineBps": "5927"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "949000000",
+        "coverageAtDeadlineBps": "5927"
+      }
+    },
+    {
+      "seed": 2415583648,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1094000000",
+        "coverageAtDeadlineBps": "3794"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1094000000",
+        "coverageAtDeadlineBps": "3794"
+      }
+    },
+    {
+      "seed": 2326931583,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1510000000",
+        "coverageAtDeadlineBps": "2188"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1510000000",
+        "coverageAtDeadlineBps": "2188"
+      }
+    },
+    {
+      "seed": 939826130,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "15668"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "15668"
+      }
+    },
+    {
+      "seed": 574785801,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "15205"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "15205"
+      }
+    },
+    {
+      "seed": 3729424084,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12739"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12739"
+      }
+    },
+    {
+      "seed": 2540952611,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "818000000",
+        "coverageAtDeadlineBps": "4339"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "818000000",
+        "coverageAtDeadlineBps": "4339"
+      }
+    },
+    {
+      "seed": 2524058406,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1352000000",
+        "coverageAtDeadlineBps": "3316"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1352000000",
+        "coverageAtDeadlineBps": "3316"
+      }
+    },
+    {
+      "seed": 848367693,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1643000000",
+        "coverageAtDeadlineBps": "3417"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1643000000",
+        "coverageAtDeadlineBps": "3417"
+      }
+    },
+    {
+      "seed": 835745096,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1978000000",
+        "coverageAtDeadlineBps": "2166"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1978000000",
+        "coverageAtDeadlineBps": "2166"
+      }
+    },
+    {
+      "seed": 1187485703,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "16014"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "16014"
+      }
+    },
+    {
+      "seed": 869496250,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "17250"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "17250"
+      }
+    },
+    {
+      "seed": 2654865873,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12369"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "12223342558",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "301576",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 4075272444,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1434000000",
+        "coverageAtDeadlineBps": "1137"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1434000000",
+        "coverageAtDeadlineBps": "1137"
+      }
+    },
+    {
+      "seed": 4135829547,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "729000000",
+        "coverageAtDeadlineBps": "5006"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "729000000",
+        "coverageAtDeadlineBps": "5006"
+      }
+    },
+    {
+      "seed": 65263502,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "387957",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "387957",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 1136753045,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "33775336751",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "664185",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12179"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "52306191263",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "983306",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 2738912752,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "814000000",
+        "coverageAtDeadlineBps": "5217"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "814000000",
+        "coverageAtDeadlineBps": "5217"
+      }
+    },
+    {
+      "seed": 2236807311,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "241718714129",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "5000505",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "241718714129",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "5000505",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 1453690018,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1527000000",
+        "coverageAtDeadlineBps": "3463"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1527000000",
+        "coverageAtDeadlineBps": "3463"
+      }
+    },
+    {
+      "seed": 1420927897,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "158893518216",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "2950595",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11684"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "219995742086",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "4179484",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 1251227684,
+      "family": "drawdown",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "920000000",
+        "coverageAtDeadlineBps": "4549"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "920000000",
+        "coverageAtDeadlineBps": "4549"
+      }
+    },
+    {
+      "seed": 2413307187,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "15870"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "15870"
+      }
+    },
+    {
+      "seed": 1261840630,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1864000000",
+        "coverageAtDeadlineBps": "3778"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1864000000",
+        "coverageAtDeadlineBps": "3778"
+      }
+    },
+    {
+      "seed": 2726759389,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14741"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14741"
+      }
+    },
+    {
+      "seed": 1956223896,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1558000000",
+        "coverageAtDeadlineBps": "2210"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1558000000",
+        "coverageAtDeadlineBps": "2210"
+      }
+    },
+    {
+      "seed": 2383571479,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "19045"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "19045"
+      }
+    },
+    {
+      "seed": 635601034,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "2040000000",
+        "coverageAtDeadlineBps": "2500"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "2040000000",
+        "coverageAtDeadlineBps": "2500"
+      }
+    },
+    {
+      "seed": 4120933985,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "575000000",
+        "coverageAtDeadlineBps": "7546"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "575000000",
+        "coverageAtDeadlineBps": "7546"
+      }
+    },
+    {
+      "seed": 876125260,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1671000000",
+        "coverageAtDeadlineBps": "2012"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1671000000",
+        "coverageAtDeadlineBps": "2012"
+      }
+    },
+    {
+      "seed": 3036752699,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12608"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12608"
+      }
+    },
+    {
+      "seed": 494577502,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14262"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14262"
+      }
+    },
+    {
+      "seed": 4068927269,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "15625980891",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "358213",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11622"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "83829112847",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "1541758",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 3757993536,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "19744"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "19744"
+      }
+    },
+    {
+      "seed": 3230141599,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1699000000",
+        "coverageAtDeadlineBps": "3368"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1699000000",
+        "coverageAtDeadlineBps": "3368"
+      }
+    },
+    {
+      "seed": 1944449394,
+      "family": "correlated",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "507000000",
+        "coverageAtDeadlineBps": "6969"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "507000000",
+        "coverageAtDeadlineBps": "6969"
+      }
+    },
+    {
+      "seed": 1366401577,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "286189681845",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "5593840",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14302"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "286189681845",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "5593840",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14302"
+      }
+    },
+    {
+      "seed": 2077328756,
+      "family": "drawdown",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "13701"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "13701"
+      }
+    },
+    {
+      "seed": 160625219,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1621000000",
+        "coverageAtDeadlineBps": "4014"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1621000000",
+        "coverageAtDeadlineBps": "4014"
+      }
+    },
+    {
+      "seed": 3992384198,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 2,
+        "shortfall": "1498000000",
+        "coverageAtDeadlineBps": "854"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 2,
+        "shortfall": "1498000000",
+        "coverageAtDeadlineBps": "854"
+      }
+    },
+    {
+      "seed": 1812605805,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "21776"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "21776"
+      }
+    },
+    {
+      "seed": 65377768,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "23187813399",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "484903",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11180"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "164068091800",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "3051812",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 2356805671,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "108423868075",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "2265388",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "108802295586",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "2266126",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 4269768538,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 2,
+        "shortfall": "1664000000",
+        "coverageAtDeadlineBps": "1418"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 2,
+        "shortfall": "1664000000",
+        "coverageAtDeadlineBps": "1418"
+      }
+    },
+    {
+      "seed": 1701857009,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12983"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12983"
+      }
+    },
+    {
+      "seed": 217027484,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "815000000",
+        "coverageAtDeadlineBps": "4676"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "815000000",
+        "coverageAtDeadlineBps": "4676"
+      }
+    },
+    {
+      "seed": 3282410059,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1570000000",
+        "coverageAtDeadlineBps": "4358"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1570000000",
+        "coverageAtDeadlineBps": "4358"
+      }
+    },
+    {
+      "seed": 950315822,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1736000000",
+        "coverageAtDeadlineBps": "4040"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1736000000",
+        "coverageAtDeadlineBps": "4040"
+      }
+    },
+    {
+      "seed": 1887303861,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1086000000",
+        "coverageAtDeadlineBps": "5448"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1086000000",
+        "coverageAtDeadlineBps": "5448"
+      }
+    },
+    {
+      "seed": 1838789264,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "367602334048",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "7451710",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10972"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "566480796139",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "12538186",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 2054317231,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10368"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10368"
+      }
+    },
+    {
+      "seed": 3715287618,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "1569399",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "113848138110",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "2091817",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10324"
+      }
+    },
+    {
+      "seed": 4165698745,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "223531719650",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "4252853",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10999"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "1786831",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 3845613252,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "13914"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "13914"
+      }
+    },
+    {
+      "seed": 4233446227,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "315005251202",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "6236506",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10060"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "6077125",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 2561765526,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "73110208347",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "3540819",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "217091282524",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "4119403",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10373"
+      }
+    },
+    {
+      "seed": 2935189245,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "404537892122",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "8337601",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12006"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "435665373330",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "9105014",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 4089013304,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "27382"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "27382"
+      }
+    },
+    {
+      "seed": 1145002551,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "135169621549",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "4354076",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "255361121494",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "4924388",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10153"
+      }
+    },
+    {
+      "seed": 3237442090,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1506000000",
+        "coverageAtDeadlineBps": "3937"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1506000000",
+        "coverageAtDeadlineBps": "3937"
+      }
+    },
+    {
+      "seed": 3331750785,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1962000000",
+        "coverageAtDeadlineBps": "1651"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1962000000",
+        "coverageAtDeadlineBps": "1651"
+      }
+    },
+    {
+      "seed": 1457626860,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "976000000",
+        "coverageAtDeadlineBps": "6217"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "976000000",
+        "coverageAtDeadlineBps": "6217"
+      }
+    },
+    {
+      "seed": 272764251,
+      "family": "new_invoice",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "22360"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "22360"
+      }
+    },
+    {
+      "seed": 2935939838,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14003"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "14003"
+      }
+    },
+    {
+      "seed": 3634343493,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12760"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12760"
+      }
+    },
+    {
+      "seed": 3770108640,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "450000000",
+        "coverageAtDeadlineBps": "3362"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "450000000",
+        "coverageAtDeadlineBps": "3362"
+      }
+    },
+    {
+      "seed": 4252172479,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1777000000",
+        "coverageAtDeadlineBps": "3047"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1777000000",
+        "coverageAtDeadlineBps": "3047"
+      }
+    },
+    {
+      "seed": 3741458,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1315000000",
+        "coverageAtDeadlineBps": "5325"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1315000000",
+        "coverageAtDeadlineBps": "5325"
+      }
+    },
+    {
+      "seed": 1061702473,
+      "family": "benign",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1144000000",
+        "coverageAtDeadlineBps": "1977"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1144000000",
+        "coverageAtDeadlineBps": "1977"
+      }
+    },
+    {
+      "seed": 2604325908,
+      "family": "drawdown",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "17562"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "17562"
+      }
+    },
+    {
+      "seed": 269490275,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11584"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11584"
+      }
+    },
+    {
+      "seed": 3634537062,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1535000000",
+        "coverageAtDeadlineBps": "4274"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1535000000",
+        "coverageAtDeadlineBps": "4274"
+      }
+    },
+    {
+      "seed": 3848001165,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1211000000",
+        "coverageAtDeadlineBps": "3948"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1211000000",
+        "coverageAtDeadlineBps": "3948"
+      }
+    },
+    {
+      "seed": 1834616456,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "41842771141",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "802281",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12338"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "50541200451",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "952618",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 1273198663,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "114478886013",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "2776236",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "241087165772",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "4620767",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10787"
+      }
+    },
+    {
+      "seed": 2010601722,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1074000000",
+        "coverageAtDeadlineBps": "6182"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1074000000",
+        "coverageAtDeadlineBps": "6182"
+      }
+    },
+    {
+      "seed": 3493598225,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "904000000",
+        "coverageAtDeadlineBps": "4570"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "904000000",
+        "coverageAtDeadlineBps": "4570"
+      }
+    },
+    {
+      "seed": 3039018556,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "261930349302",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "5065472",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11274"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "383412126867",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "7827619",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12500"
+      }
+    },
+    {
+      "seed": 1088914539,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "16278"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "16278"
+      }
+    },
+    {
+      "seed": 3043380942,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "997000000",
+        "coverageAtDeadlineBps": "5828"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "997000000",
+        "coverageAtDeadlineBps": "5828"
+      }
+    },
+    {
+      "seed": 3894740949,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "198782491800",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "3744497",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11344"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "1340679",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 2335979312,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1277000000",
+        "coverageAtDeadlineBps": "3400"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1277000000",
+        "coverageAtDeadlineBps": "3400"
+      }
+    },
+    {
+      "seed": 2955600079,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 1,
+        "policyFailures": 0,
+        "cost": "2028511",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "55584114009",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "2067670",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 946198498,
+      "family": "correlated",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "SWAP",
+        "opening": "35287931095",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "2069672",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      },
+      "withRoles": {
+        "decision": "SWAP",
+        "opening": "35287931095",
+        "trades": 2,
+        "policyFailures": 0,
+        "cost": "2069672",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10000"
+      }
+    },
+    {
+      "seed": 3266377177,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "877000000",
+        "coverageAtDeadlineBps": "6620"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "877000000",
+        "coverageAtDeadlineBps": "6620"
+      }
+    },
+    {
+      "seed": 2744182116,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1142000000",
+        "coverageAtDeadlineBps": "5096"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1142000000",
+        "coverageAtDeadlineBps": "5096"
+      }
+    },
+    {
+      "seed": 2901700979,
+      "family": "new_invoice",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11386"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11386"
+      }
+    },
+    {
+      "seed": 2118617142,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10951"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "10951"
+      }
+    },
+    {
+      "seed": 1939628573,
+      "family": "benign",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "252000000",
+        "coverageAtDeadlineBps": "8939"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "252000000",
+        "coverageAtDeadlineBps": "8939"
+      }
+    },
+    {
+      "seed": 4283202776,
+      "family": "drawdown",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1952000000",
+        "coverageAtDeadlineBps": "788"
+      },
+      "withRoles": {
+        "decision": "ESCALATE",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 1,
+        "shortfall": "1952000000",
+        "coverageAtDeadlineBps": "788"
+      }
+    },
+    {
+      "seed": 3727120983,
+      "family": "new_invoice",
+      "roleStatus": "DEGRADED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "INVALID"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12299"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "12299"
+      }
+    },
+    {
+      "seed": 82588618,
+      "family": "correlated",
+      "roleStatus": "AI_EVALUATED",
+      "roles": [
+        {
+          "role": "Strategist",
+          "status": "OK"
+        },
+        {
+          "role": "Adversary",
+          "status": "OK"
+        }
+      ],
+      "planner": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11330"
+      },
+      "withRoles": {
+        "decision": "NOOP",
+        "opening": "0",
+        "trades": 0,
+        "policyFailures": 0,
+        "cost": "0",
+        "missedObligations": 0,
+        "shortfall": "0",
+        "coverageAtDeadlineBps": "11330"
+      }
+    }
+  ]
+}

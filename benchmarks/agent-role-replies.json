@@ -1,0 +1,4614 @@
+{
+  "generator": "runway-held-out-v1",
+  "seed": 12062026,
+  "model": "google/gemma-3-4b",
+  "cases": [
+    {
+      "seed": 3880590369,
+      "inputDigest": "4c648449716d02154e1c3edf5bca4b26cf77a9734aebfc846541ea26fef2a844",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "e7587e45398766d5b3d49e65bbfb55b824148d933861a29b56d4ace961f0e2fc",
+          "reply": {
+            "value": {
+              "amounts": [
+                "713700000000",
+                "712800000000",
+                "711900000000",
+                "711000000000",
+                "710100000000",
+                "709200000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "f8c4fb7443233df503f3176a1222b5b0479f72e80efb24fd27744f01353f91ab",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1942456076,
+      "inputDigest": "3d579d6ea59f8989f15fbe5b21f6d6cabe8550eb0afb9bba0f628c80fa62db76",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "e992d7e051fe0f97a086ab42045008f0c7125d35a49e3202eeea153e86efa22d",
+          "reply": {
+            "value": {
+              "amounts": [
+                "36520000000",
+                "41780000000",
+                "47040000000",
+                "52300000000",
+                "57560000000",
+                "62820000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "4c9c41f2aaa3327c02e93da0d08198484de678eaaf3400d64202054ff5e64d8b",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3448477435,
+      "inputDigest": "527755fe67fc97ec6152ddca24820870431b98988ffec0b1c52dd8bee92877d6",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "c33d42657aaa332bca193625430cb0803797a2abeacc878b8ed0740b45425ad7",
+          "reply": {
+            "value": {
+              "amounts": [
+                "23000000",
+                "24500000",
+                "26000000",
+                "27500000",
+                "29000000",
+                "30500000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "9984bc53f98fd56c5fe00e59a3b626737dc2feccd3f1659d7f3556f1ecc8b6cc",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 154181662,
+      "inputDigest": "d7fd509ac0efbd76459173f09e4e549191476567d6f0ba91a1096ce4c281415f",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "db0d16dd67b732ecc524b516ae535fbe03526882a520405e6576352e6bdcddfe",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1520000000",
+                "1680000000",
+                "1840000000",
+                "2000000000",
+                "2160000000",
+                "2320000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "6b6981b3ef3c8885c07f30cdd44a0eeaf7f47f6839a1034d5c08ab89349f161a",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3064006885,
+      "inputDigest": "50200c3fe94f6f8d13514b1b0d387aaeef53d7301d02ddcb59544778a9cbc8d5",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5b7faeb95835998c6659d7f0c99893f5d844826e9c974bad913fc86dfad26e99",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1781000000",
+                "3562000000",
+                "5343000000",
+                "7124000000",
+                "8905000000",
+                "10686000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "da27e7c276dbf5d1cc224a1d5bfc6009425015a1e578542ae3c0914cd6d1ac98",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "CONCENTRATION"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2323948800,
+      "inputDigest": "a48de96f7c78aa18a8e2772fbf99e559f0be741b97f4cb30e9761a26fdd4e180",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "1d60693ba7b1e6bd0c2c18e68d9301940cf9be1bc4ba6edf6164070b468d1ced",
+          "reply": {
+            "value": {
+              "amounts": [
+                "362400000000",
+                "378000000000",
+                "393600000000",
+                "409200000000",
+                "424800000000",
+                "440400000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "912fa8b319c7f45b302241205f8d673d0154e04f072d9e661fec926b9b1f0e08",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1005147231,
+      "inputDigest": "fbfc5f2c8c0014374821ac9d371ac5723dde8920ffa5160b6467d37964e152c7",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "175c1ab14812d494fda8370d8033119550f1efb2e90a7d15d198e513f2a6fcd9",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3625000000",
+                "4187500000",
+                "4762500000",
+                "5337500000",
+                "5912500000",
+                "6487500000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "037d16ef5c8e76ce03c0c71565af8ee8107e10a6764f833403f637e49d85375d",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2083329586,
+      "inputDigest": "6e4d9759cafdf8bb181199ac9f14847eb875b8c202edc11736f8c21833676e68",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "6447b04ca7806ccc7a3cff212a260a015f3b96773b9336b04005921827fd2450",
+          "reply": {
+            "value": {
+              "amounts": [
+                "18420000000",
+                "23560000000",
+                "28200000000",
+                "32640000000",
+                "37120000000",
+                "41600000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "fab99acdf533f4d085cb2f6242db44409dbee2f208af63a71f2af8287b5c5f8a",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2893217769,
+      "inputDigest": "d483885d6150582989ba5de26fe1ff1c8b575ecab90bb33679aae26a2a837d8d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "c52dd88bbdda4f334af68597fb2db28e870a9bdbb2301dd74f6db4b60d28dd77",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3820000000",
+                "4150000000",
+                "4480000000",
+                "4810000000",
+                "5140000000",
+                "5470000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "a9315567a8c8cd57184d3c857ccddd468124d4c52a8626b6ac60cdfdc9044705",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3455961140,
+      "inputDigest": "05fd34023697b8f67ad2b16eb098fd64a8626195bb1ef89dc4f1a1b2d3f75df3",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "dd65df6a607cd19dddcf03b1fc096423c0b0a3e44c7d4742abf9c4343e06d300",
+          "reply": {
+            "value": {
+              "amounts": [
+                "16320000000",
+                "18480000000",
+                "20640000000",
+                "22800000000",
+                "24960000000",
+                "27120000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "0fa90f2bac04000c79b523c19b44997e902e28ebe6d787953cd7d8913a2d3d6a",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1563088387,
+      "inputDigest": "39750d05e8d8a241907d8a418c39e0363664f2c33e96e7f0896398f500f1b146",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "014db6be3e41e35525dc11eb0b575461c7aa285b057a2a15d1122cfeb614b448",
+          "reply": {
+            "value": {
+              "amounts": [
+                "471000000",
+                "468500000",
+                "466000000",
+                "463500000",
+                "461000000",
+                "458500000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "208693dafb57f69f814f5130ceb98ffc0019a3cb48c4da99f3639d1a9677196e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4012639110,
+      "inputDigest": "0221b6ff9e419e206a55feb9e673d7b8d927395557f2a0d6a6e8c3d3eb28fe36",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "1a89db19a2d193ce5958d7ce2af676edde90c74dbd7f35f34312cea41356c01d",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1832000000",
+                "1965000000",
+                "2098000000",
+                "2231000000",
+                "2364000000",
+                "2497000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "511a5074dc7671301f8273de988e4b97acd2c7c380ed18f4fb95d14bc8b91764",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1126729005,
+      "inputDigest": "28be8e80b5b7ba3d7c4002f9a17b82a1791b349e974f84a6783305a5c2cb516d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "17eb478b597e120efe9b2723cd0223a81fe0c949417b16ae6f39f47164433d28",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1563000000",
+                "1248900000",
+                "1035600000",
+                "822300000",
+                "609000000",
+                "405700000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "c04c0f1336c6a06b01c0ceb36be31ab12ac5f571ade901e8d0d1e87c545d245e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3421676712,
+      "inputDigest": "b60d4503f3efc4e3cbf464e2fdb2698d9043d17a8827e9ef78c755c4fa422c8c",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "dedfc57543b927351b6d4a69437799d4ce2407cba6604cd59b1b5caab94caf0c",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3820000000",
+                "3950000000",
+                "4080000000",
+                "4210000000",
+                "4340000000",
+                "4470000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "8f936ab2276e8d708a88fbc0f231dc2f5ff8db52c12115db350a4b22cfd5cbc4",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1506033639,
+      "inputDigest": "d0970c05c41b32978138d2658cc2924200ec4038ee086bde63c9b1804f606a36",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "34dd49b7babe96a1a8d041f88af82254d5ac78f6862a0926ec4830d416906dc3",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3825000000",
+                "4167000000",
+                "4509000000",
+                "4851000000",
+                "5193000000",
+                "5535000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "a9fab1d004de4632ca84cd7cf09b73a0bfb035d5cfacccff4fdf9553ae92c5ba",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 980106266,
+      "inputDigest": "2cfb179d861ca7ec19470fa92b1286386bf96ee26fb997ef418a4efd283ae613",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "a0ec6e718ce0433ddfa632224bd3b36e24903c6d7a1d930cd3a543f076563b39",
+          "reply": {
+            "value": {
+              "amounts": [
+                "350000000",
+                "420000000",
+                "490000000",
+                "560000000",
+                "630000000",
+                "700000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "b295fd04d00086d77857b751092620731f15b36ed8c98592fb57b05ae518bf03",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3428670641,
+      "inputDigest": "40f8fd9a4746dd7217364285cbaa5c0f2f0bf41532d97e0cc2717c084197aa2e",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "43980994aa0f266df28fc27e7b20748acc622e09433650cea46f7883a06c8e41",
+          "reply": {
+            "value": {
+              "amounts": [
+                "36250000000",
+                "48750000000",
+                "61250000000",
+                "73750000000",
+                "86250000000",
+                "98750000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "fa401550737d1fde4496ebff1f328a8778ae6af365b1653ec5c4b7315a487fca",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3714330204,
+      "inputDigest": "73c458cb7dd1cc0607500aacd761488b2cc7eaf6bab31ff7219b77c4fd87a41e",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "709bc003f7af7cde97928bb49c928af13afa7da54a0cf0a32c16150ef1ad11f6",
+          "reply": {
+            "value": {
+              "amounts": [
+                "32580000000",
+                "41270000000",
+                "50060000000",
+                "58850000000",
+                "67640000000",
+                "76430000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "45189b58989415861c071d3ef702d89ca7e840c4e8ac9b3d76a83c4661368a59",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3959027211,
+      "inputDigest": "24604cf584fa6dd21f19bd3b1ad02b4a0795d57f3769ec9b5356f1441ab2a74f",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "dda19a7f60af42584dc520a09f080951d17989d7581fec870a408b337bada2c4",
+          "reply": {
+            "value": {
+              "amounts": [
+                "36250000000",
+                "41700000000",
+                "47150000000",
+                "52600000000",
+                "58050000000",
+                "63500000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "5021f7989d1550068283ce7d3b558a0b2e8ed291f82f1eb6da6123804920cf89",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3611022318,
+      "inputDigest": "03f343908637932459c8905f0a9f83f699b73b4eeca87659f1ad6a945c807ec8",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "856954e660198777fb4dcbb5e0ba73c51e3d072a0fadf29689e3e65a5bf2566e",
+          "reply": {
+            "value": {
+              "amounts": [
+                "240000000",
+                "360000000",
+                "480000000",
+                "600000000",
+                "720000000",
+                "840000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "847e4253a496ec3ec5164fb77478b36fbcfe08d1b2f8a29e0af55b10046bc783",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3005713013,
+      "inputDigest": "9ca351b7b0e778ec1d405a863abbbf94163f47949c61cffe31c5da354950be32",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "d875296017ac5b24ca52b4cbd1990158c3a3bded60ecd483617819dd88fe5b9f",
+          "reply": {
+            "value": {
+              "amounts": [
+                "149900000000",
+                "123500000000",
+                "987600000000",
+                "754300000000",
+                "521900000000",
+                "298600000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "81047c6f2a2ce785e023f892a7b3fdebe77176042c79e2c3d691f5869295c67e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2617809232,
+      "inputDigest": "c3423c5ef823f5c116b7762fc304b36d543cbb52ea59465beca8031d337dee13",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "84888f3546dce597225ed143bea37a2ae1397f4644540dbda4546e8d0cc3eeb0",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1639500000",
+                "1748200000",
+                "1856900000",
+                "1965600000",
+                "2074300000",
+                "2183000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "0a8dfe6b7d20c12d6905088ead032eca6a4db488fe3cbeac8b5b625dbcf1fa18",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2395249775,
+      "inputDigest": "7027f6204d6d25478350ce497f512f4d1e7c93bda3d585176836e6fb51d8bfa1",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "f3b11236c06c5d53b441c5e94b62919d4d022617db77ebc3505d1de750399f2f",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1262000000",
+                "1262000000",
+                "1262000000",
+                "1262000000",
+                "1262000000",
+                "1262000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "b4a2aa1cc378a04d276efa5576b1646d9cfd23e12e6f2318f009b57edc9264de",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 429268738,
+      "inputDigest": "7e77bee996f8fd039cdfd323a46f2b57bc468b05ad4bbc2c01dc62ecd5363dc7",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "9ec5ac72ca07d81ba115e351a6b48f8b925f6a94c233fd42b6f9ca9fe95542f1",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3625000000",
+                "3780000000",
+                "3935000000",
+                "4090000000",
+                "4245000000",
+                "4399999999"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "8d7357e3a7577339a976430f092e15a6b064296d9f72a412fcb1d6b525e9bfd4",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1620791929,
+      "inputDigest": "db63087ee657fb33a7733ae3b5466d91da64ec607998b99085639eff96d999e5",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5e7aa44344d23d404d5abfe5cb7337cb695ba3f77e326e40704f801597c39116",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1720000000",
+                "1840000000",
+                "1960000000",
+                "2080000000",
+                "2200000000",
+                "2320000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "d70b435d195527c5404d92d9babac8cb70edc16d99689809562a7c1b807f9b34",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 352278916,
+      "inputDigest": "5a803d4fe51029da1ba42772441d0e575522b17e4ef6be2fb5b47d7c25b1fbae",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "550ad46556f48fe5384ce76143bb842680551f7c3fe34c048851d597295ad876",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3258000000",
+                "3316000000",
+                "3374000000",
+                "3432000000",
+                "3490000000",
+                "3548000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "71c395f761c34879d2b10d7a19127517f4fd3047d0e60d416acbb1f279177457",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3371505427,
+      "inputDigest": "e17414c6c15661bc19502c44dc3ef8eca188493d5e94020ea82b809868148e37",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "63d8e3dab710c50a95527068881e7465eb5973e9e5cbfed8e861225a2fc61acd",
+          "reply": {
+            "value": {
+              "amounts": [
+                "562500000000",
+                "543750000000",
+                "525000000000",
+                "506250000000",
+                "487500000000",
+                "468750000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "c88f60460e55eee385282e902707f23d6ae4f97945242f74be1a8fe6127ce22d",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1491972438,
+      "inputDigest": "792afb160d40991a5140dba17f79904e287edc87254d73e8f374b8e603fad1b2",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "c583eb065ef417518cabf616c9bc9ed6f6da5e1e769152f73c6e91474d6b4886",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1852000000",
+                "1934000000",
+                "2016000000",
+                "2100000000",
+                "2184000000",
+                "2268000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "ac0bcca73d887b279a68467cfc3b57e2c295db7751559ca88dacb93c2cef7235",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3331274941,
+      "inputDigest": "0ff88ca41750cc6e9693786c7dbc203b1ab47f3f925a1e646ffd275e7727f047",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "cd777298031e24e4882dcdd4840e7e1ac0a910a16110f0c66aed3b203cfe0857",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1824000000",
+                "2036000000",
+                "2258000000",
+                "2490000000",
+                "2722000000",
+                "2954000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "48a6099f85124ef93189f7d8acf8f8bd895f0ff6bfc3173edbc6979763b73a61",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3972342520,
+      "inputDigest": "5b996422b068bf3e9fc4e3c0e3ea9071094a8da7a555385ec33ecac239450481",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "3b5550cd744bb2aeababd84454be1d4d7b4f2fd66d0da418389c12d999cfa39e",
+          "reply": {
+            "value": {
+              "amounts": [
+                "348000000",
+                "696000000",
+                "1044000000",
+                "1386000000",
+                "1728000000",
+                "2070000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "05cbcc049353f777aafe8d07c71febf516c68d4b6958a44c13836f71a1d806d5",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 949520887,
+      "inputDigest": "be57d7d8bc2d0e88bdfbf1cfb9016de7fa45be51bc81ec605d701961f67aed9e",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "a38f150c9d336c7776dcca29198deeab6a6bd94f631dd8985a471a3b9ffd41ec",
+          "reply": {
+            "value": {
+              "amounts": [
+                "419100000000",
+                "385200000000",
+                "361400000000",
+                "337500000000",
+                "313600000000",
+                "299700000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "e2719dc7237b75c07011ee508cab4f7af6594484f9a832f694b5157e7127dd8a",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1548050154,
+      "inputDigest": "2b831414393683056734331673fbae2a6f98263d414023cab75fff2de3766dea",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "9d28fa7edd0c5fcbd3a32cfd742634a99144beb92fca3a83cafa29e2b5fde191",
+          "reply": {
+            "value": {
+              "amounts": [
+                "128200000000",
+                "64990000000",
+                "32495000000",
+                "16247500000",
+                "8123750000",
+                "4061875000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "20401173e9176affc8a473105b7c6ad03968d43948b30763313c9db2a931e3ff",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3567255873,
+      "inputDigest": "fe734e2fb197647296d510d7dcfdd81be78fcb9595cd82bb11641314e4a6d1fd",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "1ce4413a0f0ced2f2cc4387d8474bee4c6e81e448b5e7e16eb0dd6c6f71a1160",
+          "reply": {
+            "value": {
+              "amounts": [
+                "324000000",
+                "648000000",
+                "972000000",
+                "1308000000",
+                "1644000000",
+                "1980000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "80c3634ff898b0623e56af8c4d03cef885fd0d509524c879ff57e3bcf276fa19",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3899124140,
+      "inputDigest": "d18f3ebf9de67a354d330ed5782132d41c6fa5267bdf08338bd7912eb1195a5b",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5b4fc89393d4e7845ef96b1c6a4360893071a7f41d99cf1e5c9fa8bcb8535091",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1824000000",
+                "1908000000",
+                "2000000000",
+                "2096000000",
+                "2192000000",
+                "2288000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "7e659324468a8f43a7986cb4427a870bdb342c881c27445e9e7f0bb8b482c2f4",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1117542683,
+      "inputDigest": "61dfe3201f545efaed762c425a0bb29451670939e00194d0684cb859e62f232c",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "0eba9efe7eb84f9eb5054b82532aa2a7bdb9c6ae82a82f4870c017a8e5c1d262",
+          "reply": {
+            "value": {
+              "amounts": [
+                "258300000000",
+                "261400000000",
+                "264500000000",
+                "267600000000",
+                "270700000000",
+                "273800000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "5e3b3f96fd963650cc94c93357195e0e62b7e3e795f24c85b07e7759306ddb67",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2642623422,
+      "inputDigest": "2d50be07ff13f0e00a4ec661042097c7c557c159bf75362e9744bfb914e8aa68",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "a26f25950f58438774d09bc728c11b06f8dcc9878320db439477c99f7e5dbc72",
+          "reply": {
+            "value": {
+              "amounts": [
+                "370900000000",
+                "356200000000",
+                "341500000000",
+                "326800000000",
+                "312100000000",
+                "297400000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "b79b3919f968e4d6d69c8bbe6358c264832c2f20ee41c8586e6dd6e9a0b7038f",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1534373893,
+      "inputDigest": "4628f1b5dc7f8ec62816ac82d72e9c00178fdeb0a8d11010b36d74ee2b21056e",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "df1c5abc8532bbdb6949e7951216904fcb3b02c77f2a78853d8bdf865dec1822",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1234567890",
+                "1345678900",
+                "1456789000",
+                "1567890000",
+                "1678900000",
+                "1789000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "b130c32a7c83e1592694886d7209cb204ea82bd1bd442a7128038b1f390c6523",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2415583648,
+      "inputDigest": "f4bebec1d8bc83979a6e26de5a22ddac6248a1c5b5f3ddc2ec0df68e47358e9f",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "d5df02f3ecb5ca7a827b2101c92f9e2d604ef5656bb18f96001fd5d822783674",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1344000000",
+                "2688000000",
+                "4032000000",
+                "5376000000",
+                "6720000000",
+                "8064000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "ac87853bde85f32fa1348095060245515d04fd5132d5fed8127d0ff3c6e059c8",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2326931583,
+      "inputDigest": "a8ae70b1ed47c3affa2259281f89a65a4572a8c23b8a31c217b57515e5da2e4e",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "4dcb4260dd44f526c4c1ceb223a7e3bca154d239b0d0f66755fc0deba52ed629",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3620000000",
+                "4150000000",
+                "4680000000",
+                "5210000000",
+                "5740000000",
+                "6270000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "3ba13ebc1a744fc98330926e1b417867be5a3f2a959b32373554668029ba5e2d",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 939826130,
+      "inputDigest": "a490f871a6ece81e22f3a22a9c94e6186073f7b3163fae4f62eb2d2a5fcc9a11",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "4a6999c100ea94e828a667964767268207301ff694f8fff057ac64eb4fc093d2",
+          "reply": {
+            "value": {
+              "amounts": [
+                "317200000000",
+                "317200000000",
+                "317200000000",
+                "317200000000",
+                "317200000000",
+                "317200000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "94f89288dbeb7f1f4d3979204da516552143769f60522e4dd8d72c620c1ecd08",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 574785801,
+      "inputDigest": "faf257223cba9d8bac0d80983bfb5be474b989bf7115b18604cd0e39d63ea74d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "1837dc6e1aac3ba24e785e6f89053a6cdb3dd63179f82f822d74444bd82446e2",
+          "reply": {
+            "value": {
+              "amounts": [
+                "378400000000",
+                "352600000000",
+                "327800000000",
+                "304100000000",
+                "281500000000",
+                "259700000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "358283f15bf36b90421b7906d2c9a33b3564c3c11c7baa5753908b792c8771cb",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "CONCENTRATION"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3729424084,
+      "inputDigest": "82aadfa30ba956504b63fa3fa47d175b09ea84b68c46a98c610565c26134c735",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "ae6810b0e2a6927039df23f18adf80dc370872cabeb9a32dc0f8f69247e47030",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1250000000",
+                "1500000000",
+                "1750000000",
+                "2000000000",
+                "2250000000",
+                "2500000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "19b5a5dc11a928b484e81f6beeee7d64180247ac6170e78d508a8fe3f18545b1",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2540952611,
+      "inputDigest": "b188670b1fdc07f7ac7e067c60179c9fea3217fb4d0aa19f0082f57041a8c8b7",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "a201fc85892590d06eeeaae1a70ea7f9c22e793f50dc6b5ae09a661135918234",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1234567890",
+                "2345678900",
+                "3456789000",
+                "4567890000",
+                "5678900000",
+                "6789000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "ef552e15f36209c9127f11605482a9f7e2e9171e494cc241204daf8bc28ff069",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2524058406,
+      "inputDigest": "23a01523b4d5d22667fba7710d5d6d6a63fda9e4acfd6df99bc74cc20b7763ec",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "2a1d2b4001bb4e25d3f1152fc5031c5b3de8e65315d7a77c075c6fb13c7c6f6b",
+          "reply": {
+            "value": {
+              "amounts": [
+                "143000000",
+                "162500000",
+                "181700000",
+                "201000000",
+                "220300000",
+                "240600000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "9cca9e0b87c327405c373f3caf31a8d7f3f7f842fd7ef8b029ef11a3328b5200",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 848367693,
+      "inputDigest": "bf2d6866059728e0c379abdbb58f0b14ffead4235f8e43e0bf3b25e634800c6c",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "71a34899165463bbfa7f152f3e4971ae13a47d6c2026f32abe897d412795a55e",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1893000000",
+                "1893000000",
+                "1893000000",
+                "1893000000",
+                "1893000000",
+                "1893000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "8e5d3bf9d5008de3f72bcf8bb69b705d473f3340ac657587506e1cafab6db181",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 835745096,
+      "inputDigest": "a7ba8aa2a34ad7b95326965a00d07f968a183defda222810291b0835bba1040c",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "83a35a18cba3a6d90df6af55c316594d24d8e5ed295157fd10c90b999081a285",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2835000000",
+                "2760000000",
+                "2685000000",
+                "2610000000",
+                "2535000000",
+                "2460000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "164435004f9ed5ea24841ac6d0c27301ff03015efc23fc165c9767b6cefe704e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1187485703,
+      "inputDigest": "9c191180a2e87565d1cf59020963ce59a0c664714053b07b5a474b30e85a1e05",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "552b5910602be2e99e184330c250d1c02d6e992861f2dd1cdcb91673e994b971",
+          "reply": {
+            "value": {
+              "amounts": [
+                "39000000",
+                "78000000",
+                "117000000",
+                "156000000",
+                "195000000",
+                "234000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "1396d233924a2785f67542086fe6de311aeaa47e0860ffe4f7c95f71d0cc6457",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 869496250,
+      "inputDigest": "a38e1fa36bedb96a71067a43e76d371a52e6c53fd624aae6b2909fa1895bcfbc",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "1581f68b98219cda5103f5b8209fd775a8d39173723047cb0fcc7fac151d66a3",
+          "reply": {
+            "value": {
+              "amounts": [
+                "259800000000",
+                "176400000000",
+                "125300000000",
+                "96000000000",
+                "73800000000",
+                "58150000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "cdbf72eed43276102fba39f218c120db0f210c2a4a24c3a6da8f93129db15045",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2654865873,
+      "inputDigest": "bc684177e8c7b8cd1b9c441967235bc6539d2f5b915695e59d9fd4568c539903",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "3c25298010203451e9e43012c1e1a809c6b535c58e2efece74e65d2d8675dccc",
+          "reply": {
+            "value": {
+              "amounts": [
+                "107500000000",
+                "98250000000",
+                "91000000000",
+                "83750000000",
+                "77500000000",
+                "71250000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "d1b49ad4f49520c0d6930497ddf7d3419174feb28954e6c734b71d8fbe2c07e2",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4075272444,
+      "inputDigest": "1953d29a37795f12b212011ea6a14c9d8b211d055085f13986050b215bf7547d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "0c28fad6979f38b08accc7e4e465218a6497bd81e56e78ca787f5b764d2f8013",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1684000000",
+                "1684000000",
+                "1684000000",
+                "1684000000",
+                "1684000000",
+                "1684000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "61632ada298eb851e76b49a1b22702badd3b181279b62c6b11bdfc8824f785f1",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4135829547,
+      "inputDigest": "7f3d74e7fc68ef1f3cf3dfce5d9a3acb4e18ae44f1f80e65303f12b7998808c4",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "583f4a1a8142470f5ff0b0c78cc2ed46914bf3923260ce7e0e785fbe01d97aaf",
+          "reply": {
+            "value": {
+              "amounts": [
+                "35200000000",
+                "41890000000",
+                "35200000000",
+                "41890000000",
+                "35200000000",
+                "41890000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "ae4c39b94ef771b9c046ece1ce9a5921ad84d44fd9eecbaef74c9dbf1c6ee934",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 65263502,
+      "inputDigest": "5b0f3334aa2c7f3447270e1aad049086450abad882d44e8061e9afab55a4cd30",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "50f2f3301b54ad5dca96992e9c5353cf9d09e82e50bb39f1c5dcb58cc1c1d098",
+          "reply": {
+            "value": {
+              "amounts": [
+                "360400000000",
+                "320500000000",
+                "281600000000",
+                "242700000000",
+                "203800000000",
+                "164900000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "4235fdc3de565d721336816af00735b2eba315168435856249a2466985bb81d7",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1136753045,
+      "inputDigest": "d27b9107f4b7b5391651c1cd53c170aa039294cdb0e2601c1cd3bce028ff86b2",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "4c4b2408c76a94f89687cd18bbbe252226cc1464d0338a361a90e2c5ae5004a9",
+          "reply": {
+            "value": {
+              "amounts": [
+                "162500000",
+                "174300000",
+                "186200000",
+                "198100000",
+                "209900000",
+                "221800000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "93faaadea6b158727b69d40e3d8c589682f9cf7e3bbd7c3645e8c3a621e5604c",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2738912752,
+      "inputDigest": "f65c9dbee1cba80fdbbf972c9e6bc9078c4b97c04d95d37836dd3bec2665a969",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "4c449590d6868d7e33ae7df37fee6131faf4da30f5448a37b9cc91f215a23f5d",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1675000000",
+                "1648000000",
+                "1621000000",
+                "1594000000",
+                "1567000000",
+                "1540000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "c8cba0476f5f8a8304f6cd542f8909aef71cdfcd9177e9a06bcb725fea08047d",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2236807311,
+      "inputDigest": "1643e76dd554487eac3a7bb33ffd0b869024b4892b0f97f47e4167c96e3dcf0f",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5ce70e7f1de35f6137d16c0ba97874a6a674b8d59b55d78adc23e45e88e11616",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1782000000",
+                "1654000000",
+                "1526000000",
+                "1400000000",
+                "1272000000",
+                "1144000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "137f56c7e88f9e161c883afe27b8cf8c6e7ecd9c279e35cd501123d987fe66fe",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1453690018,
+      "inputDigest": "c50f721f4b472a392d8de78bdbb64e18792c9fe1dd0b8fb67dc84a29e77438a9",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "6025e55c25e2e6c1a2561b322daf08775353c132e29723c88c60f4dd13525e1e",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2460000000",
+                "2730000000",
+                "3000000000",
+                "3270000000",
+                "3540000000",
+                "3810000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "75f8606055db5256b27e0907cd3829e02bb14864272bc722d94336c11601ee59",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1420927897,
+      "inputDigest": "74d826d00770534f0606afd24a222aef47dd488c72254f72e2c37a9e23eb04fc",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "659d1d781cb832750787bd21b232350eceb280b58bd91a3dfb39890b70e02793",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1825000000",
+                "1697000000",
+                "1578000000",
+                "1468000000",
+                "1365000000",
+                "1270000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "7e316d6d9e1507315296331d54713788b6a710c9ea3507ed5fdc4b68f5c1c39e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1251227684,
+      "inputDigest": "c2d1def9d9f35ccb4ba42ef5252cddf264a8623203c780ddff5394da5c1fc1d5",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "d66aa34455e76e7a57f3676b51c20193856485f188d137864d153ddee3eafb62",
+          "reply": {
+            "value": {
+              "amounts": [
+                "325000000000",
+                "412500000000",
+                "490000000000",
+                "567500000000",
+                "645000000000",
+                "722500000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "a458fe5a6c3f8adcb0b77d107cb9591341d971d989d59ef701633f933f987b5f",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2413307187,
+      "inputDigest": "eab43900ba1b6111cfe45817c59f83abdaf63d24c32449318720bb68edb2fdba",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "669a3498541c60abd0d096ff4555c4baa90b7bdd62c56ab8aec7f6c5498b57c3",
+          "reply": {
+            "value": {
+              "amounts": [
+                "253400000000",
+                "267800000000",
+                "282100000000",
+                "296400000000",
+                "310700000000",
+                "325000000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "843e5ffc283bfca33a4131e3aefad1b1a6c10495cec1b7e534689455bc5a0686",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1261840630,
+      "inputDigest": "5e4ff55b5e823ea27e10825b36e09410ec3980e8da89cd5411f9a0438f0af848",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5acfc5f8fc5a21227bcb4f08568d29525bb22760e3b2f4e1884ac2a4822b94e5",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1635000000",
+                "1635000000",
+                "1635000000",
+                "1635000000",
+                "1635000000",
+                "1635000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "149ffd243a006866097846b281cbb343ca00b8d2407c1f56252b03885cc354b1",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2726759389,
+      "inputDigest": "612998758db8c8d32b0a9dd3cd4e1051a2a8a813a834c3829a7a61584e0797e4",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "e3a91ac8e538ba964d5c56f631d8b37577f6cf64b5a1b18e7840e1f2a7dfcf11",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1421000000",
+                "1635000000",
+                "1849000000",
+                "2063000000",
+                "2277000000",
+                "2491000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "f5c6f1546880659fe0738b580478a44a55e19cc921c34a72db598ddfb87adfad",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1956223896,
+      "inputDigest": "2f2309787e776344151038690523424eb63ef72d7d5304a8e55c0040b33f3a0a",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "263dcfb62a00c5d6f6735bbc1484fe4346d22759c5fec18716499ada92845ebe",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3652000000",
+                "4178000000",
+                "4736000000",
+                "5298000000",
+                "5864000000",
+                "6432000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "d35236b02af50b739b27f6ee2d7434e4dc1ab34d20026ddb0c8e9253a54e2c10",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2383571479,
+      "inputDigest": "2fd9101403ee80307b3c03be930c6e55767fe0109e1a83abb89fa249c9b30e8d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "9d5dd1722f8edeec774f8b1841b2a079769fe70702d8fe78d1bcd649218a0473",
+          "reply": {
+            "value": {
+              "amounts": [
+                "143000000",
+                "286000000",
+                "429000000",
+                "572000000",
+                "715000000",
+                "858000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "99fdcff762352b8fef7b61b62c3c67aa8a81d34055c45379ad6c53a07505cbf1",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 635601034,
+      "inputDigest": "fdb2be6232443a34c9112417d437cd64bb7e3bf8ec8265b4afa750a5c8b693d0",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "57545c727b22de93684046098e877b826efeb94bca2b44f7cc133482a75703a3",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2835000000",
+                "2670000000",
+                "2505000000",
+                "2340000000",
+                "2175000000",
+                "2010000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "5a4d20b3868a7449eb18f83d466e2c151469593565a6857b014f1501db921fcc",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4120933985,
+      "inputDigest": "0582b1f429c7299f60781070df2ac5bb55df89066658c6a9f5c484396cc54055",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "8a053db9437fef2a402f20c88ec2430be17dbe27192a5803b2453e08a2c72960",
+          "reply": {
+            "value": {
+              "amounts": [
+                "82500000",
+                "91250000",
+                "100750000",
+                "110250000",
+                "120750000",
+                "131250000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "ca850d85870d71de8144c5927e8205e5b5f853b3b9dcc0905657d06133d8a16b",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 876125260,
+      "inputDigest": "6cbb3503e14eee5ba137f1cec8fdde6cffc7c7dd74ac28296aa70ecdfd67ddf3",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "8993c68a7a399d1b2be6c40260bbaceb0d88638653367069f79377f701ab6606",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3682000000",
+                "4157000000",
+                "4632000000",
+                "5107000000",
+                "5582000000",
+                "6057000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "e557400af4de9c2e470ab8329f8fe43e7b93979ddbed951808c25cfc05aac310",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3036752699,
+      "inputDigest": "c88ceb2aa2a0d7a7edb0eabdbab6608701da563778d1613e7c352e3081c58b72",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "1d8e058a3f7bfbbbd46b0ea42d3e61d3b5658d8973523bca24a0ed7a560df845",
+          "reply": {
+            "value": {
+              "amounts": [
+                "35820000000",
+                "41670000000",
+                "48520000000",
+                "55370000000",
+                "62220000000",
+                "69070000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "4fa5bfd1fb27fd54cc67ce073f79e5c5119b55e8274c61eebbd5e011b1733c86",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 494577502,
+      "inputDigest": "5571e6acdd9fd8acea33862888e83ce3df574e35168d4d452645f92d3bfe399d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "61f34c36ab71e48ee2dc113966b8739368a941a3c12fcc11e335d9652c4c757a",
+          "reply": {
+            "value": {
+              "amounts": [
+                "36825000000",
+                "41790000000",
+                "46855000000",
+                "52030000000",
+                "57215000000",
+                "62400000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "281bb47a5dfb42277755ff834c4a7b03ed1438bd48bb63d19caf8f7fa0373b61",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4068927269,
+      "inputDigest": "cf63fe6960b0cb138504247bbc382ba159343e7662d14ff954806640d29ac13e",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "56d5d93c413b776b7aac6635cb741497fea63733c83ff0c0f4a5de83d73782ab",
+          "reply": {
+            "value": {
+              "amounts": [
+                "24380000000",
+                "19670000000",
+                "15410000000",
+                "12438000000",
+                "9670000000",
+                "7140000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "60587bae8552eda5be18d461982b1820926e09b96bf255ad4ce7f41086878531",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3757993536,
+      "inputDigest": "cfbd742a4cee82a6f1824de3b3e257871520974b87db219069ee1b2773255cfb",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "cf49be0ddbef1f7f57fbd60c45a0675eb7038e58411088784e2666dfeb679d45",
+          "reply": {
+            "value": {
+              "amounts": [
+                "140000000",
+                "280000000",
+                "420000000",
+                "560000000",
+                "700000000",
+                "840000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "ea4c2c88df07155c37bcd765b2ba96ed07c2ff199f0334d90be3ae10d4a76ddc",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3230141599,
+      "inputDigest": "9918cb7a2bb4c31d7c39ec37f57f0622a860d70c35e26963e415c2577a8d12d6",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "85a54e4c738f237224033a21c9c8b0446937462617360ac48af4ebc30ea5f181",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2456000000",
+                "2456000000",
+                "2456000000",
+                "2456000000",
+                "2456000000",
+                "2456000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "f52d2bd63fd0d3aaea60963e7ce1772cc7bc64b32efdfe7e3115dab1628b564f",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1944449394,
+      "inputDigest": "b8cce9739a1c2eb2096eadfaa8540e3d62eacf1acc85f454cdf4cc1d8718e367",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "6bd41c19687bf56d5cf186151e4eb6958fb9c67435f994a08bf289ca71269c1c",
+          "reply": {
+            "value": {
+              "amounts": [
+                "854300000000",
+                "762900000000",
+                "681500000000",
+                "609200000000",
+                "537800000000",
+                "466400000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "dd121eb70ace5a95e6b94671bf5ce273d485e11133e4275a613e370afeeb934e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1366401577,
+      "inputDigest": "40e3b06ec33687dba035d7979ebcd593af127c1280487223f423a501cad663cc",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "d044f03d5245e36957a991e41b00561ddd0d6dfb286ebc95b9a06d2a7e1dcafb",
+          "reply": {
+            "value": {
+              "amounts": [
+                "524300000000",
+                "487600000000",
+                "451200000000",
+                "414800000000",
+                "378400000000",
+                "342000000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "0246d871a1caf0eae5cea39e92796c71176e3dd448a75e12a229cc2502d8f8aa",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2077328756,
+      "inputDigest": "e2f57da1b4ea1214d66311e4f66e9028b8f8627e1d83abfb4cf18e48309c813f",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "d2a08a6ae292419eacc86e630f404a2c13829bd04920463ed070391c9a11f114",
+          "reply": {
+            "value": {
+              "amounts": [
+                "259800000000",
+                "234600000000",
+                "210400000000",
+                "186200000000",
+                "162000000000",
+                "137800000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "dea16582865baaf2c77c09f76738d16458da9cbd8d82a46cebf721f5d4316216",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 160625219,
+      "inputDigest": "b641f1f358da71eb05fe70790b1f42fa6633ffe4e4e2a7726da2a036271e8f8d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "53dcb965a9a1e5bea85aabf83d05244138100fca8389f4a658d612d3c9014434",
+          "reply": {
+            "value": {
+              "amounts": [
+                "6825000000",
+                "7349000000",
+                "8265000000",
+                "9317000000",
+                "10428000000",
+                "11576000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "725401b65e852e1edded53f6ff26233529de2a4278f8b5ee524f35345640e797",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3992384198,
+      "inputDigest": "b560142086657630f9347740df51762863f65486b2fe257fb522b67cc8647c62",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "85a4f852b1533c55f58ae2f608cc24013a4dbb22e7393bb18d9c14a03c1a33e0",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1472000000",
+                "2944000000",
+                "4416000000",
+                "5888000000",
+                "7360000000",
+                "8842000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "290022b2585778911130f52727a6a80ac978fb0623d3fb99974bafad60647953",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1812605805,
+      "inputDigest": "2e41ad65955c6bb62ebcf72afc776f1b37b72bff1c32e0eebe34bc2fecc1728f",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "8d5775a11af7bb09c1f11be8fd11d006f9212feab3b19d4e3e02cbd3caa3a652",
+          "reply": {
+            "value": {
+              "amounts": [
+                "325000000",
+                "417500000",
+                "510000000",
+                "602500000",
+                "705000000",
+                "800000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "c5747cdc4195b984e2b475b18f27be37b5b6b0bcb8337c698788370d7499356e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 65377768,
+      "inputDigest": "5fb753b4a534c532b912b490a2b1cfc87e8f9cb64087a8d87006da6bda8573e8",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "299da64ea1b487e5b0c07368c19ea91d6883e6102f02fc38fee6c981559746b9",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1825000000",
+                "2367000000",
+                "2819000000",
+                "3271000000",
+                "3723000000",
+                "4175000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "e5182b988aaa35b3e41f0e272a4512f4be0c16ec2e9089f6f81b53766ff8f443",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2356805671,
+      "inputDigest": "20db3172edd24928d56f676974085ab128874a1e8f21fb60ed44345c5e24a775",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "c166897b152599e5e2dff6510d3c7be4ca79fc9619126ed48ecbb044dc27e1ac",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1252000000",
+                "1249875000",
+                "1247550000",
+                "1245225000",
+                "1242900000",
+                "1240575000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "3ab4cd5cb1de755dac5d87d45850adec83b39cdc0f8ef62920b09b17dbc73486",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4269768538,
+      "inputDigest": "68a7b87eca4155dc3caa3aabfd3da346804d7f953165d806760c4b0203735aa6",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "938cbc1b07467776bbb2e71f10adcad0842fead92dbc73ad77539ac4466f2e9b",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3420000000",
+                "3650000000",
+                "3880000000",
+                "4110000000",
+                "4340000000",
+                "4570000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "a6404f89c3bddb39c03af0b85a1a99c6af7e866f25c88e8af58b58575693c5a3",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1701857009,
+      "inputDigest": "c40ceaded27ef2cdea0b55e7f9b47f4726f608a7008ca3388de0bb066c695881",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "b8d96e8d531acd706683aba76091d0fcd34ab0dbcffe3127ba7914fe8ae27d8a",
+          "reply": {
+            "value": {
+              "amounts": [
+                "210600000000",
+                "209800000000",
+                "209000000000",
+                "208200000000",
+                "207400000000",
+                "206600000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "e88f9b0b9221130a39caf87fdea4dbbf68e0f6c6758ae07e1952a73e315d08b3",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 217027484,
+      "inputDigest": "d6761203cec1818f5704319a72c1892d7c4dad4024c1c7a8b2eb3f6790e8c42f",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "699096d73d40c311ab597bb0a86d3b089570a8637bfa66ea21118ff9b975a3b1",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1682000000",
+                "1745000000",
+                "1808000000",
+                "1871000000",
+                "1934000000",
+                "2000000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "43bd75b3438ae80b1c2feaf03ea1a3da2ac9c58f007caea3cef3d69e95dc01d6",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3282410059,
+      "inputDigest": "d6bbb71dd619366818c622762c44ad9438ed67d8d0752bdcdfcdbf7fa6b725a3",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "d72405526891a68612d2b52d209c6f80e354eb1ba28cec5349ef4c16bff0876e",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1682500000",
+                "2347500000",
+                "2861000000",
+                "31410000000",
+                "31410000000",
+                "31410000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "eb4eee2be582e6e933f3eccc3022f55fd4435e75578d348345be8c9d83873e3a",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 950315822,
+      "inputDigest": "a20e67afcb0fbff0eaed395a8225f91a919cd462e045247e6a3e31899ed1a5eb",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "b3f510a8df751f5d7bcd5aabf137d3626aa3892ec79f7a4b61bfe66bf0033737",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1612000000",
+                "3224000000",
+                "4836000000",
+                "6448000000",
+                "8060000000",
+                "9672000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "60a01cd80db71a9691025953f4eb6557f490e7ec6a1238197b8eb82973410de2",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1887303861,
+      "inputDigest": "459e834775203d6bc7c2d537ad1e4f6fb9d6dac161dda4eb282c351691024234",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "042c6f8a75785dc3ac787b751ade6c16984f986bdc6f2b489c37657e474c86a4",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3682000000",
+                "4159000000",
+                "4636000000",
+                "5113000000",
+                "5590000000",
+                "6067000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "0c0fc98650a91569b7c8293a674ade73adedd5ff103adb2017b226b094c53aca",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1838789264,
+      "inputDigest": "079c18e71679925e10fce9691df57f8a7c78322a22dfd8e5f11c48a3a40106dc",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "1af0ff2e70eb50e39f5220a86584ea4f4d10fb8a9b4d4e34000a876ea726486d",
+          "reply": {
+            "value": {
+              "amounts": [
+                "4328000000",
+                "4651000000",
+                "4974000000",
+                "5307000000",
+                "5640000000",
+                "5973000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "689ebcb1a0c15ca0ed120204ba9fa649352c463767a77c490ac12541389326ae",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2054317231,
+      "inputDigest": "08237ed19a869b55280293a75998649084769cfb0947ed70f7395c20b7f42e72",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "ece624d4f9d727f5c9360b1f73b3ab3d952fb0d5fdcc246afb248c74dcfbfbc6",
+          "reply": {
+            "value": {
+              "amounts": [
+                "250000000",
+                "500000000",
+                "750000000",
+                "1000000000",
+                "1250000000",
+                "1500000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "b6e1630f21e826e701a3850cb5d6c492743f8905cfa015930c431f16a33752fa",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3715287618,
+      "inputDigest": "e38564a2255ea4ebb1aee0c8a773fabceb851e76bf4d4c26c96b23b874e0110f",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "6eeb68eeddb78f0844b046881e16e57b6363e058c0ad321901413d725bb4d2f1",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3752000000",
+                "4869000000",
+                "5929000000",
+                "63770000000",
+                "68240000000",
+                "71710000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "9a66eaf684c3530630d70132009666c6921b258c7fad07dd09da64a326a00442",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4165698745,
+      "inputDigest": "bbda67c896e7b138162d27472cd57e83ff7895a55b87f6b1c1143287f115f5a6",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "ed3d0178fcc9b0ea2f2dc54c53586b266902d6dea453334ba3fd218332d9c991",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2457000000",
+                "2389000000",
+                "2321000000",
+                "2253000000",
+                "2185000000",
+                "2117000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "acf1a1e884ec31441f605b712c17c5d01039bebdf32dcd38f2b36bdc129dbf6b",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3845613252,
+      "inputDigest": "d91e466f63d3b33b954c2329daea1416bd40d5f110c4cd70f432922a165d3e40",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "399cfefdb7b281e2de9f5bbbc0176e8531a93045b50687d3984c66c4830795f5",
+          "reply": {
+            "value": {
+              "amounts": [
+                "32580000000",
+                "41670000000",
+                "50860000000",
+                "60050000000",
+                "70240000000",
+                "80430000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "2ebe1536e46b1456451eb9283f95abf891ac6459391d46292c112a43be207935",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4233446227,
+      "inputDigest": "39295e8bf6059cf840b33a40aed6a3c60f41102426168b4184b531cd90402d5a",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "a20b55222fc9b17cecd0eae47f959b896865d1f1bb0283196d2186a1e3e8324e",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3624000000",
+                "4152000000",
+                "4680000000",
+                "5208000000",
+                "5736000000",
+                "6264000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "a565ee594d07cc0c8cbfff46f1ce6e88fbcbca5980ded08623f75fbd56de400e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2561765526,
+      "inputDigest": "10a4bb070cd7a92f51844091b10ca2b4b402fd0ab9fbeb1fbb7e743cb3c2cbae",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "a50bd69b22bac37d9ae62e98accec094641b057b0b23da2d0be6925a5e56c954",
+          "reply": {
+            "value": {
+              "amounts": [
+                "145000000",
+                "290000000",
+                "435000000",
+                "580000000",
+                "725000000",
+                "870000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "679283819d56214ca6426aea92e1b25eb460a4b8c67bbaabfb9c0633864646bc",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2935189245,
+      "inputDigest": "b7b1bd565f2fba53ef18ae9179341baf37ee48597315f37502da812cd031186d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "de2a68c0c497fdc27429ddd04509b42b30ae6063785b7a040b9d0bdc3a5f0f14",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3625000000",
+                "4187000000",
+                "4769000000",
+                "5451000000",
+                "6133000000",
+                "6815000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "cd08226ae0b06637e61c1cfff17949bc17033c57d56e1dde9ea5e8adc52fefb1",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4089013304,
+      "inputDigest": "939e78b926316b427794aa1706e4cf3374be3baedb68c3ce393de0244b001f97",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "20525a58ae2ccd11aa8048a5990f59e190312c43bc0cf33bd2d33d7862f9d48c",
+          "reply": {
+            "value": {
+              "amounts": [
+                "470600000000",
+                "459200000000",
+                "447800000000",
+                "436400000000",
+                "425000000000",
+                "413600000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "fbe1b13c20087ac638ed4a7cbef571cad38eb6d0927150b1bb18cdedcfd91c14",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1145002551,
+      "inputDigest": "83b11f2b7aebe66b23c82dfbd37027e4e77c05ab235a5f3099d7c44219127615",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "137717941f4ba11d978fc8faea27ee378a1dbaba1633697c2a12fd974f847f5a",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2357000000",
+                "2416000000",
+                "2475000000",
+                "2534000000",
+                "2593000000",
+                "2652000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "82a545b6e81315fefa72954900db8590c401f335ae668250a97571249d2b741c",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3237442090,
+      "inputDigest": "6239e6cdd7b97e345eaa916d035d806981820b69aa7ff0f12cb581e89bdaf5e3",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "ff3653ead6e9b25cee2c4919763789746661ffc85ff7ff81cc1ede622a78a4fa",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1234567890",
+                "1234567890",
+                "1234567890",
+                "1234567890",
+                "1234567890"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "dace7d4ed9821677f53ae60eade1ac5709e0996e7ed283ed66372a5a00d5613f",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3331750785,
+      "inputDigest": "3210d66f062e216c70a8ede2bf04a4aff40e4b6a8906cb98933eee96888ba954",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "4663ab7a10bffbebd4404b77b3ec501d241950b9a13413c04ffe4f6e3bac01f0",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2150000000",
+                "2200000000",
+                "2250000000",
+                "2300000000",
+                "2350000000",
+                "2400000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "2fddd3616f6bf75827780e6169e904f61df1a711e535a29e889330956524d6a4",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1457626860,
+      "inputDigest": "f3d5e46ff87b53d2abd0febf54631e16d977ae70a109844b622e8119ce850474",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "ec51000d9fc7591c3b02e6c05d3f486d2caa2730a5f523f4567bf11f0d2c99d5",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3520000000",
+                "4186000000",
+                "4852000000",
+                "5518000000",
+                "6184000000",
+                "6850000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "88e1e9a225dd46069d56662c4d9fb4d4480cdcfaf3efe8d4428c7a544f809e3f",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 272764251,
+      "inputDigest": "407551d5b1d534768aa5c2327a860c42232908882b706a97141fb8b5a065a9e7",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5fbb8b47d3143db9c9cc00d8d2e1607a2af1ae9d42a7e19f52b67d04a61db118",
+          "reply": {
+            "value": {
+              "amounts": [
+                "482600000000",
+                "513900000000",
+                "545200000000",
+                "576500000000",
+                "607800000000",
+                "639100000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "6ca183846c10e49cc230eb22bfb898e555b47a8686eea4186aa29441315b7c61",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2935939838,
+      "inputDigest": "ad26818b22b496d7215916ca940f2d1f5ee50323b24bb20bbae2ed65cb01a42d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "ad61a3606787297eef817e8ab4559879022eb39f7fdd6d199b78c86af1fa38e8",
+          "reply": {
+            "value": {
+              "amounts": [
+                "250500000000",
+                "125250000000",
+                "62625000000",
+                "31312500000",
+                "15656250000",
+                "7828125000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "46efe8c8bca64ac16b9da830f50e4ce3b8d2a8293d165faccc67a11e09e4453e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3634343493,
+      "inputDigest": "a0704d43a86d6db49b56dd0371ae0472edb98f829f49c9908fcc4137fd695e2d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "4271916a177fbcf56af035e7fcb5357c94804781b6ed481a07cf2f305b1e362a",
+          "reply": {
+            "value": {
+              "amounts": [
+                "10040000000",
+                "9835000000",
+                "9630000000",
+                "9425000000",
+                "9220000000",
+                "9015000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "73db4aea3f329c63ae1e32b5c42f619e628c2771c0d89a67f801ecbceea2d515",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3770108640,
+      "inputDigest": "7a386d8e4ad143ce7e46fcbaa1f615b4f3c7eeee68ac2ebe2eebf9a8e3a09667",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "dba22f3901d4822f4ed487b294483398fb6dec3a9a7d469bf7c84342a44468f3",
+          "reply": {
+            "value": {
+              "amounts": [
+                "16200000000",
+                "17500000000",
+                "18800000000",
+                "20100000000",
+                "21400000000",
+                "22700000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "ad5156d3b2aa97c93bcbc432726f39217da8aff17d6999e94e671b504014abb8",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4252172479,
+      "inputDigest": "09d6d50c120cc118eeb6f30b9954afb3c7aa7cb8f0c5f1e9590af655495acfa9",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "76136441f0e7a178106dab3fd431dfee143c56cecd5ddc68f4a879c7348a26a7",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2538000000",
+                "2614000000",
+                "2690000000",
+                "2766000000",
+                "2842000000",
+                "2918000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "13cbb01d5dd75dcc13d647bec0608426d9e03fc7f01abc96b5b0d9daef7a0d3f",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3741458,
+      "inputDigest": "84079b6e13c929b45194c397a7e664648fd910cb5cd4957a5816ed250c3f57cf",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "23fb8c53951186d068e3ee8b0ed329a94129cb960188439d6d167edb07aaf50d",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1139000000",
+                "2278000000",
+                "3417000000",
+                "4556000000",
+                "5795000000",
+                "7034000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "db1a54543333fd1cce34df866ef860f746d52cc8aecda3dcd0db61b3430ea001",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1061702473,
+      "inputDigest": "e41c2ab332a0eae43cbd8d26183a67ded142b60861e01aabe5556568e66fbccf",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "71862958d510e85f1f0b3a14f330fdda6678e8750c46dbb526f593f8a183dba8",
+          "reply": {
+            "value": {
+              "amounts": [
+                "376800000000",
+                "425600000000",
+                "474400000000",
+                "523200000000",
+                "572000000000",
+                "620800000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "eb3fcd328b743085d3c910c79cd519bf43b4939559f9f913753e7a1a8d0946e6",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2604325908,
+      "inputDigest": "77442fb094005a9a534403d9fbcbd65dad7f79cd621e2d964127e07a6c1f0987",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "f79e3daa1e93908dcd6f71699207a3469ce60dcac0eb5fb7560ebe33fff9cfad",
+          "reply": {
+            "value": {
+              "amounts": [
+                "365200000000",
+                "417800000000",
+                "473600000000",
+                "529800000000",
+                "587400000000",
+                "645600000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "06d38f1d2cd3cf0bd213f7e42cf82565324c1dbd7652db53610c63b8e8dfa853",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 269490275,
+      "inputDigest": "4fcb06509a28cd8afc72212de23125954c9146caa89af62b525974112dab9510",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "9a2972bfe4f2c05c3940fd4cee1a4546304a2903b051c92b512bce80b9e33215",
+          "reply": {
+            "value": {
+              "amounts": [
+                "24530000000",
+                "27860000000",
+                "31190000000",
+                "34520000000",
+                "37850000000",
+                "41180000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "9f11305509396d90d20c94182348293e11af148f34ce8bbf334ef9c67d4fce9e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3634537062,
+      "inputDigest": "3bf12669e61f9e6c6ccf8d875c00cda9adb0054b9ee652dee941cd5794f91250",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "b1bdd6bf311e1aa475dde787981cc8eb24fe30d6d93e237424a980ff4af8eed5",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1322000000",
+                "1322000000",
+                "1322000000",
+                "1322000000",
+                "1322000000",
+                "1322000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "ee59cd5f8a56982e1784de1b567641bfff30c7a941de7209744481269c83341b",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3848001165,
+      "inputDigest": "6bf1d37ab6603716335a957d9a9c8ab5b55aa109f7819fdea237ee0e9373da6d",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5c22a13d07118f2541405b004d334cd3243cf49db02e4c8eafcce0101a25d942",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1461000000",
+                "2922000000",
+                "4383000000",
+                "5844000000",
+                "7305000000",
+                "8766000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "c4759b65efbdc4e3bceb56580cd7ec062ac49d12087b296311aaca40ddb98989",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1834616456,
+      "inputDigest": "379c3015fd71c12b750e0400e6232cfc5284fd131bb7647244969b0b391ceefe",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "38fffaae484c78cb63f60c3a7c2ed8db9d087b5c948ee76c244e488d11567b25",
+          "reply": {
+            "value": {
+              "amounts": [
+                "423300000000",
+                "438600000000",
+                "453900000000",
+                "469200000000",
+                "484500000000",
+                "499800000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "7c2540fafdbf80edec6ab5f3ec0a2abc4ab70f66fbc31a6c5b07f0aa20b1cf5b",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1273198663,
+      "inputDigest": "03fc7c72fa38caac53487b108b49fb3e32124edb7d2d0e1d99da3448c82769d5",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "1bf841fd4d7109e6f20e232d788491ccd79d1f84cfb0997fac4bda46e0c4af8c",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3625000000",
+                "3718000000",
+                "3812000000",
+                "3905000000",
+                "4000000000",
+                "4095000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "90b14bf2fb403397e588eb6070b1a9af37454818e98646eb76bd4c61cdcdb1d0",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2010601722,
+      "inputDigest": "1c6b487f993b609b5c7b988b7a7390262bfb9e94f7bfb0da9161b3189a042359",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "9d92a6ba967f5b8a3c7bc568c06687a7a601b7a4b0a92939e307ce4e8b88d9bc",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1820000000",
+                "1950000000",
+                "2080000000",
+                "2210000000",
+                "2340000000",
+                "2470000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "44523ab9e47f56644609a09f3a9b022ffdde3d544f86831dd57a6e4ec1d8104c",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3493598225,
+      "inputDigest": "f7b4ce0fcd1ad51bc0e30ec48cd58c5caae03b96cfe3ea818cb92abe495b9938",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "f05f9ab8d8a33c6b7a5565d651925de21d41fa3f40f10d95aed1a8975fb8d7ab",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2850000000",
+                "3670000000",
+                "4520000000",
+                "5360000000",
+                "6200000000",
+                "7040000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "8d94774d584b5cf8aaa658b33f99ab60c87ecc716f7049958c5e918f4ed46fc8",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3039018556,
+      "inputDigest": "3dbd5c587681395135fea1a105beafcb5b0bdabdd22f6cc16c136e4382919aff",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "e2678d5cf08077bdbda956f34be8709bfb520cebf8ff4c27b852e7e8793948c3",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3428000000",
+                "3651000000",
+                "3874000000",
+                "4097000000",
+                "4320000000",
+                "4543000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "c3f93562c8cc5755798128e9cb99016d3853b192576f3c735e3e974061eb0b46",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1088914539,
+      "inputDigest": "fdca4c1ebbfce89adfb8c85e07a0cbbc37c0e256d38acec6b2e233de427bd3f6",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "230b053c2445f9d6711a68b49c3db48f2b1d8af47bb447998614b654c3dc0d60",
+          "reply": {
+            "value": {
+              "amounts": [
+                "371900000000",
+                "358200000000",
+                "344500000000",
+                "331000000000",
+                "317500000000",
+                "304000000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "e30e3b109ad3a0d8cc1422ef8b19ee9f2c279cf157e2c749933e942f882dddbb",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3043380942,
+      "inputDigest": "54ccd8ede3ad77aa3ba8cb4f9dfe7fd104b90402af62038085b7d43562fc4e63",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "36f425abe4cb42accff93bb2a6c9bbf5106d259f79eb48fc276ea4cf3dae451f",
+          "reply": {
+            "value": {
+              "amounts": [
+                "3246000000",
+                "3817000000",
+                "4265000000",
+                "4713000000",
+                "5161000000",
+                "5609000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "6888626583f6a0383f4921bc0f7fdd2259b3c42b0ba484f331e9c6e1791b9791",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3894740949,
+      "inputDigest": "00cce940504318218d029efe897b7fef3eae3f097e9feaedadc3f62ae01123ed",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "96cbc69be92330cb0bbfc012a23330f02c56f043e5e4f18dfca066db6b0c08b6",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1625000000",
+                "1783000000",
+                "1942000000",
+                "2101000000",
+                "2259000000",
+                "2418000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "b83b7a0d2a9e32b8115702a3c55ca03ec5f1c65337dc4c70bef1cd3d58ffdd39",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2335979312,
+      "inputDigest": "41841f9e024575ac98d31039004315869faf6b9c6d4924b8a5bd9468ebb5954c",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "cc20762b2ff7ff687bee4b23ba2f794ad9fe8365b23052e47670692e06975140",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2850000000",
+                "3476000000",
+                "4125000000",
+                "4783000000",
+                "5462000000",
+                "6153000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "0de6cb933e552a364c54e0e457550caacdc038c270e31e53f004171e8aec8e25",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2955600079,
+      "inputDigest": "b0968b961f91e691f19ed419e2aeb6d7db5f60fecddc3be640d27cbb8d7e1405",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5e96a18df3d7f39a91e466ee4862df277a11374be4d55f5dc40031d53faa24dd",
+          "reply": {
+            "value": {
+              "amounts": [
+                "419500000000",
+                "418750000000",
+                "417750000000",
+                "416750000000",
+                "415750000000",
+                "414750000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "fc511a3a002ed1074b2d6d2ddd369093b2e856f6ac56fe3b76413df547a3e74e",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "CONCENTRATION"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 946198498,
+      "inputDigest": "2cf2e1e5c259ac005dfa5e4c3bc18f1f5460bca0af7337b97040e435131a094a",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "d34cfac73652675d3c73b52a64ec7135d0f2c514a6a3c6fc957ab1bc404e1577",
+          "reply": {
+            "value": {
+              "amounts": [
+                "350350000000",
+                "425425000000",
+                "479815000000",
+                "532685000000",
+                "584975000000",
+                "636265000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "8b7367195e4cbb0c0d57d23e28109f864f138501f8bad4b8015ba470daf471c7",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3266377177,
+      "inputDigest": "49475c1eb391ce7916f1a492b59b22c87de72703199a368c9b2ad41d220ea266",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "b033e5e72b4ab21d0f43050a669db1dacb60de6f66a6d6215528d20ed240e1fe",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1825000000",
+                "2346000000",
+                "2758000000",
+                "3170000000",
+                "3582000000",
+                "4000000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "a441b796d8539cbccf7ae71483c0cea570f3edb0b567537335a2d61a3d270e81",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2744182116,
+      "inputDigest": "c2d5b16b9aa0b2a77db40e282da2a030addff13dc412becf39c4b0e8d2febd76",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5b3ef2364cdf9d2c31bd133efa8e50d3f856359461612060c618a137656bd2c0",
+          "reply": {
+            "value": {
+              "amounts": [
+                "1624000000",
+                "1758000000",
+                "1892000000",
+                "2026000000",
+                "2158000000",
+                "2300000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "1ad995338ba249638b241723ed468208b3baf2bd8ffa1bef5709350b105f3ffa",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2901700979,
+      "inputDigest": "b8c5295c9a23488b7492aff59593ea5b5d9cb8d9cf4b3c7a796d4b155b082412",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "3d27aad8a487f3e06692684bd70c09cce5c6de45afbfa4d5ddae200fe7b4389e",
+          "reply": {
+            "value": {
+              "amounts": [
+                "589000000",
+                "1178000000",
+                "1767000000",
+                "2356000000",
+                "2945000000",
+                "3534000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "7cf555d5a24fb64067fab30eb0717e5a6726b84745234798d6daef3425d4a02a",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2118617142,
+      "inputDigest": "defe9902cb6b2c4f1021b60e27eeee50c56fd72962913df1160fe64ca4f24f2c",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "5da93a9c37f07c88fc1bcf725963ebd1bc121f46e58adeb4e950eeaac337b46c",
+          "reply": {
+            "value": {
+              "amounts": [
+                "35725000000",
+                "41680000000",
+                "47535000000",
+                "53390000000",
+                "59245000000",
+                "65100000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "936ab82dc80a594c1524c7c12d7197036e41044139539ab0583d9d8b49892949",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1939628573,
+      "inputDigest": "4eb28cea5b20a62d6546867d540929536d04b9ac7baacdf601cca8e07b5072da",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "04a1c996a3d14506a57f35a6e79d60771e64b0dd9838e3a86faab22704dae17a",
+          "reply": {
+            "value": {
+              "amounts": [
+                "502000000",
+                "1004000000",
+                "1506000000",
+                "2008000000",
+                "2510000000",
+                "3012000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "f7a7dbbe73187f3522fb4e61408a0eb09f25d73ac4bbd6995c8f998cca403e1d",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4283202776,
+      "inputDigest": "7582d8a4b7acdc370a2e0836d3e80c4345ac51fe410a5c665ec4f12c29850f80",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "cff486dc93302b22d8ceea6f6808a2079ce0b70e92883206c2020381fa80ac02",
+          "reply": {
+            "value": {
+              "amounts": [
+                "2846000000",
+                "3179000000",
+                "3522000000",
+                "3875000000",
+                "4228000000",
+                "4581000000"
+              ],
+              "reason": "COST"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "39433738f5d5656fe1cfafbd929de379f0c8f0e2f3618c3963a077cc8bbea229",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3727120983,
+      "inputDigest": "e5ba177a9f768abe46d70e1d7fcf4aaf81049499f001f24cface8ab8b4467644",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "d523384896e45cfadb4be0d49bef3ff6bd90487fca94102ddb3ae2c48bf53de7",
+          "reply": {
+            "value": {
+              "amounts": [
+                "368200000000",
+                "415700000000",
+                "463200000000",
+                "510700000000",
+                "558200000000",
+                "605700000000"
+              ],
+              "reason": "DEADLINE_GAP"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "94f41a05f0a05b15d110c9c91f50329e6a5c536387a1464a7ebdfff4d85a1cfc",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 2500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 82588618,
+      "inputDigest": "142cea6ce1f36d67ca3553e3f05d395e8331ce037d719746740f2ee140fc4652",
+      "calls": [
+        {
+          "role": "Strategist",
+          "contextDigest": "263cf7112227e1d4ab7797592e8cecd3dd009104d4062b27ae41a7efab0f1fc1",
+          "reply": {
+            "value": {
+              "amounts": [
+                "361600000000",
+                "241200000000",
+                "180960000000",
+                "139520000000",
+                "108360000000",
+                "79200000000"
+              ],
+              "reason": "HOLD"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        },
+        {
+          "role": "Adversary",
+          "contextDigest": "f5e53852a7d6c11b2a383c7df98ad6e97c2d5cd1ad050f51b28c3e121d363897",
+          "reply": {
+            "value": {
+              "obligationIndex": 0,
+              "extraBps": 1500,
+              "reason": "LATE_INVOICE"
+            },
+            "model": "google/gemma-3-4b"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -71,13 +71,13 @@ function tradeSize(strategy: Strategy, input: PlannerInput, dueNow: boolean): bi
   return min(room, inputForOutput(input,target) ?? room);
 }
 
-function simulate(strategy: Strategy, initial: PlannerInput, event: MarketEvent) {
+export function simulate(strategy: Strategy, initial: PlannerInput, event: MarketEvent, openingSize?: bigint) {
   const input = structuredClone(initial);
   let trades = 0;
   let policyFailures = 0;
   let cost = 0n;
   function act(dueNow: boolean) {
-    const principal = tradeSize(strategy,input,dueNow);
+    const principal = !dueNow && openingSize !== undefined ? openingSize : tradeSize(strategy,input,dueNow);
     if (!principal) return;
     const outcome = evaluateCandidate(input, timelines(input), principal);
     if (outcome.policyReasons.length) { policyFailures++; return; }

@@ -28,7 +28,27 @@ Funding uses minimum settlement output, including modeled pool fees, price impac
 
 On this generator the deterministic planner and reactive baseline each missed **59 obligations**. Their respective mean modeled costs were **0.907229** and **3.512140** settlement tokens per case. Cash-first missed **44** at a mean cost of **9.084419**. The target of a 50% reduction against the reactive baseline was missed. When a capped trade cannot fully fund a mandatory path, RUNWAY escalates. Several baselines spend up to the cap on partial coverage, which reduces their total unpaid amount on impossible cases.
 
-These are swap-only synthetic outcomes. The planner uses a conservative pool model and the full 72-hour opportunity-cost assumption on each trade. Future HBAR shocks change the mark on the unsold balance. Settlement obligations retain their specified denomination, and later conversions require a new quote. This benchmark measures the deterministic planner without model-role proposals. A comparison with a recorded model-assisted run requires role outputs for the same cases.
+These are swap-only synthetic outcomes. The planner uses a conservative pool model and the full 72-hour opportunity-cost assumption on each trade. Future HBAR shocks change the mark on the unsold balance. Settlement obligations retain their specified denomination, and later conversions require a new quote.
+
+## Paired model evaluation
+
+We sent each of the 128 original opening snapshots to a local Gemma 3 4B Strategist and Adversary, for 256 calls. Each role saw only its normal production prompt and opening context. The realized event was withheld. Both policies used the same deterministic planner at the deadline. This isolates the contribution of the roles at the opening decision. The verifier checks every case seed, input digest and role context before comparing outcomes. The synthetic evaluator can use one valid contribution if its peer fails. In the live Hedera rehearsal, both role outputs must validate before either is applied.
+
+| Across 128 cases | Deterministic opening | Model-assisted opening |
+| --- | ---: | ---: |
+| Missed obligations | 59 | 59 |
+| Total unfunded settlement tokens | 71,525 | 71,525 |
+| Trades | 49 | 47 |
+| Total modeled cost in settlement tokens | 116.125380 | 132.822794 |
+
+All 128 Adversary replies and 117 Strategist replies validated. We retained all 11 cases with an invalid proposal. The opening decision or size changed in 31 cases. For example, in new-invoice case `3448477435`, the larger opening swap reduced total modeled cost from 1.885236 to 1.876200. In new-invoice case `1563088387`, the larger opening swap raised cost from 6.363243 to 6.369625. In both examples, both policies funded the obligations. [Raw replies and prompt hashes](agent-role-replies.json) · [All paired outcomes](agent-results.json)
+
+```sh
+pnpm benchmark:agents
+node benchmarks/agent-comparison.ts --json
+```
+
+Replay uses the saved replies and requires no model server. To collect a separate sample, serve `google/gemma-3-4b` on LM Studio’s loopback port 1234 and run `node benchmarks/record-agent-roles.ts /tmp/new-replies.json`. New model generations can differ. The original collection used the first 32 cases and then finished the same fixed cohort in order, preserving the original responses.
 
 ## Local replay
 

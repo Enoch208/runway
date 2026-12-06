@@ -17,6 +17,7 @@
     "treasury": "node --env-file-if-exists=.env.treasury-public packages/hedera/src/treasury-cli.ts",
     "review": "node packages/hedera/src/approval-cli.ts",
     "benchmark": "node benchmarks/run.ts",
+    "benchmark:agents": "node benchmarks/agent-comparison.ts",
     "hcs14": "node packages/identity/cli.ts",
     "hcs": "node packages/evidence/hcs-cli.ts",
     "replay": "node packages/evidence/cli.ts replay",
