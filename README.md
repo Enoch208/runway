@@ -10,6 +10,8 @@ Built for ETHGlobal Agentic Markets, targeting Hedera’s **Smartest DeFi Agent*
 
 [Recorded decision](#the-recorded-decision) · [Try two deadlines](#try-two-deadlines) · [Architecture](#architecture) · [Decision logic](#how-the-agents-choose) · [Approval and execution](#approval-and-execution) · [Verify the evidence](#verify-the-evidence) · [Benchmark](#how-the-planner-performed) · [Partner integrations](#partner-integrations) · [Local setup](#run-locally)
 
+**Try changing the decision yourself.** On the same recorded treasury, enter **0.12**, **0.20**, then **0.50** test USDC. You’ll see it hold, propose a swap, then escalate when the cap makes the bill impossible to fund. [Open the invoice experiment](https://runway-treasury.vercel.app/workspace#settled/experiment)
+
 ## The recorded decision
 
 [![Twelve-second preview of the actual agent decision, operator approval, USDC credit and HCS messages](docs/media/runway-preview.gif)](docs/media/runway-demo.mp4?raw=true)
@@ -40,6 +42,10 @@ On December 6, treasury `0.0.11758747` held **998.37455211 test HBAR and zero te
 | [![RUNWAY showing the baseline, agent challenge and revised swap size](docs/media/agent-decision.png)](https://runway-treasury.vercel.app/workspace#settled) | [![RUNWAY showing the approved spend, minimum receive and maximum debit](docs/media/operator-approval.png)](https://runway-treasury.vercel.app/workspace#settled/approval) |
 
 **Follow the recording.** Around 0:20 the workspace shows the bill, 0:40 shows the second-invoice challenge, 1:10 shows approval, 1:30 shows the USDC transfer, and 1:50 shows the two Hedera Consensus Service (HCS) messages. All five views are available for inspection without a wallet. [Video](docs/media/runway-demo.mp4?raw=true) · [Recorded approval](https://runway-treasury.vercel.app/workspace#settled/approval) · [USDC transfer](https://hashscan.io/testnet/transaction/1796565281.759587107) · [HCS messages](https://hashscan.io/testnet/topic/0.0.11763100/messages)
+
+## After the swap
+
+After the settled trade, RUNWAY read the **same treasury** twice more. The account held **0.124243 test USDC**. The original **0.12** bill was funded. The Strategist produced an invalid proposal, so the live rehearsal discarded the role inputs, used the deterministic planner and chose **hold**. For a separate illustrative **0.50** bill, both role outputs validated. The Adversary added a 25% invoice stress, and even the best permitted plan left **0.268121 test USDC** uncovered. RUNWAY **escalated**. Both follow-ups stopped before constructing a swap call. The evidence verifier rechecks both historical balances and quotes. [Funded invoice at block 44,016,003](evidence/post-settlement-rehearsal.json) · [Capped invoice at block 44,016,023](evidence/capped-invoice-rehearsal.json)
 
 ## Try two deadlines
 
@@ -163,6 +169,8 @@ The benchmark gives five policies the same **128 synthetic treasuries**. Each st
 | **RUNWAY deterministic planner** | **59** | **0.907229** |
 
 RUNWAY matched the reactive strategy’s missed-obligation count at a lower modeled cost. It missed its target of halving missed obligations. Cash-first funded more bills at higher cost. When a mandatory case could not be fully funded, RUNWAY escalated. Strategies that spent up to the cap could still cover part of the shortfall. [Benchmark design](benchmarks/README.md) · [Machine-readable results](benchmarks/summary.json)
+
+**Did the model roles improve the result?** We ran the Strategist and Adversary on the opening inputs of **all 128 cases**, then compared each result with the same planner operating alone. Both roles returned valid outputs in 117 cases. Across the full set, the roles changed 31 opening decisions. The two policies missed the **same 59 obligations**. The roles reduced modeled cost in 6 cases, raised it in 25 and left it unchanged in 97. Total trades fell from 49 to 47, while total modeled cost rose from 116.125380 to 132.822794 settlement tokens. The demo shows a challenge that mattered for one invoice. The broader experiment shows what that extra protection cost. Run `pnpm benchmark:agents` to replay every pair without a model or wallet. [Local model replies](benchmarks/agent-role-replies.json) · [Per-case results](benchmarks/agent-results.json) · [Experiment design](benchmarks/README.md#paired-model-evaluation)
 
 ## Partner integrations
 

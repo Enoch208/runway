@@ -4,6 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { hashJSON } from '../packages/evidence/hash.ts';
 import { prepareApprovalReview } from '../packages/hedera/src/approval-review.ts';
 import { readSwapOutcome } from '../packages/hedera/src/swap-receipt.ts';
+import { verifyRehearsalArtifact } from '../packages/hedera/src/rehearsal-replay.ts';
+import { mirror, routerOutputAtBlock } from '../packages/hedera/src/quote.ts';
+import { settlementBalanceAtBlock } from '../packages/hedera/src/snapshot.ts';
 import { locateMessage } from '../packages/hedera/src/treasury-consensus.ts';
 import { decisionMessage, executionMessage } from '../packages/hedera/src/treasury-swap.ts';
 
@@ -65,3 +68,26 @@ assert.ok(nanos(outcome.evidence.consensusTimestamp) < nanos(execution.consensus
 console.log(`HCS #${decision.sequenceNumber} → swap at block ${entry.block} → HCS #${execution.sequenceNumber} on topic ${decisionTopic}.`);
 console.log(`Verified ${swap.inputTinybars} tinybars in and ${outcome.evidence.outputUnits} test USDC atomic units credited to ${swap.accountId}.`);
 console.log(outcome.evidence.explorer);
+
+for (const filename of ['post-settlement-rehearsal.json', 'capped-invoice-rehearsal.json']) {
+  const raw = await file(filename);
+  const observation = manifest.readOnlyObservations.find(item => item.artifact === filename);
+  assert.ok(observation, 'Missing rehearsal in manifest');
+  assert.equal(createHash('sha256').update(raw).digest('hex'), observation.artifactSha256);
+  const rehearsal = JSON.parse(raw);
+  verifyRehearsalArtifact(rehearsal, observation.replayDigest);
+  const { quote, snapshot } = rehearsal.final;
+  assert.equal(rehearsal.request.accountId, swap.accountId);
+  assert.equal(snapshot.evmAddress.toLowerCase(), swap.recipient.toLowerCase());
+  assert.ok(quote.blockNumber > outcome.evidence.blockNumber);
+  if (filename === 'post-settlement-rehearsal.json') assert.deepEqual(rehearsal.mandate, mandate);
+  const [block, balance, quoted] = await Promise.all([
+    mirror('/blocks/' + quote.blockNumber),
+    settlementBalanceAtBlock(snapshot.evmAddress, '0x' + quote.blockNumber.toString(16)),
+    routerOutputAtBlock(BigInt(quote.inputTinybar), quote.blockNumber),
+  ]);
+  assert.equal(block.hash, quote.blockHash);
+  assert.equal(balance, snapshot.settlement.balanceUnits);
+  assert.equal(quoted.toString(), quote.expectedOutputUnits);
+  console.log(`Replayed ${rehearsal.augmented.decision} at block ${block.number} · ${rehearsal.roles.status} · verified balance and router quote.`);
+}

@@ -78,6 +78,28 @@
       "commit": "901ad9a052fb001451809d0516710a5493db2a34",
       "block": 43981541,
       "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43981541"
+    },
+    {
+      "kind": "Read-only re-evaluation of the funded demo invoice",
+      "network": "hedera:testnet",
+      "subject": "0.0.11758747",
+      "artifact": "post-settlement-rehearsal.json",
+      "artifactSha256": "454b63f7b8f624d95d082567070fac275e0f83e0e7ab00dc5379390b1cffa05e",
+      "replayDigest": "bf4c44d112906773b12a55182476b0e8d3af46a67dc57998a4f166e7d5b210a3",
+      "commit": "19c676b2a73b8b3936794f477d30e8285f97cc55",
+      "block": 44016003,
+      "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/44016003"
+    },
+    {
+      "kind": "Read-only rehearsal with a larger hypothetical invoice under the same cap",
+      "network": "hedera:testnet",
+      "subject": "0.0.11758747",
+      "artifact": "capped-invoice-rehearsal.json",
+      "artifactSha256": "8e8091a769be05e7fd718619ef05607ce355821523404be001ff09f950687e05",
+      "replayDigest": "4a1efe1b5427577a3a4ba5a9004e9335e2a888c5e524b4ffb4ec7d25baef7e87",
+      "commit": "19c676b2a73b8b3936794f477d30e8285f97cc55",
+      "block": 44016023,
+      "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/44016023"
     }
   ],
   "confirmedDefiTransactions": [

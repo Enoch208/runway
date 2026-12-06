@@ -5,6 +5,12 @@ import { nanoseconds, isoTime, type MirrorBlock } from './block.ts';
 export const RELAY = 'https://testnet.hashio.io/api';
 const balanceAbi = new Interface(['function balanceOf(address) view returns (uint256)']);
 const network = 'hedera:testnet' as const;
+
+export async function settlementBalanceAtBlock(evmAddress: string, blockTag: string) {
+  const data = balanceAbi.encodeFunctionData('balanceOf', [evmAddress]);
+  const result = await contractCall(address(TOKEN), data, blockTag);
+  return (balanceAbi.decodeFunctionResult('balanceOf', result)[0] as bigint).toString();
+}
 type Freshness = 'FRESH' | 'STALE' | 'CLOCK_SKEW' | 'UNKNOWN';
 type AssociationState = 'ASSOCIATED' | 'NOT_ASSOCIATED' | 'UNAVAILABLE';
 
@@ -91,11 +97,7 @@ export async function readTestnetSnapshot(accountId: string) {
   }
   const [native, settlement] = await Promise.all([
     prerequisite || !blockTag ? empty(prerequisite ?? 'BLOCK_UNAVAILABLE') : observation(() => nativeAtBlock(evmAddress, blockTag)),
-    tokenReason || !blockTag ? empty(tokenReason ?? 'BLOCK_UNAVAILABLE') : observation(async () => {
-      const data = balanceAbi.encodeFunctionData('balanceOf',[evmAddress]);
-      const result = await contractCall(address(TOKEN),data,blockTag);
-      return (balanceAbi.decodeFunctionResult('balanceOf',result)[0] as bigint).toString();
-    }),
+    tokenReason || !blockTag ? empty(tokenReason ?? 'BLOCK_UNAVAILABLE') : observation(() => settlementBalanceAtBlock(evmAddress, blockTag)),
   ]);
 
   return {

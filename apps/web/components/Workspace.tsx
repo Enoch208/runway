@@ -45,12 +45,12 @@ const tabs = [
   { id: "policy", label: "Policy center", icon: ShieldCheck },
   { id: "evidence", label: "Activity & evidence", icon: Activity },
 ] as const;
-type Tab = (typeof tabs)[number]["id"] | "settled/approval";
+type Tab = (typeof tabs)[number]["id"] | "settled/approval" | "settled/experiment";
 const initial = makeDemoInput();
 const storageKey = "runway:session:v1";
 function fromHash(): Tab {
   const hash = window.location.hash.slice(1);
-  if (hash === "settled/approval") return hash;
+  if (hash === "settled/approval" || hash === "settled/experiment") return hash;
   return tabs.find((t) => t.id === hash)?.id ?? "overview";
 }
 
@@ -61,7 +61,7 @@ export default function Workspace() {
   const [ready, setReady] = useState(false);
   const [revision, setRevision] = useState(1);
   const [tab, setTab] = useState<Tab>("overview");
-  const settled = tab === "settled" || tab === "settled/approval";
+  const settled = tab === "settled" || tab === "settled/approval" || tab === "settled/experiment";
   const useSimulation = tab !== "rehearsal" && !settled;
   const [collapsed, setCollapsed] = useState(false);
   const [inspect, setInspect] = useState(false);
@@ -448,7 +448,7 @@ export default function Workspace() {
             {tab === "policy" && <Policy input={input} save={save} />}
             {tab === "scenarios" && <Scenarios input={input} save={save} />}
             {tab === "rehearsal" && <TreasuryRehearsal />}
-            {settled && <SettledRun approval={tab === "settled/approval"} />}
+            {settled && <SettledRun approval={tab === "settled/approval"} experiment={tab === "settled/experiment"} />}
             {tab === "decision" && (
               <>
                 <PageHeader

@@ -20,6 +20,26 @@ test("the archived decision compares all trade sizes and opens the ordered ledge
   await plans.selectOption("10000000");
   await expect(shortfall).toContainText("0 test USDC");
 
+  await page.getByRole("link", { name: "Invoice experiment" }).click();
+  const followups = page.getByRole("region", { name: "What happened after the swap?" });
+  await expect(followups.getByText("Hold", { exact: true })).toBeVisible();
+  await expect(followups.getByText("Escalate", { exact: true })).toBeVisible();
+  await expect(followups.getByText(/Strategist invalid/)).toBeVisible();
+  await expect(followups.getByText("0.268121 test USDC")).toBeVisible();
+  await expect(followups.getByRole("link", { name: "Decision record" })).toHaveCount(2);
+  const amount = followups.getByLabel("Invoice amount in test USDC");
+  await expect(followups.getByText("Swap HBAR for settlement", { exact: true })).toBeVisible();
+  await amount.fill("0.124243");
+  await expect(followups.getByText("Hold current reserves", { exact: true })).toBeVisible();
+  await amount.fill("0.124244");
+  await expect(followups.getByText("Swap HBAR for settlement", { exact: true })).toBeVisible();
+  await amount.fill("0.50");
+  await expect(followups.getByText("Escalate to operator", { exact: true })).toBeVisible();
+  await amount.fill("0.0000001");
+  await expect(amount).toHaveAttribute("aria-invalid", "true");
+  await followups.getByText(/Did the agents help across 128 synthetic treasuries/).click();
+  await expect(followups.getByText(/The roles changed 31 opening decisions/)).toBeVisible();
+
   await page.getByRole("link", { name: "Recorded approval", exact: true }).click();
   await expect(page.getByRole("link", { name: "HCS decision" })).toHaveAttribute("href", /topics\/0\.0\.11763100\/messages\/1$/);
   await expect(page.getByRole("link", { name: "View swap on HashScan" })).toHaveAttribute("href", /0\.0\.11758747-1796565267-672140911$/);

@@ -7,9 +7,11 @@ import { displayUnits } from "@/lib/treasury";
 import { Atmosphere, Card, Chip, OrvButton } from "./orv";
 import { PageHeader } from "./PageHeader";
 import { Metric } from "./Metric";
+import { InvoiceExperiment } from "./InvoiceExperiment";
 
 const hbar = (raw: string | bigint) => displayUnits(raw, 8, 8);
 const usdc = (raw: string) => displayUnits(raw, 6, 6);
+const decisionLabels: Record<string, string> = { NOOP: "Hold", ESCALATE: "Escalate", SWAP: "Swap" };
 
 async function loadRun(signal?: AbortSignal): Promise<SettledSwap> {
   const response = await fetch("/api/testnet/settled-swap", { cache: "no-store", signal });
@@ -21,7 +23,7 @@ function Fact({ label, value }: { label: string; value: string }) {
   return <div className="log-row"><dt>{label}</dt><dd className="tnum text-right font-medium">{value}</dd></div>;
 }
 
-export function SettledRun({ approval }: { approval: boolean }) {
+export function SettledRun({ approval, experiment }: { approval: boolean; experiment: boolean }) {
   const [run, setRun] = useState<SettledSwap | null>(null);
   const [error, setError] = useState("");
   const [comparisonInput, setComparisonInput] = useState<string | null>(null);
@@ -59,20 +61,23 @@ export function SettledRun({ approval }: { approval: boolean }) {
   const comparison = run.alternatives.find(plan => plan.inputTinybars === (comparisonInput ?? run.selected));
   const planNames: Record<string, string> = { "0": "Hold", [run.baseline]: "Original plan", [run.selected]: "Selected plan", [run.cap]: "Trade cap" };
   return <>
-    <PageHeader title={approval ? "Recorded approval" : "The treasury decision"}
+    <PageHeader title={experiment ? "Invoice experiment" : approval ? "Recorded approval" : "The treasury decision"}
       description={<>Hedera testnet · Treasury <span className="tnum">{run.account}</span> · {run.invoice}</>}
       actions={<Chip tone="info" dot>Recorded run</Chip>} />
 
     <div className="flex flex-wrap gap-2" aria-label="Settled swap views">
-      <OrvButton asChild size="sm" variant={approval ? "secondary" : "primary"}>
-        <a href="#settled" aria-current={approval ? undefined : "page"}>Agent decision</a>
+      <OrvButton asChild size="sm" variant={!approval && !experiment ? "primary" : "secondary"}>
+        <a href="#settled" aria-current={!approval && !experiment ? "page" : undefined}>Agent decision</a>
       </OrvButton>
       <OrvButton asChild size="sm" variant={approval ? "primary" : "secondary"}>
         <a href="#settled/approval" aria-current={approval ? "page" : undefined}>Recorded approval</a>
       </OrvButton>
+      <OrvButton asChild size="sm" variant={experiment ? "primary" : "secondary"}>
+        <a href="#settled/experiment" aria-current={experiment ? "page" : undefined}>Invoice experiment</a>
+      </OrvButton>
     </div>
 
-    <section aria-label={approval ? "Approved trade" : "Treasury before the swap"}
+    {!experiment && <><section aria-label={approval ? "Approved trade" : "Treasury before the swap"}
       className="grid grid-cols-3 gap-3 max-[809.98px]:grid-cols-1">
       {approval ? <>
         <Metric accent label="Approved spend" value={hbar(run.selected)} sub="Test HBAR" />
@@ -155,5 +160,34 @@ export function SettledRun({ approval }: { approval: boolean }) {
         </div>
       </>}
     </Card>
+
+    </>}
+    {experiment && <section aria-labelledby="post-trade-title" className="grid gap-3">
+      <InvoiceExperiment input={run.experiment} />
+      <h2 id="post-trade-title" className="t-title-m">What happened after the swap?</h2>
+      <p className="t-caption dim">Two read-only runs on the same treasury, each with a fresh testnet quote and the original {hbar(run.cap)} HBAR trade cap.</p>
+      <div className="grid grid-cols-2 gap-3 max-[809.98px]:grid-cols-1">
+        {run.followups.map(item => <Card key={item.block} radius={12} className="grid content-start gap-3 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-medium">{item.label}</h3><Chip tone="info">{decisionLabels[item.decision] ?? item.decision}</Chip>
+          </div>
+          <dl><Fact label="Invoice" value={usdc(item.due) + " test USDC"} />
+            <Fact label="Available" value={usdc(item.cash) + " test USDC"} />
+            <Fact label="Smallest modeled shortfall within cap" value={usdc(item.bestShortfall) + " test USDC"} /></dl>
+          <p className="t-caption dim">{item.reason} {item.rolesApplied ? "Both role outputs passed validation." :
+            `Planner fallback. ${item.traces.map(t => t.role + " " + t.status.toLowerCase()).join(", ")}.`}</p>
+          <div className="flex flex-wrap items-center gap-3 text-sm underline">
+            <a href={item.evidenceUrl}>Decision record</a><a href={item.blockUrl}>Block {item.block.toLocaleString("en-US")}</a>
+          </div>
+        </Card>)}
+      </div>
+      <details className="detail">
+        <summary>Did the agents help across {run.benchmark.cases} synthetic treasuries?</summary>
+        <p className="t-caption my-3">The roles changed {run.benchmark.changed} opening decisions. Both policies saw the same future event at the deadline.</p>
+        <dl>{run.benchmark.summaries.map(row => <Fact key={row.arm} label={row.arm === "planner" ? "Planner alone" : "With both roles enabled"}
+          value={`${row.missedObligations} missed · ${row.trades} trades · ${displayUnits(row.costUnits, 6, 6)} tokens in modeled costs`} />)}</dl>
+        <a className="text-sm underline" href="https://github.com/Enoch208/runway/blob/main/benchmarks/agent-results.json">Inspect every paired outcome</a>
+      </details>
+    </section>}
   </>;
 }
