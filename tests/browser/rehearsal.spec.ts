@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import type { ReadyRehearsal } from "../../packages/hedera/src/rehearsal.ts";
+import { prepareApprovalReview } from "../../packages/hedera/src/approval-review.ts";
 
 test("rehearse both deadlines at one testnet block and mark the quote historical at expiry", async ({
   page,
@@ -85,6 +86,10 @@ test("inspect both agent decisions and download the exact read-only replay", asy
       "utf8",
     ),
   );
+  await page.clock.install({ time: new Date(sample.preflight.checkedAt) });
+  const approvalReview = prepareApprovalReview(sample);
+  // Serve the captured response as it would have appeared before the router deadline.
+  approvalReview.blockers = approvalReview.blockers.filter((reason) => reason !== "QUOTE_EXPIRED");
   let requests = 0;
   await page.route("**/api/testnet/rehearsal", async (route) => {
     expect(route.request().method()).toBe("POST");
@@ -94,7 +99,7 @@ test("inspect both agent decisions and download the exact read-only replay", asy
     requests++;
     if (requests === 1) {
       expect(body.maxTradeTinybars).toBe(sample.policy.maxTradeTinybars);
-      return route.fulfill({ json: { status: "READY", artifact: sample } });
+      return route.fulfill({ json: { status: "READY", artifact: sample, approvalReview } });
     }
     return route.fulfill({
       status: 503,
@@ -114,6 +119,14 @@ test("inspect both agent decisions and download the exact read-only replay", asy
   await expect(
     result.getByText("Contract-call simulation · passed"),
   ).toBeVisible();
+  const review = result.getByRole("region", { name: "Swap approval review" });
+  await expect(review.getByText("Review blocked")).toBeVisible();
+  await expect(review.getByText("This account is a public demo account.")).toBeVisible();
+  await expect(review.getByText(approvalReview.reviewDigest!, { exact: true })).toBeVisible();
+  await expect(review.getByText("2 HBAR")).toBeVisible();
+  await expect(review.getByText(/quote has expired/)).toHaveCount(0);
+  await page.clock.fastForward(30_001);
+  await expect(review.getByText(/quote has expired/)).toBeVisible();
   await result.getByText("Inspect exact router call").click();
   await expect(
     result.getByText(sample.preflight.call.data, { exact: true }),

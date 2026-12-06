@@ -32,6 +32,7 @@ The reference is [Ovrane at the source revision](https://github.com/Enoch208/ovr
 | HCS-14 Adversary identity | New public identity report, read-only testnet profile verification, CLI, workspace controls and tests. A public testnet account supplies the third-party control. The identity package includes an official SDK reference generator. |
 | Read-only treasury rehearsal | New testnet balance and quote integration in `packages/hedera/src/rehearsal.ts`, a dedicated planner entry point, GET route and workspace view. The rehearsal uses RUNWAY’s existing simulator for both invoice deadlines. Its agent-assisted POST route, unsigned router-call check, offline replay verifier and workspace controls are RUNWAY additions. The captured role replies were produced locally by Gemma 3 4B. |
 | Development assistance | AI tooling assisted implementation of the code and tests listed above, integration checks, and documentation. Live model contributions to a treasury decision are tracked independently in the role traces. |
+| Local swap approval review | RUNWAY additions bind the exact agent-selected swap, rehearsal and policy to the operator's local review. The workspace, CLI and tests cover that read-only flow. |
 
 ## Development directions
 
@@ -60,6 +61,8 @@ The build used the supplied PRD/TRD, its section 23 implementation directive, an
 > open another chat to build the read-only treasury decision rehearsal with live Hedera testnet balances and a fresh SaucerSwap quote. leave the ENS name for later and keep ParticleCS in scope
 
 > open another chat to wire the Strategist and Adversary into the live rehearsal, dry-run the exact swap they select and save the replay. keep Hedera read-only, leave the ENS name for later and keep ParticleCS in scope
+
+> open another chat to prepare the approval flow for the actual agent-selected Hedera testnet swap. keep it read-only for now and tell me what you need from me before signing
 
 The work was divided into a real testnet quote and guarded CLI, a deterministic swap-only planner with replay, and an Ovrane UI port with RUNWAY interactions. The application role instructions are in [the model provider](../packages/agents/provider.ts). Before submitting, the team should complete its record of actual member contributions, any further development prompts, and reused assets. [Submission rules](https://ethglobal.com/events/agenticmarkets/info/details)
 

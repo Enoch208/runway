@@ -1,5 +1,6 @@
 import { reserveEvaluationProvider } from '../../../../../api/evaluation-provider.ts';
 import { readSmallJson } from '../../../../../api/request.ts';
+import { prepareApprovalReview } from '../../../../../../packages/hedera/src/approval-review.ts';
 import { parseRehearsalRequest } from '../../../../../../packages/hedera/src/rehearsal-decision.ts';
 import { evaluateTestnetRehearsal } from '../../../../../../packages/hedera/src/rehearsal-evaluation.ts';
 import { readTestnetRehearsal } from '../../../../../../packages/hedera/src/rehearsal.ts';
@@ -34,7 +35,8 @@ export async function POST(request: Request) {
       return Response.json({ status: 'INVALID_REQUEST', error: 'Supply a numeric accountId, tomorrow or nextWeek deadline, and optional maxTradeTinybars from "0" to "10000000".' }, { status: 400, headers });
     }
     const result = await evaluateTestnetRehearsal(input, reserveEvaluationProvider);
-    return Response.json(result, { status: result.status === 'READY' ? 200 : 503, headers });
+    if (result.status !== 'READY') return Response.json(result, { status: 503, headers });
+    return Response.json({ ...result, approvalReview: prepareApprovalReview(result.artifact) }, { headers });
   } finally {
     active--;
   }

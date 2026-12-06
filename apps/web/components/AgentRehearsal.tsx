@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { displayUnits, parseAmount, type PlannerResult } from "@/lib/treasury";
+import type { ApprovalReview, ReviewBlocker } from "../../../packages/hedera/src/approval-review.ts";
 import type {
   RehearsalArtifact,
   RehearsalRequest,
@@ -52,7 +53,69 @@ function download(artifact: RehearsalArtifact) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function AgentResult({ artifact }: { artifact: RehearsalArtifact }) {
+const reviewReasons: Record<ReviewBlocker, string> = {
+  INVALID_REPLAY: "The decision replay failed verification.",
+  PUBLIC_EXAMPLE_ACCOUNT: "This account is a public demo account.",
+  OPERATOR_ACCOUNT_REQUIRED: "No dedicated treasury account is configured for this review.",
+  OPERATOR_ACCOUNT_MISMATCH: "The rehearsal account differs from the configured treasury.",
+  NETWORK_MISMATCH: "The operator configuration must use Hedera testnet.",
+  POLICY_PAUSED: "The treasury policy or operator review is paused.",
+  POLICY_CHANGED: "The spending policy has changed. Rehearse again.",
+  SUPERSEDED: "A newer rehearsal supersedes these terms.",
+  ROLES_NOT_VALIDATED: "The planner could not apply validated agent contributions.",
+  NO_SELECTED_SWAP: "The planner selected no swap for this scenario.",
+  SIMULATION_NOT_PASSED: "The exact swap needs a successful simulation.",
+  QUOTE_EXPIRED: "The quote has expired. Run a fresh rehearsal to review current terms.",
+  OBSERVATION_IN_FUTURE: "The observations are ahead of the review clock.",
+  ALREADY_ACKNOWLEDGED: "The operator has already reviewed these terms.",
+  REVIEW_INVALIDATED: "This local review is no longer valid.",
+  REVIEW_NOT_PREPARED: "Prepare the replay on the operator host first.",
+  REVIEW_DIGEST_MISMATCH: "The supplied review digest differs from these terms.",
+  REVIEW_NONCE_MISMATCH: "The local review nonce differs from the prepared request.",
+};
+
+function SwapReview({ review }: { review: ApprovalReview }) {
+  const terms = review.terms;
+  const expires = terms ? Date.parse(terms.expiresAt) : null;
+  const [expired, setExpired] = useState(() => expires !== null && Date.now() >= expires);
+  useEffect(() => {
+    if (expires === null || expired) return;
+    const timer = window.setTimeout(() => setExpired(true), Math.max(0, expires - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [expires, expired]);
+  const blockers = expired && !review.blockers.includes("QUOTE_EXPIRED")
+    ? [...review.blockers, "QUOTE_EXPIRED" as const] : review.blockers;
+  return (
+    <section aria-label="Swap approval review" className="grid gap-2 rounded-lg border border-border p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="t-title-m">Swap approval review</h4>
+        <Chip tone={blockers.length ? "warning" : "neutral"}>
+          {blockers.length ? "Review blocked" : "Ready for local review"}
+        </Chip>
+      </div>
+      <p className="text-sm dim">Hedera testnet · Illustrative invoice · Signing disabled</p>
+      {blockers.length > 0 && (
+        <ul className="list-disc space-y-1 pl-5 text-sm">
+          {blockers.map((reason) => <li key={reason}>{reviewReasons[reason]}</li>)}
+        </ul>
+      )}
+      {terms && (
+        <dl className="grid gap-1 break-all text-sm">
+          <div className="log-row"><dt>Maximum network fee</dt><dd>{hbar(terms.maxFeeTinybars)}</dd></div>
+          <div className="log-row"><dt>Review expires (UTC)</dt><dd>{terms.expiresAt}</dd></div>
+          <div><dt>Review SHA-256</dt><dd><code>{review.reviewDigest}</code></dd></div>
+        </dl>
+      )}
+      {blockers.length === 0 && (
+        <p className="text-sm">Download the replay and open it on the operator host to acknowledge the exact terms before expiry.</p>
+      )}
+    </section>
+  );
+}
+
+type ReviewedRehearsal = { artifact: RehearsalArtifact; approvalReview: ApprovalReview };
+
+function AgentResult({ artifact, approvalReview }: ReviewedRehearsal) {
   const { roles, baseline, augmented, preflight, final } = artifact;
   const call = preflight.call;
   const roleLabel = roles.applied ? "Agent-assisted" : "Planner only";
@@ -146,6 +209,7 @@ function AgentResult({ artifact }: { artifact: RehearsalArtifact }) {
           </details>
         )}
       </div>
+      <SwapReview review={approvalReview} key={artifact.digest} />
       <div className="flex flex-wrap items-center gap-3">
         <OrvButton
           variant="secondary"
@@ -166,7 +230,7 @@ export function AgentRehearsal({ accountId }: { accountId: string }) {
   const [deadline, setDeadline] =
     useState<RehearsalRequest["deadline"]>("tomorrow");
   const [cap, setCap] = useState("0.1");
-  const [artifact, setArtifact] = useState<RehearsalArtifact | null>(null);
+  const [result, setResult] = useState<ReviewedRehearsal | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const request = useRef<AbortController | null>(null);
@@ -174,7 +238,7 @@ export function AgentRehearsal({ accountId }: { accountId: string }) {
 
   function reset() {
     request.current?.abort();
-    setArtifact(null);
+    setResult(null);
     setError("");
     setBusy(false);
   }
@@ -211,10 +275,12 @@ export function AgentRehearsal({ accountId }: { accountId: string }) {
         result.artifact.request.accountId !== accountId ||
         result.artifact.request.deadline !== deadline ||
         result.artifact.policy.maxTradeTinybars !== maxTradeTinybars ||
-        result.artifact.executionAuthority !== false
+        result.artifact.executionAuthority !== false ||
+        result.approvalReview?.executionAuthority !== false ||
+        result.approvalReview.replayDigest !== result.artifact.digest
       )
         throw new Error("The returned rehearsal does not match these inputs.");
-      setArtifact(result.artifact);
+      setResult({ artifact: result.artifact, approvalReview: result.approvalReview });
     } catch (err) {
       if (!controller.signal.aborted)
         setError(
@@ -275,11 +341,11 @@ export function AgentRehearsal({ accountId }: { accountId: string }) {
       <span role="status" className="sr-only">
         {busy
           ? "Evaluating proposals and checking the selected action."
-          : artifact
+          : result
             ? "Agent rehearsal ready."
             : ""}
       </span>
-      {artifact && <AgentResult artifact={artifact} />}
+      {result && <AgentResult {...result} />}
     </Card>
   );
 }

@@ -60,6 +60,21 @@ A [saved run for public account `0.0.1390`](../evidence/testnet-agent-rehearsal.
 pnpm replay evidence/testnet-agent-rehearsal.json 1787d90d1a5c2873b094368c17f7db22f362d0b70e539768ab066fbfb3295ca8
 ```
 
+## Review an agent-selected swap
+
+In **Testnet rehearsal → Run with agents**, **Swap approval review** shows the fee ceiling, router deadline and a SHA-256 digest for the exact review terms. The downloaded replay supplies the quoted block, sender, recipient, router, swap path, input amount, minimum output, calldata and spending policy. Expired quotes, public example accounts and unsuccessful simulations each get a reason in the workspace. The web route reads public settings only.
+
+On the operator host, set `RUNWAY_HEDERA_ACCOUNT_ID` in the process environment to the dedicated testnet account you control. Use the same public pin in the web process to preview local review eligibility. Set `RUNWAY_HEDERA_REVIEW_PAUSED=true` to suspend reviews. The review CLI needs no private key. Run these commands against the downloaded replay:
+
+```sh
+pnpm review prepare <replay.json>
+pnpm review acknowledge <replay.json> <review-digest> <nonce>
+```
+
+The first command verifies the replay and returns the exact terms and a nonce for an eligible request. Inspect those terms before explicitly acknowledging them. The second rechecks the account, replay, policy and expiry before recording one local acknowledgment. The review store lives under `RUNWAY_HEDERA_STATE_DIR` or the operator’s local RUNWAY state directory. Preparing a newer decision there can supersede an older request. To reproduce a blocked review, run `pnpm review prepare evidence/testnet-agent-rehearsal.json`. That historical replay uses a public example account.
+
+The current invoice is illustrative. Before authorizing a real trade, provide the treasury's public testnet ID, dated obligation and applicable reservations and limits. The account needs its test USDC association, the selected HBAR input, a 2 HBAR fee allowance and a 1 HBAR reserve. A future execution path must use a fresh treasury-bound decision, confirm its HCS commitment, recheck the exact terms and consume explicit operator authorization once. The manual spike below generates its own terms and cannot consume a rehearsal acknowledgment. The dedicated signing key belongs only in the isolated operator environment.
+
 ## Operator-only manual execution
 
 Use this path for a separately authorized live spike. It has no browser or API entry point. It requires a dedicated funded testnet account with the settlement token already associated. The wallet must have the input, a 2 HBAR fee allowance and a 1 HBAR reserve. Keep the root `.env` operator-only (`chmod 600 .env`). Set `RUNWAY_HEDERA_ACCOUNT_ID` to the numeric ID, `RUNWAY_HEDERA_PRIVATE_KEY` to its private key and `RUNWAY_HEDERA_KEY_TYPE` to `ed25519` or `ecdsa`. Node takes values from the existing shell in preference to the file. The read-only command requires none of these settings. [Hedera testnet account setup](https://docs.hedera.com/learn/getting-started/create-portal-account)

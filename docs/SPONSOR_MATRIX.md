@@ -1,6 +1,6 @@
 # RUNWAY sponsor evidence
 
-Reviewed December 5, 2026. All three prize tracks are **unqualified** in this checkout. This checkout has a live read-only SaucerSwap quote, an editable simulation and a read-only Sepolia ENSv2 observation. A row is ready for judging when a reviewer can reproduce the behavior and inspect the corresponding live evidence.
+Reviewed December 6, 2026. All three tracks still need submission evidence. The Hedera rehearsal records the agents’ contributions and the result of the exact swap simulation. Its approval review identifies the proposed terms and any blockers. A confirmed agent-selected swap remains outstanding.
 
 | Priority and track | What the sponsor asks judges to verify | Evidence RUNWAY needs |
 | --- | --- | --- |
@@ -36,6 +36,8 @@ These earlier projects are references for the demo. Their showcase descriptions 
 
 - Submit by **Sunday, December 6 at 6 PM WAT**. RUNWAY's internal cutoff is **3 PM WAT**. Select up to three partners and record which gates were met.
 - Classic requires project-specific work to start during the event. If extending earlier work, document its provenance, isolate the event changes and check eligibility for the chosen continuity track. Keep the development commit history.
-- The event requires a human-narrated, 2–4 minute demo at 720p or higher. The team must make meaningful contributions, identify AI-assisted files or assets in the submission and include the project specs, development prompts and planning artifacts used.
+- RUNWAY reuses pre-event Ovrane designs and assets. Check whether the team's actual dashboard track offers each intended prize. Hedera lists a separate continuity prize, **Built on Hedera**, with its own prior-Hedera-project requirement. The public listings do not establish RUNWAY's eligibility for Smartest under Continuity. [Build provenance](BUILD_PROVENANCE.md) · [Prize listings](https://ethglobal.com/events/agenticmarkets/prizes)
+- Record a human-narrated, 2–4 minute screen demo at 720p or higher and normal speed. Hedera accepts up to five minutes and wants the decision and execution on screen. One event-length recording can cover both requirements. A separate Hedera cut is a team choice. If claiming ParticleCS, show both governed outcomes on-chain in a 2–4 minute demo. ENS also requires a working live demo link. [Event video requirements](https://ethglobal.com/events/agenticmarkets/info/details) · [Partner demo criteria](https://ethglobal.com/events/agenticmarkets/prizes)
+- The team must make meaningful contributions, identify AI-assisted files or assets in the submission and include the project specs, development prompts and planning artifacts used. Publish the GitHub repository with setup, architecture and decision logic before submitting.
 
 Source: [ETHGlobal submission and judging rules](https://ethglobal.com/events/agenticmarkets/info/details).
