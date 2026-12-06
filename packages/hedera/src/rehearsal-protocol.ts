@@ -1,12 +1,13 @@
 import type { PlannerInput, PlannerResult } from '../../domain/index.ts';
 import type { RoleTrace } from '../../evidence/index.ts';
+import type { TreasuryMandate } from './treasury-mandate.ts';
 import type { ReadyRehearsal } from './rehearsal.ts';
 import type { TestnetSnapshot } from './snapshot.ts';
 import type { TestnetQuote } from './quote.ts';
 
 export interface RehearsalRequest {
   accountId: string;
-  deadline: 'tomorrow' | 'nextWeek';
+  deadline: 'tomorrow' | 'nextWeek' | 'operator';
   maxTradeTinybars?: string;
 }
 
@@ -50,7 +51,9 @@ export interface RehearsalArtifact {
   request: RehearsalRequest;
   initial: RehearsalObservation;
   final: RehearsalObservation;
-  invoice: ReadyRehearsal['invoice'];
+  mandate?: TreasuryMandate;
+  spentBeforeTinybars?: string;
+  invoice: Omit<ReadyRehearsal['invoice'], 'classification'> & { classification: 'ILLUSTRATIVE' | 'OPERATOR_SUPPLIED' };
   dueAt: string;
   policy: PlannerInput['policy'];
   roles: {

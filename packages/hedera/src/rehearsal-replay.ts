@@ -12,10 +12,11 @@ export function verifyRehearsalArtifact(value: unknown, expectedDigest?: string)
   const { digest, ...payload } = artifact;
   if (digest !== hashJSON(payload) || (expectedDigest !== undefined && digest !== expectedDigest)) throw new Error('Rehearsal digest mismatch');
   const { schema, network, executionAuthority, request, initial, final, preflight, roles } = payload;
-  parseRehearsalRequest(request);
+  parseRehearsalRequest(request, !!payload.mandate);
+  const treasury = payload.mandate ? { mandate: payload.mandate, spentBeforeTinybars: payload.spentBeforeTinybars } : {};
   const unavailable = roles.reason === 'MODEL_UNAVAILABLE' || roles.reason === 'QUOTA_UNAVAILABLE' ? roles.reason : null;
-  const decision = deriveRehearsalDecision(request, initial, final, { traces: roles.traces, replies: roles.replies }, unavailable);
-  if (hashJSON({ schema, network, executionAuthority, request, initial, final, ...decision, preflight }) !== digest) {
+  const decision = deriveRehearsalDecision(request, initial, final, { traces: roles.traces, replies: roles.replies }, unavailable, payload.mandate, payload.spentBeforeTinybars);
+  if (hashJSON({ schema, network, executionAuthority, request, initial, final, ...treasury, ...decision, preflight }) !== digest) {
     throw new Error('Rehearsal decision replay mismatch');
   }
   replaySwapPreflight(final, observedInput(request.accountId, final, decision), decision.augmented, preflight);

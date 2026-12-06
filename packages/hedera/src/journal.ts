@@ -8,6 +8,8 @@ export type State = 'PREPARED' | 'SUBMITTING' | 'SDK_CONFIRMED' | 'RECONCILED' |
 export interface Intent {
   account: string; recipient: string; requestId: string; inputTinybar: string; requestedMinOut: string;
   minOut: string; transactionId: string; mirrorId: string; data: string; quote: TestnetQuote;
+  approvalDigest?: string;
+  invoiceId?: string;
   balanceBeforeTinybar: string; tokenBalanceBefore: string;
 }
 export type Attempt = Intent & { status: State; evidence: Record<string, unknown> };
@@ -33,15 +35,25 @@ export class Journal {
     const row = this.db.prepare('SELECT intent,status,evidence FROM attempts WHERE account=? AND request_id=?').get(account,id);
     return row && { ...JSON.parse(String(row.intent)), status: row.status, evidence: JSON.parse(String(row.evidence)) };
   }
+  invoiceAttempt(account: string, invoiceId: string): Attempt | undefined {
+    const row = this.db.prepare("SELECT request_id FROM attempts WHERE account=? AND json_extract(intent,'$.invoiceId')=? ORDER BY created DESC,rowid DESC LIMIT 1")
+      .get(account, invoiceId);
+    return row ? this.get(account,String(row.request_id)) : undefined;
+  }
+  rollingSpend(account: string, now = Date.now()) {
+    const row = this.db.prepare("SELECT COALESCE(SUM(input),0) AS total FROM attempts WHERE account=? AND created>=? AND status!='FAILED'")
+      .get(account, now - 86_400_000);
+    return Number(row?.total);
+  }
   reserve(intent: Intent, now = Date.now()) {
     this.db.exec('BEGIN IMMEDIATE');
     try {
       if (this.get(intent.account, intent.requestId)) throw new Error('Request already exists. Use reconcile.');
+      const previous = intent.invoiceId && this.invoiceAttempt(intent.account,intent.invoiceId);
+      if (previous && previous.status !== 'FAILED') throw new Error('Invoice already has a pending or settled swap.');
       const pending = this.db.prepare("SELECT request_id FROM attempts WHERE account=? AND status NOT IN ('RECONCILED','FAILED')").get(intent.account);
       if (pending) throw new Error('Reconcile pending request ' + pending.request_id + ' before starting another swap');
-      const spend = this.db.prepare("SELECT COALESCE(SUM(input),0) AS total FROM attempts WHERE account=? AND created>=? AND status!='FAILED'")
-        .get(intent.account, now - 86_400_000);
-      if (Number(spend?.total) + Number(intent.inputTinybar) > DAY_CAP) throw new Error('POLICY_LIMIT: rolling 24-hour principal cap');
+      if (this.rollingSpend(intent.account, now) + Number(intent.inputTinybar) > DAY_CAP) throw new Error('POLICY_LIMIT: rolling 24-hour principal cap');
       this.db.prepare("INSERT INTO attempts(account,request_id,transaction_id,input,created,status,intent) VALUES(?,?,?,?,?,'PREPARED',?)")
         .run(intent.account,intent.requestId,intent.transactionId,Number(intent.inputTinybar),now,JSON.stringify(intent));
       this.db.exec('COMMIT');

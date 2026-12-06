@@ -12,6 +12,10 @@ import { abi, address, MIRROR, POOL, ROUTER, TOKEN, WHBAR } from '../packages/he
 import { evaluateTestnetRehearsal } from '../packages/hedera/src/rehearsal-evaluation.ts';
 import { assessSwapPreflight } from '../packages/hedera/src/rehearsal-preflight.ts';
 import type { RehearsalArtifact } from '../packages/hedera/src/rehearsal-protocol.ts';
+import { Journal, type Attempt } from '../packages/hedera/src/journal.ts';
+import { parseMandate, type TreasuryMandate } from '../packages/hedera/src/treasury-mandate.ts';
+import { parseRehearsalRequest } from '../packages/hedera/src/rehearsal-decision.ts';
+import { exactRequest, assertAssent, checkedIntent, checkCurrent, decisionMessage, executionMessage } from '../packages/hedera/src/treasury-swap.ts';
 import { expectedSwapOutput } from '../packages/simulator/index.ts';
 
 const capture: RehearsalArtifact = JSON.parse(readFileSync(new URL('../evidence/testnet-agent-rehearsal.json', import.meta.url), 'utf8'));
@@ -32,10 +36,10 @@ function setup(t: TestContext) {
     t.after(() => { if (previous === undefined) delete process.env[key]; else process.env[key] = previous; });
   }
   const build = async (options: {
-    id?: string; cap?: string; nextWeek?: boolean; degraded?: boolean; changed?: boolean; reject?: boolean;
+    mandate?: TreasuryMandate; id?: string; cap?: string; nextWeek?: boolean; degraded?: boolean; changed?: boolean; reject?: boolean;
   } = {}) => {
     const id = options.id ?? account;
-    const request = { accountId: id, deadline: options.nextWeek ? 'nextWeek' as const : 'tomorrow' as const, maxTradeTinybars: options.cap ?? '10000000' };
+    const request = { accountId: id, deadline: options.mandate ? 'operator' as const : options.nextWeek ? 'nextWeek' as const : 'tomorrow' as const, maxTradeTinybars: options.cap ?? '10000000' };
     const observations = [capture.initial, capture.final].map(observation => {
       const { snapshot, quote } = structuredClone(observation);
       snapshot.accountId = id;
@@ -62,7 +66,7 @@ function setup(t: TestContext) {
         return assessSwapPreflight(final, input, plan, { ...evidence, callStartedAt: checkedAt, routerExpectedOutputUnits: output,
           returnData: options.reject ? '0x00' : abi.encodeFunctionResult('swapExactETHForTokens', [[size, output]]) });
       },
-    });
+    }, options.mandate ? { mandate: options.mandate, spentBeforeTinybars: '0' } : undefined);
     assert.equal(result.status, 'READY', JSON.stringify(result.status === 'UNAVAILABLE' && result.reasons));
     return result.artifact;
   };
@@ -258,4 +262,84 @@ test('operator CLI accepts exactly one of two concurrent acknowledgments across 
   assert.ok(attempts.some(a => a.result.status === 'ACKNOWLEDGED_LOCALLY'));
   assert.ok(attempts.some(a => a.result.review.blockers.includes('ALREADY_ACKNOWLEDGED')));
   assert.ok(attempts.every(a => a.result.executionAuthority === false));
+});
+
+test('only a treasury mandate can reach exact approval and current policy is rechecked through the reservation', async t => {
+  const f = setup(t);
+  const m: TreasuryMandate = { accountId: account, invoiceId: 'demo-invoice', topicId: '0.0.900001', invoiceUnits: capture.invoice.amountUnits,
+    dueAt: capture.dueAt, maxTradeTinybars: '10000000', reservedTinybars: '0', reservedUsdcUnits: '0', paused: false };
+  assert.throws(() => parseMandate({ ...m, accountId: '0.0.1390' }));
+  assert.throws(() => parseRehearsalRequest({ accountId: account, deadline: 'operator' }));
+  assert.throws(() => parseMandate({ ...m, maxTradeTinybars: '10000001' }));
+  const old = await f.build();
+  assert.throws(() => exactRequest(old,m), /MANDATE/);
+  const artifact = await f.build({ mandate: m });
+  assert.equal(artifact.invoice.classification, 'OPERATOR_SUPPLIED');
+  const request = exactRequest(artifact,m);
+  const typed = 'APPROVE ' + request.digest;
+  assertAssent(request, typed);
+  assert.throws(() => assertAssent(request, 'yes'));
+  assert.throws(() => assertAssent(request, 'APPROVE ' + artifact.digest));
+  assert.throws(() => assertAssent({ ...request, terms: { ...request.terms, decisionTopic: '0.0.2' } }, typed));
+  assert.equal(JSON.parse(decisionMessage(request)).replay, artifact.digest);
+  const journal = new Journal(':memory:');
+  t.after(() => journal.db.close());
+  checkCurrent(request, artifact, m, journal);
+  assert.throws(() => checkCurrent(request, artifact, { ...m, invoiceUnits: '1' }, journal));
+  assert.throws(() => checkCurrent(request, artifact, { ...m, paused: true }, journal));
+  const swap = request.terms.swap;
+  const intent = { account, approvalDigest: request.digest, recipient: alias, requestId: request.digest, invoiceId: m.invoiceId, inputTinybar: swap.inputTinybars,
+    requestedMinOut: swap.minOutputUnits, minOut: swap.minOutputUnits, transactionId: account + '@100.123456789', mirrorId: account + '-100-123456789',
+    data: swap.calldata, quote: artifact.final.quote, balanceBeforeTinybar: '500000000', tokenBalanceBefore: '0' };
+  journal.reserve(intent);
+  checkCurrent(request, artifact, m, journal);
+  const retry = { ...intent, requestId: 'another-decision', transactionId: account + '@101.123456789' };
+  assert.throws(() => journal.reserve(retry), /Invoice already/);
+  assert.equal(journal.invoiceAttempt(account,m.invoiceId)?.requestId, request.digest);
+  const anchor = { topicId: m.topicId, sequenceNumber: 8, consensusTimestamp: '100.000000005', mirrorUrl: 'fixture' };
+  const attempt: Attempt = { ...intent, status: 'RECONCILED', evidence: { consensusTimestamp: '101.000000002', outputUnits: swap.simulatedOutputUnits,
+    actualFeeTinybar: '10', blockNumber: 5, tokenBalanceAtEndOfBlock: swap.simulatedOutputUnits } };
+  assert.equal(JSON.parse(executionMessage(request, anchor, attempt)).decision, request.digest);
+  assert.throws(() => executionMessage(request,{ ...anchor, consensusTimestamp: '101.000000003' }, attempt));
+  assert.throws(() => executionMessage(request,anchor,{ ...attempt, data: '0x00' }));
+  journal.transition(intent,'PREPARED','FAILED',{ reason: 'Local preparation failed before submission' });
+  journal.reserve(retry);
+  assert.equal(journal.invoiceAttempt(account,m.invoiceId)?.requestId, retry.requestId);
+  f.setTime(Date.parse(swap.expiresAt));
+  assert.throws(() => assertAssent(request, typed), /QUOTE_EXPIRED/);
+  assert.throws(() => checkCurrent(request,artifact,m,journal), /QUOTE_EXPIRED/);
+});
+
+test('signer preflight uses the approved calldata and deadline even when the refreshed quote has a later expiry', async t => {
+  const f = setup(t);
+  const mandate = parseMandate({ accountId: account, invoiceId: 'test-invoice', topicId: '0.0.900001', invoiceUnits: capture.invoice.amountUnits,
+    dueAt: capture.dueAt, maxTradeTinybars: '10000000', reservedTinybars: '10000000', reservedUsdcUnits: '0', paused: false });
+  const artifact = await f.build({ mandate });
+  const request = exactRequest(artifact,mandate);
+  const tx = request.terms.swap;
+  let balance = Number(artifact.final.snapshot.native.balanceTinybar) - 5;
+  let floor = tx.minOutputUnits;
+  const read = {
+    quote: async () => ({ ...artifact.final.quote, inputTinybar: tx.inputTinybars, minOutputUnits: floor, expectedOutputUnits: tx.simulatedOutputUnits,
+      expiresAt: new Date(Date.parse(tx.expiresAt) + 10_000).toISOString() }),
+    mirror: async <T>(url: string): Promise<T> => {
+      if (url === '/accounts/' + account) return { account, deleted: false, evm_address: alias, key: {key: 'abc'}, balance: { balance } } as T;
+      if (url.includes('/tokens?')) return { tokens: [{ token_id: TOKEN, balance: 0, decimals: 6, freeze_status: 'NOT_APPLICABLE', kyc_status: 'NOT_APPLICABLE' }] } as T;
+      if (url === '/network/fees') return { fees: [{ transaction_type: 'ContractCall', gas: 1 }] } as T;
+      throw new Error('Unexpected mirror read');
+    },
+    call: async (to: string, data: string, block: string) => {
+      assert.equal(to,tx.router); assert.equal(data,tx.calldata); assert.equal(block,'latest');
+      return abi.encodeFunctionResult('swapExactETHForTokens',[[tx.inputTinybars, tx.simulatedOutputUnits]]);
+    },
+  };
+  const intent = await checkedIntent(request,artifact,'abc',5n,read);
+  assert.equal(intent.data,tx.calldata); assert.equal(intent.minOut,tx.minOutputUnits);
+  assert.equal(intent.approvalDigest,request.digest); assert.equal(intent.requestId,request.digest);
+  assert.match(intent.mirrorId,/^0\.0\.888111-\d+-\d{9}$/);
+  balance--;
+  await assert.rejects(checkedIntent(request,artifact,'abc',5n,read),/changed/);
+  balance++;
+  floor = '1';
+  await assert.rejects(checkedIntent(request,artifact,'abc',5n,read),/changed/);
 });

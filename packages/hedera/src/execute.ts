@@ -5,7 +5,7 @@ import { Journal, type Attempt, type Intent } from './journal.ts';
 import { readSwapOutcome } from './swap-receipt.ts';
 export { verifyTransfer, type ChainResult } from './swap-receipt.ts';
 
-const MAX_FEE = 200_000_000n;
+export const MAX_FEE = 200_000_000n;
 const GAS_BUFFER = 100_000_000n;
 
 export function dedicatedAccount() {
@@ -60,6 +60,16 @@ export function buildSwapTransaction(inputTinybar: string, data: string, txId: T
     .setMaxAttempts(1);
 }
 
+export function dedicatedKey() {
+  const secret = process.env.RUNWAY_HEDERA_PRIVATE_KEY;
+  const type = process.env.RUNWAY_HEDERA_KEY_TYPE;
+  if (!secret || (type !== 'ed25519' && type !== 'ecdsa')) throw new Error('Configure dedicated RUNWAY_HEDERA_PRIVATE_KEY and RUNWAY_HEDERA_KEY_TYPE (ed25519 or ecdsa)');
+  let key: PrivateKey;
+  try { key = type === 'ed25519' ? PrivateKey.fromStringED25519(secret) : PrivateKey.fromStringECDSA(secret); }
+  catch { throw new Error('Invalid dedicated private key or key type'); }
+  return key;
+}
+
 export async function execute(journal: Journal, account: string, requestId: string, inputTinybar: string, requestedMinOut: string) {
   checkRequestId(requestId);
   const input = units(inputTinybar);
@@ -70,12 +80,7 @@ export async function execute(journal: Journal, account: string, requestId: stri
     if (existing.inputTinybar !== inputTinybar || existing.requestedMinOut !== requestedMinOut) throw new Error('Request ID already binds different swap parameters');
     return reconcile(journal, existing);
   }
-  const secret = process.env.RUNWAY_HEDERA_PRIVATE_KEY;
-  const type = process.env.RUNWAY_HEDERA_KEY_TYPE;
-  if (!secret || (type !== 'ed25519' && type !== 'ecdsa')) throw new Error('Configure dedicated RUNWAY_HEDERA_PRIVATE_KEY and RUNWAY_HEDERA_KEY_TYPE (ed25519 or ecdsa)');
-  let key: PrivateKey;
-  try { key = type === 'ed25519' ? PrivateKey.fromStringED25519(secret) : PrivateKey.fromStringECDSA(secret); }
-  catch { throw new Error('Invalid dedicated private key or key type'); }
+  const key = dedicatedKey();
   const [quote, wallet, association, networkFees] = await Promise.all([
     readTestnetQuote(inputTinybar), mirror<Treasury>('/accounts/' + account),
     mirror<{ tokens: Association[] }>('/accounts/' + account + '/tokens?token.id=' + TOKEN),
@@ -98,16 +103,24 @@ export async function execute(journal: Journal, account: string, requestId: stri
     account, requestId, inputTinybar, requestedMinOut, minOut, transactionId:txId.toString(),
     mirrorId:account + '-' + start.seconds + '-' + start.nanos.toString().padStart(9,'0'), data, quote, ...treasury,
   };
+  return submitExactSwap(journal, intent, key, () => checkFresh(quote.observedAt));
+}
+
+export async function submitExactSwap(journal: Journal, intent: Intent, key: PrivateKey, recheck: () => void) {
+  const { account, requestId, inputTinybar, data } = intent;
+  const txId = TransactionId.fromString(intent.transactionId);
   const client = Client.forTestnet();
   try {
     client.setOperator(account, key);
     const transaction = buildSwapTransaction(inputTinybar, data, txId);
-    checkFresh(quote.observedAt);
+    recheck();
     journal.reserve(intent);
     let signed;
     try {
-      signed = await transaction.freezeWith(client).sign(key);
-      checkFresh(quote.observedAt);
+      const frozen = transaction.freezeWith(client);
+      recheck();
+      signed = await frozen.sign(key);
+      recheck();
     } catch (error) {
       journal.transition(intent,'PREPARED','FAILED',{reason:'Local preparation failed before submission'});
       throw error;

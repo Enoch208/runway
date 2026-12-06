@@ -60,8 +60,18 @@ async function readTopicRecord(mirrorUrl: string) {
 export async function verifyDecisionTopicMessage(
   bundle: LocalBundle, topicId: string, sequenceNumber: number,
 ): Promise<VerifiedDecisionTopicMessage> {
-  const mirrorUrl = topicMessagePath(topicId, sequenceNumber);
   const preview = previewDecisionCommitment(bundle);
+  const { mirrorUrl, consensusTimestamp } = await verifyTopicBytes(topicId, sequenceNumber, preview.proposedMessage);
+  return {
+    status: "MIRROR_VERIFIED_DECISION", network: "hedera:testnet",
+    topicId, sequenceNumber, consensusTimestamp, mirrorUrl,
+    decisionId: preview.decisionId, artifactSha256: preview.artifactSha256,
+    transactionVerified: false, executionStatus: preview.executionStatus,
+  };
+}
+
+export async function verifyTopicBytes(topicId: string, sequenceNumber: number, message: string, payer?: string) {
+  const mirrorUrl = topicMessagePath(topicId, sequenceNumber);
   const record = await readTopicRecord(mirrorUrl);
   if (record?.topic_id !== topicId || record.sequence_number !== sequenceNumber) {
     throw new Error("Testnet topic or sequence mismatch");
@@ -75,15 +85,11 @@ export async function verifyDecisionTopicMessage(
     throw new Error("Expected a single HCS message");
   }
   // Comparing the strict base64 encoding also rejects malformed input silently accepted by Buffer.from.
-  if (record.message !== Buffer.from(preview.proposedMessage, "utf8").toString("base64")) {
+  if (record.message !== Buffer.from(message, "utf8").toString("base64")) {
     throw new Error("HCS message bytes differ from the expected decision commitment");
   }
-  return {
-    status: "MIRROR_VERIFIED_DECISION", network: "hedera:testnet",
-    topicId, sequenceNumber, consensusTimestamp: record.consensus_timestamp, mirrorUrl,
-    decisionId: preview.decisionId, artifactSha256: preview.artifactSha256,
-    transactionVerified: false, executionStatus: preview.executionStatus,
-  };
+  if (payer && record.payer_account_id !== payer) throw new Error("HCS payer differs from the dedicated treasury");
+  return { topicId, sequenceNumber, mirrorUrl, consensusTimestamp: String(record.consensus_timestamp) };
 }
 
 /** Per-topic replay. Keep the earliest observed occurrence of each logical decision. */

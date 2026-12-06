@@ -9,21 +9,33 @@ import {
   checkFresh, FACTORY, MAX_INPUT, minimumTestnetOutput, MIRROR, POOL, POOL_ADDRESS,
   QUOTE_TTL, ROUTER, ROUTER_CODE_HASH, TOKEN, WHBAR,
 } from './quote.ts';
+import { HCS_FEE_CAP, parseMandate, type TreasuryMandate } from './treasury-mandate.ts';
 import { illustrativeInvoice, projection, rehearsalPolicy, snapshotIssues } from './rehearsal.ts';
 import type { RehearsalArtifact, RehearsalObservation, RehearsalRequest } from './rehearsal-protocol.ts';
 import { isTestnetAccountId, RELAY } from './snapshot.ts';
 
-export function parseRehearsalRequest(value: unknown): RehearsalRequest {
+export function parseRehearsalRequest(value: unknown, operator = false): RehearsalRequest {
   if (!value || typeof value !== 'object' || Array.isArray(value) ||
       Object.keys(value).some(key => !['accountId', 'deadline', 'maxTradeTinybars'].includes(key))) throw new Error('INVALID_REQUEST');
   const req = value as RehearsalRequest;
   if (typeof req.accountId !== 'string' || !isTestnetAccountId(req.accountId) ||
-      !['tomorrow', 'nextWeek'].includes(req.deadline)) throw new Error('INVALID_REQUEST');
+      !(operator ? req.deadline === 'operator' : ['tomorrow', 'nextWeek'].includes(req.deadline))) throw new Error('INVALID_REQUEST');
   if ('maxTradeTinybars' in req && units(req.maxTradeTinybars, 'trade cap') > MAX_INPUT) throw new Error('INVALID_TRADE_LIMIT');
   return req;
 }
 
-export function rehearsalTerms(request: RehearsalRequest, { snapshot, quote }: RehearsalObservation) {
+export function rehearsalTerms(request: RehearsalRequest, { snapshot, quote }: RehearsalObservation, mandate?: TreasuryMandate, spentBeforeTinybars?: string) {
+  if (mandate) {
+    parseMandate(mandate);
+    if (request.accountId !== mandate.accountId || request.maxTradeTinybars !== mandate.maxTradeTinybars || spentBeforeTinybars === undefined) throw new Error('MANDATE_MISMATCH');
+    const spent = units(spentBeforeTinybars, 'rolling spend');
+    const policy = { ...rehearsalPolicy, version: 'testnet-treasury-v1', paused: mandate.paused, maxTradeTinybars: mandate.maxTradeTinybars,
+      minGasTinybars: String(BigInt(rehearsalPolicy.minGasTinybars) + BigInt(mandate.reservedTinybars) + 2n * HCS_FEE_CAP),
+      minSettlementReserve: mandate.reservedUsdcUnits, spentTodayTinybars: String(spent) };
+    const invoice = { classification: 'OPERATOR_SUPPLIED' as const, label: mandate.invoiceId, amountUnits: mandate.invoiceUnits, sizing: 'Dated test USDC obligation supplied by the treasury operator.' };
+    return { invoice, dueAt: mandate.dueAt, policy };
+  }
+  if (spentBeforeTinybars !== undefined) throw new Error('MANDATE_MISMATCH');
   const days = request.deadline === 'tomorrow' ? 1 : 7;
   const dueAt = new Date(Date.parse(quote.observedAt) + days * 86_400_000).toISOString();
   const policy = { ...rehearsalPolicy, maxTradeTinybars: request.maxTradeTinybars ?? rehearsalPolicy.maxTradeTinybars };
@@ -78,9 +90,9 @@ function economics(context: ReturnType<typeof roleContext>) {
 
 export function deriveRehearsalDecision(
   request: RehearsalRequest, initial: RehearsalObservation, final: RehearsalObservation,
-  evidence: RoleEvidence, noProvider: NoProvider | null,
+  evidence: RoleEvidence, noProvider: NoProvider | null, mandate?: TreasuryMandate, spentBeforeTinybars?: string,
 ) {
-  const terms = rehearsalTerms(request, initial);
+  const terms = rehearsalTerms(request, initial, mandate, spentBeforeTinybars);
   const original = observedInput(request.accountId, initial, terms);
   const current = observedInput(request.accountId, final, terms);
   if (final.quote.blockNumber < initial.quote.blockNumber || Date.parse(final.quote.observedAt) < Date.parse(initial.quote.observedAt) ||

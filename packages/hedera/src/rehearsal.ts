@@ -72,12 +72,14 @@ export function illustrativeInvoice(snapshot: TestnetSnapshot, quote: TestnetQuo
   };
 }
 
-export function projection(snapshot: TestnetSnapshot, quote: TestnetQuote, invoice: ReadyRehearsal['invoice'], dueAt: string, policy = rehearsalPolicy): PlannerInput {
+type ProjectedInvoice = Omit<ReadyRehearsal['invoice'], 'classification'> & { classification: 'ILLUSTRATIVE' | 'OPERATOR_SUPPLIED' };
+
+export function projection(snapshot: TestnetSnapshot, quote: TestnetQuote, invoice: ProjectedInvoice, dueAt: string, policy = rehearsalPolicy): PlannerInput {
   return {
     mode: 'SIMULATION', observedAt: quote.observedAt,
     provenance: {
       classification: 'TESTNET_REHEARSAL', seed: 0,
-      source: 'Hedera testnet block ' + quote.blockNumber + ', account ' + snapshot.accountId + ', illustrative invoice and policy',
+      source: 'Hedera testnet block ' + quote.blockNumber + ', account ' + snapshot.accountId + (invoice.classification === 'ILLUSTRATIVE' ? ', illustrative invoice and policy' : ', operator-supplied invoice and policy'),
     },
     hbarTinybars: snapshot.native.balanceTinybar!, settlementFree: snapshot.settlement.balanceUnits!,
     quote: {
@@ -85,7 +87,7 @@ export function projection(snapshot: TestnetSnapshot, quote: TestnetQuote, invoi
       feeBps: poolFeeBps, slippageBps: Number(SLIPPAGE_BPS), gasTinybars: REHEARSAL_MAX_FEE_TINYBARS,
     },
     policy, obligations: [{ id: 'invoice', label: invoice.label, amount: invoice.amountUnits, reserved: '0', dueAt }],
-    scenarios: [{ id: 'scheduled', label: 'Illustrative invoice only', mandatory: true, extraPayment: '0', extraDueAt: quote.observedAt }],
+    scenarios: [{ id: 'scheduled', label: invoice.classification === 'ILLUSTRATIVE' ? 'Illustrative invoice only' : 'Operator invoice', mandatory: true, extraPayment: '0', extraDueAt: quote.observedAt }],
   };
 }
 
