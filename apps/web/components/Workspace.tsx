@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, useMemo, type ReactNode } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import {
   Activity,
   Bot,
@@ -12,6 +12,7 @@ import {
   PanelLeftOpen,
   PanelRightOpen,
   ScanLine,
+  History,
   ShieldCheck,
   Wallet,
   X,
@@ -21,6 +22,8 @@ import { Payments, Policy, Scenarios, TradeCapEditor } from "./Editors";
 import { Decisions, type AgentEvaluation } from "./Decision";
 import { Evidence, type LogEntry } from "./Evidence";
 import { TreasuryRehearsal } from "./TreasuryRehearsal";
+import { SettledRun } from "./SettledRun";
+import { Metric } from "./Metric";
 import { PageHeader } from "./PageHeader";
 import { AccountMenu, Inspector, SearchViews } from "./WorkspaceTools";
 import {
@@ -37,43 +40,18 @@ const tabs = [
   { id: "payments", label: "Payments", icon: CalendarClock },
   { id: "scenarios", label: "Scenario lab", icon: Layers3 },
   { id: "decision", label: "Decision explorer", icon: ChartNoAxesCombined },
+  { id: "settled", label: "Settled swap", icon: History },
   { id: "rehearsal", label: "Testnet rehearsal", icon: ScanLine },
   { id: "policy", label: "Policy center", icon: ShieldCheck },
   { id: "evidence", label: "Activity & evidence", icon: Activity },
 ] as const;
-type Tab = (typeof tabs)[number]["id"];
+type Tab = (typeof tabs)[number]["id"] | "settled/approval";
 const initial = makeDemoInput();
 const storageKey = "runway:session:v1";
 function fromHash(): Tab {
   const hash = window.location.hash.slice(1);
+  if (hash === "settled/approval") return hash;
   return tabs.find((t) => t.id === hash)?.id ?? "overview";
-}
-
-function Metric({
-  label,
-  value,
-  sub,
-  accent = false,
-  children,
-}: {
-  label: string;
-  value: string;
-  sub: string;
-  accent?: boolean;
-  children?: ReactNode;
-}) {
-  return (
-    <div
-      className={`flex min-h-[132px] flex-col orv-sq orv-sq-12 p-4 ${accent ? "bg-primary text-primary-foreground" : "bg-card text-card-foreground"}`}
-    >
-      <p className="t-label">{label}</p>
-      <p className="tnum mt-2 text-[32px] font-medium leading-none tracking-[-.04em] max-[809.98px]:text-[28px]">
-        {value}
-      </p>
-      <p className={`t-micro mt-1.5 ${accent ? "opacity-90" : "dim"}`}>{sub}</p>
-      {children ? <div className="mt-auto pt-3">{children}</div> : null}
-    </div>
-  );
 }
 
 export default function Workspace() {
@@ -83,6 +61,8 @@ export default function Workspace() {
   const [ready, setReady] = useState(false);
   const [revision, setRevision] = useState(1);
   const [tab, setTab] = useState<Tab>("overview");
+  const settled = tab === "settled" || tab === "settled/approval";
+  const useSimulation = tab !== "rehearsal" && !settled;
   const [collapsed, setCollapsed] = useState(false);
   const [inspect, setInspect] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
@@ -252,7 +232,7 @@ export default function Workspace() {
           <a
             href={"#" + t.id}
             key={t.id}
-            aria-current={tab === t.id ? "page" : undefined}
+            aria-current={(settled ? "settled" : tab) === t.id ? "page" : undefined}
             title={t.label}
             onClick={(e) => {
               e.preventDefault();
@@ -264,7 +244,7 @@ export default function Workspace() {
           </a>
         ))}
       </nav>
-      {tab !== "rehearsal" && (
+      {useSimulation && (
         <button
           className="rail-agent"
           aria-label="Agent inspector"
@@ -328,7 +308,7 @@ export default function Workspace() {
           >
             <Menu size={16} />
           </button>
-          {tab !== "rehearsal" && (
+          {useSimulation && (
             <button
               className="agent-toggle"
               aria-label={
@@ -457,7 +437,7 @@ export default function Workspace() {
                 </div>
               </>
             )}
-            {tab !== "overview" && tab !== "rehearsal" && (
+            {tab !== "overview" && useSimulation && (
               <div className="flex justify-end">
                 <Chip tone="info" dot>
                   Simulation
@@ -468,6 +448,7 @@ export default function Workspace() {
             {tab === "policy" && <Policy input={input} save={save} />}
             {tab === "scenarios" && <Scenarios input={input} save={save} />}
             {tab === "rehearsal" && <TreasuryRehearsal />}
+            {settled && <SettledRun approval={tab === "settled/approval"} />}
             {tab === "decision" && (
               <>
                 <PageHeader
@@ -489,7 +470,7 @@ export default function Workspace() {
           </div>
         </main>
       </div>
-      {inspect && tab !== "rehearsal" && (
+      {inspect && useSimulation && (
         <Inspector
           result={result}
           agents={agents}

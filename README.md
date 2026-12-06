@@ -1,6 +1,20 @@
 # RUNWAY
 
-RUNWAY checks whether a Hedera treasury can cover dated payments over the next 72 hours. The local workspace compares holding HBAR with a range of swap sizes and shows the deadline, policy limit or stressed invoice behind each decision. The first integration reads a real SaucerSwap V1 quote on Hedera testnet.
+RUNWAY checks whether a Hedera treasury can cover dated payments over the next 72 hours. The local workspace compares holding HBAR with a range of swap sizes and shows the deadline, policy limit or stressed invoice behind each decision. The recorded testnet run shows how the Strategist and Adversary changed a swap size, what the operator approved, and how much test USDC reached the treasury.
+
+## Recorded Smartest DeFi Agent demo
+
+Open the live demo and follow the recorded swap from the agents’ decision to the operator’s approval. [RUNWAY landing page](https://runway-treasury.vercel.app/) · [Decision replay](https://runway-treasury.vercel.app/workspace#settled) · [Recorded approval](https://runway-treasury.vercel.app/workspace#settled/approval)
+
+On Hedera testnet, treasury `0.0.11758747` held HBAR and needed USDC for a demo invoice. The Strategist proposed additional trade sizes. The Adversary tested an extra obligation equal to 2.5% of the invoice. RUNWAY selected a swap of **0.05244558 test HBAR** with a minimum return of **0.123001 test USDC**. SaucerSwap delivered **0.124243 test USDC** to the treasury. [Swap on HashScan](https://hashscan.io/testnet/transaction/0.0.11758747-1796565267-672140911)
+
+Hedera Consensus Service topic `0.0.11763100` records the decision before the swap in message 1 and the linked execution in message 2. [Topic messages on HashScan](https://hashscan.io/testnet/topic/0.0.11763100/messages) · [Replay and settlement evidence](evidence/settled-treasury-swap.json) · [Demo walkthrough](docs/HEDERA_DEMO_SCRIPT.md)
+
+## Architecture
+
+The [Next.js workspace](apps/web) displays treasury decisions and their evidence. The [agent layer](packages/agents) obtains proposals from the Strategist and Adversary. The [simulator](packages/simulator) and [optimizer](packages/optimizer) evaluate treasury plans against balances, payment deadlines and policy limits.
+
+For the live testnet path, the [Hedera integration](packages/hedera/src) reads the treasury and SaucerSwap quote, evaluates the agents’ proposals and simulates the selected router call. The [operator flow](packages/hedera/src/treasury-swap.ts) handles approval, execution and settlement. The [replay verifier](packages/hedera/src/rehearsal-replay.ts) checks the saved decision independently.
 
 ## Run locally
 
@@ -42,7 +56,7 @@ To enable the model roles, set `RUNWAY_MODEL` and `RUNWAY_MODEL_API_KEY` in the 
 
 Open **Workspace → Testnet rehearsal**, enter a public Hedera testnet account, and choose **Run rehearsal**. RUNWAY reads its HBAR and test USDC balances and a SaucerSwap V1 quote at one block. It compares the same illustrative invoice due in seven days and in 24 hours. Each case shows the planner's choice and the shortfall if the treasury holds. The account field starts with the public treasury of the test USDC token. The rehearsal requires no wallet or credentials. [Rehearsal details and recorded run](docs/HEDERA_SPIKE.md#rehearse-an-invoice-deadline)
 
-To reproduce the recorded agent demo, enter public account `0.0.1390`. For an agent-assisted decision, choose the invoice deadline and maximum HBAR amount under **Agent-assisted rehearsal**, then select **Run with agents**. The workspace shows the baseline, each role's contribution, the refreshed decision and the result of simulating its exact router call. **Swap approval review** shows the exact fee ceiling, expiry and any blockers. Choose **Download replay**, then run `pnpm replay <downloaded-file.json>` to verify the decision or `pnpm review prepare <downloaded-file.json>` to inspect the local review. The public example is blocked from acknowledgment. [Agent rehearsal guide](docs/HEDERA_SPIKE.md#run-with-the-strategist-and-adversary) · [Operator review](docs/HEDERA_SPIKE.md#review-an-agent-selected-swap)
+For a separate read-only rehearsal, enter public example account `0.0.1390`. For an agent-assisted decision, choose the invoice deadline and maximum HBAR amount under **Agent-assisted rehearsal**, then select **Run with agents**. The workspace shows the baseline, each role's contribution, the refreshed decision and the result of simulating its exact router call. **Swap approval review** shows the exact fee ceiling, expiry and any blockers. Choose **Download replay**, then run `pnpm replay <downloaded-file.json>` to verify the decision or `pnpm review prepare <downloaded-file.json>` to inspect the local review. The public example is blocked from acknowledgment. [Agent rehearsal guide](docs/HEDERA_SPIKE.md#run-with-the-strategist-and-adversary) · [Operator review](docs/HEDERA_SPIKE.md#review-an-agent-selected-swap)
 
 For your own treasury, `pnpm treasury check .runway/treasury.json` evaluates the operator-supplied invoice and shows the exact proposed swap. `pnpm treasury run .runway/treasury.json` asks for local confirmation of a fresh decision digest before signing. The terminal prints the confirmed HashScan link after reconciliation. [Account setup and exact approval](docs/HEDERA_SPIKE.md#approve-the-exact-treasury-swap)
 

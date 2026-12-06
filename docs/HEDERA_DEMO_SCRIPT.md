@@ -1,37 +1,49 @@
-# RUNWAY · Smartest DeFi Agent demo
+# RUNWAY · Smartest DeFi Agent
 
-Aim for about three minutes in your own voice. Record the workspace, terminal and HashScan at 720p or higher. Keep the signer file closed. Bracketed phrases are cues to read from your own run.
+**Recording target: 2½–3 minutes.** Use your own voice, normal playback speed and at least 720p. The five Chrome tabs open in filming order. Start on the RUNWAY homepage, then advance to the decision and approval inside the workspace. Finish on the public swap receipt and HCS messages. All amounts below are test assets. [Event video instructions](https://ethglobal.com/events/agenticmarkets/info/details) · [Hedera judging criteria](https://ethglobal.com/events/agenticmarkets/prizes)
 
-### 0:00–0:25 · The bill
+### 0:00–0:25 · Start with the bill
 
-**Show** the treasury’s public testnet account, the test USDC invoice and its due date.
+**Show** tab 1, the RUNWAY homepage, for the first sentence. Switch to tab 2, **The treasury decision**. Point to the three treasury tiles. [Homepage](https://runway-treasury.vercel.app/) · [Decision replay](https://runway-treasury.vercel.app/workspace#settled)
 
-> Our treasury holds HBAR, but this bill is due in USDC. We owe [invoice amount] test USDC by [deadline]. The question is how much HBAR, if any, we need to sell today to cover it. I’m going to give RUNWAY the bill and a spending limit. It will choose the action.
+**Say**
 
-### 0:25–0:55 · What changes the decision
+> This is RUNWAY, a treasury agent on Hedera. Here’s the problem I gave it. My test treasury held HBAR and zero USDC. A demo invoice for 0.12 USDC was due on December 7, and I gave the agent a limit of 0.1 HBAR per trade. My question was simple. How much HBAR should the treasury actually sell to cover the bill?
 
-**Show** the two deadlines in the read-only workspace rehearsal. The saved example for public account `0.0.3923` uses the same balances and invoice in both columns.
+### 0:25–1:05 · Show why the agents changed the amount
 
-> Here’s a rehearsal where I can change one thing. On the left, the payment is a week away. The treasury can hold its reserves through the next 72 hours. On the right, exactly the same bill is due tomorrow. Now holding leaves a shortfall, and RUNWAY proposes a swap. The account balance didn’t change. The deadline did.
+**Click** **Inspect the agent evidence**. Point to **Baseline plan**, **Adversary** and **After stress test**. Then click **Verify saved replay** to reproduce the decision from its saved inputs.
 
-### 0:55–1:30 · The agents choose
+**Say**
 
-**Show** the role summaries and selection from `pnpm treasury check .runway/treasury.json` for your own account. Read the actual contribution from each role.
-
-> Back on my testnet account, RUNWAY reads the balances and the SaucerSwap pool at the same block. The Strategist [read its proposal]. The Adversary [read its challenge]. The planner tests those choices against the invoice, the trading limit and the HBAR we need to leave for fees. Its choice here is [decision and reason]. For a swap, RUNWAY also simulates the exact router call.
-
-### 1:30–2:05 · Approve the fresh terms
-
-**Show** `pnpm treasury run .runway/treasury.json`. When the approval prompt appears, read the fresh amounts and approve promptly if you accept them. The quote window is at most 30 seconds. Explain the rest while the network processes the transaction. A hold or escalation is a valid decision. Record the execution segment only when the agent selects a feasible swap.
-
-> The fresh decision is to spend [input] test HBAR for at least [minimum] test USDC. The recipient is my treasury. I’ve checked the fees, and I’m approving this exact decision now.
+> The baseline planner would spend about 0.05117 HBAR. The Strategist proposed six more trade sizes. The Adversary asked what would happen if another bill arrived worth two and a half percent of the first one. Now the treasury needs 0.123 USDC. With that extra bill, the baseline comes up short.
 >
-> That approval also covers two messages on Hedera Consensus Service. RUNWAY records the decision first, then checks the balances and the same swap call again before signing. If the terms change or expire, it stops.
+> RUNWAY compared the choices and picked the lowest modeled cost that covered both cases. That raised the trade to 0.05244558 HBAR. It simulated the exact SaucerSwap call and got 0.124243 USDC. Clicking Verify replays the decision using the inputs from that testnet block.
 
-### 2:05–2:50 · Show what settled
+### 1:05–1:35 · Show your recorded approval
 
-**Show** the transaction link printed by the CLI. Use the following lines after the run reports `RECONCILED_AND_RECORDED`. Read actual output from the verified transfer and fee from the receipt. Open the two HCS message links so the audience can see their sequence numbers.
+**Switch** to tab 3, **Recorded approval**. Point to **Approved spend** and **Minimum receive**. Click **Show fee caps and decision ID**. Let viewers see the decision ID beginning with `7c491877`. [Open recorded approval](https://runway-treasury.vercel.app/workspace#settled/approval)
 
-> Here’s the contract call on HashScan. The receipt shows success. Our treasury received [actual output] test USDC against a minimum of [approved minimum], and the swap fee was [actual fee] test HBAR. Here are the two consensus messages. This earlier one identifies the decision I approved. This later one points to the transaction that settled. A reviewer can follow the same trail from the invoice to the funds received.
+**Say**
 
-For field names and recovery commands, see the [operator guide](HEDERA_SPIKE.md#approve-the-exact-treasury-swap). The [saved deadline comparison](../evidence/testnet-rehearsal.json) is available for the rehearsal segment. The live execution segment needs your own confirmed transaction.
+> This is the approval I gave. I authorized one fresh quote with those exact amounts, back to my own treasury. Spend 0.05244558 HBAR and receive at least 0.123001 USDC. The swap fee was capped at two HBAR, and the two audit messages were capped at 0.1 HBAR each. RUNWAY checked the fresh quote against those terms, then used my testnet account in the Hedera Portal to sign. This is the decision ID we’ll see again on-chain.
+
+### 1:35–2:05 · Prove the transfer
+
+**Switch** to tab 4, the **HashScan transaction**. Point to **SUCCESS** and **CHARGED FEE**. Under **CHILD TRANSACTIONS**, click **#3 CRYPTO TRANSFER** beside **USDC**. Scroll to **Token Transfers** and point to the positive `0.124243` on the row for `0.0.11758747`. [Swap receipt](https://hashscan.io/testnet/transaction/0.0.11758747-1796565267-672140911) · [USDC transfer](https://hashscan.io/testnet/transaction/1796565281.759587107)
+
+**Say**
+
+> Here’s the settled contract call on HashScan. It succeeded, and the actual swap fee was about 0.248 HBAR. If I open the USDC transfer, this row shows my treasury received 0.124243 USDC. That matches the simulation and clears the minimum I approved. The treasury now holds enough USDC to cover the demo bill.
+
+### 2:05–2:40 · Close with the HCS proof
+
+**Switch** to tab 5, **Hedera Topic 0.0.11763100**. The **Messages** view is already open. Point first to the lower row, sequence **1**, then the upper row, sequence **2**. Pause on the matching decision ID and the transaction ID. [Topic messages on HashScan](https://hashscan.io/testnet/topic/0.0.11763100/messages)
+
+**Say**
+
+> Here’s how a judge can check the order independently. Read these two messages from the bottom up. Message one committed the decision and its replay hash at 2:54:37 Lagos time. The swap settled four seconds later. Message two points back to sequence one and records the swap transaction ID, the output and a hash of the verified receipt.
+>
+> That’s the full run. You can see why the agents changed the trade size, what I authorized, and exactly what arrived in the treasury.
+
+The workspace reads the archived run from the project’s evidence directory. **Verify saved replay** reruns the planner against the saved observations. Both recording views are read-only.
