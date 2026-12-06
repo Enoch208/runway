@@ -6,6 +6,26 @@ import { applyRiskSource } from "../../packages/agents/risk-source.ts";
 import { evaluateSimulation } from "../../packages/agents/evaluate.ts";
 import { createBundle, verifyBundle } from "../../packages/evidence/index.ts";
 
+test("the archived decision compares all trade sizes and opens the ordered ledger evidence", async ({ page }) => {
+  await page.goto("/workspace#settled");
+  const plans = page.getByLabel("Compare a plan under the same stress");
+  const shortfall = page.getByRole("status").filter({ hasText: "Worst modeled shortfall" });
+  await expect(plans.locator("option")).toHaveCount(13);
+  await expect(plans).toHaveValue("5244558");
+  await expect(shortfall).toContainText("0 test USDC");
+  await plans.selectOption("5116655");
+  await expect(shortfall).toContainText("0.003 test USDC");
+  await plans.selectOption("0");
+  await expect(shortfall).toContainText("0.123 test USDC");
+  await plans.selectOption("10000000");
+  await expect(shortfall).toContainText("0 test USDC");
+
+  await page.getByRole("link", { name: "Recorded approval", exact: true }).click();
+  await expect(page.getByRole("link", { name: "HCS decision" })).toHaveAttribute("href", /topics\/0\.0\.11763100\/messages\/1$/);
+  await expect(page.getByRole("link", { name: "View swap on HashScan" })).toHaveAttribute("href", /0\.0\.11758747-1796565267-672140911$/);
+  await expect(page.getByRole("link", { name: "HCS execution" })).toHaveAttribute("href", /topics\/0\.0\.11763100\/messages\/2$/);
+});
+
 test("an operator can start a sandbox, restrict it and independently replay its evidence", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: /Start.*demo/i }).click();

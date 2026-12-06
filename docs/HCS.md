@@ -1,6 +1,6 @@
 # HCS decision commitments
 
-RUNWAY can prepare a replayable simulation artifact locally and check whether its exact commitment appeared at a specified Hedera testnet topic and sequence. The artifact records the decision and the alternatives the planner evaluated. The workspace labels the preview `LOCAL_ONLY`. RUNWAY's published evidence manifest currently lists zero anchored decisions and zero execution commitments. [Evidence manifest](../evidence/manifest.json)
+The dedicated treasury published two messages on Hedera testnet topic `0.0.11763100`. Sequence 1 commits the agent decision and sequence 2 links the resulting swap to its receipt. The workspace also offers a `LOCAL_ONLY` preview for synthetic simulations. [Evidence manifest](../evidence/manifest.json) · [Verify the settled run](../README.md#verify-the-evidence)
 
 ## Prepare and verify a decision
 
@@ -40,7 +40,7 @@ Every synthetic workspace decision reports `executionStatus: "UNSUPPORTED_SIMULA
 
 To support a linked execution, the live decision must first bind the expected treasury, recipient, selected plan, router, token path, input, output floor, expiry and policy to a verified topic record. Its consensus timestamp must precede the independently confirmed transaction. The receipt and mirror records must establish the exact successful transaction, actual swap terms, transaction-scoped deltas and fees, and the block or consensus point of the post-state hash. The subsequent execution artifact must bind those values to the original decision digest and topic position. A publication retry reuses that artifact and its stable ID. The transaction stays settled while its evidence publication is pending. [RUNWAY FR-10 and §14](RUNWAY_PRD_TRD.md#14-hcs-proof-of-decision-and-replay)
 
-ETHGlobal lists executing an agent-selected DeFi operation on Hedera as a qualification requirement and an HCS decision trail as extra credit. A live RUNWAY swap and its ordered pair of decision and execution commitments remain outstanding. [Official Hedera prize requirements](https://ethglobal.com/events/agenticmarkets/prizes)
+ETHGlobal lists an executed agent-selected DeFi operation as a qualification requirement and an HCS decision trail as extra credit. [Official Hedera prize requirements](https://ethglobal.com/events/agenticmarkets/prizes)
 
 
-The isolated treasury command uses an operator-supplied obligation. Its pre-trade message commits the operator decision digest, replay, selected plan and policy. The execution message links the decision sequence, confirmed transaction, actual output, fee and post-state hash. Each message has its own saved transaction ID. The dedicated account run and both corresponding consensus positions still need live evidence. [Operator procedure](HEDERA_SPIKE.md#approve-the-exact-treasury-swap)
+The isolated treasury command used an operator-supplied demo obligation. Its first message binds the operator decision digest, replay, selected plan and policy. Its second message links the decision sequence, transaction, actual output, fee and post-state hash. Each message has a separate transaction ID. [Decision](https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11763100/messages/1) · [Swap](https://hashscan.io/testnet/transaction/0.0.11758747-1796565267-672140911) · [Execution](https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11763100/messages/2) · [Operator procedure](HEDERA_SPIKE.md#approve-the-exact-treasury-swap)

@@ -19,6 +19,9 @@ export function readSettledSwap() {
     nativeBalance: artifact.final.snapshot.native.balanceTinybar,
     tokenBalance: artifact.final.snapshot.settlement.balanceUnits, cap: mandate.maxTradeTinybars,
     baseline: artifact.baseline.selected.inputTinybars, selected: swap.inputTinybars,
+    alternatives: artifact.augmented.alternatives
+      .map(({ inputTinybars, worstShortfall }) => ({ inputTinybars, worstShortfall }))
+      .sort((a, b) => Number(BigInt(a.inputTinybars) - BigInt(b.inputTinybars))),
     minimum: swap.minOutputUnits, simulation: swap.simulatedOutputUnits, outcome: proof.settlement.outputUnits,
     shortfall: artifact.augmented.selected.worstShortfall, rationale: artifact.augmented.reason,
     roles: artifact.roles.traces.map(({ role, summary, model }) => ({ role, summary, model })),
@@ -26,6 +29,7 @@ export function readSettledSwap() {
     router: swap.routerId, token: swap.tokenId, topic: proof.topic, decisionId: request.digest,
     feeCap: swap.maxFeeTinybars, messageCap: request.terms.hcsFeeCapTinybarsPerMessage,
     messageCount: request.terms.hcsMessageCount, explorer: proof.settlement.explorer,
+    decisionMessageUrl: proof.decisionAnchor.mirrorUrl, executionMessageUrl: proof.executionAnchor.mirrorUrl,
     digest: artifact.digest,
   };
 }

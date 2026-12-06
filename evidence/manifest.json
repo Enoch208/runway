@@ -80,9 +80,43 @@
       "independentBlockReference": "https://testnet.mirrornode.hedera.com/api/v1/blocks/43981541"
     }
   ],
-  "confirmedDefiTransactions": [],
-  "decisionCommitments": [],
-  "executionCommitments": [],
+  "confirmedDefiTransactions": [
+    {
+      "kind": "Agent-selected SaucerSwap V1 swap",
+      "network": "hedera:testnet",
+      "subject": "0.0.11758747",
+      "artifact": "settled-treasury-swap.json",
+      "artifactSha256": "eb50ad037bd9e4967a13b4487d5c0a1d60acb21cead928710ca80538e34badd5",
+      "commit": "de609202ba71c4560346431a90f09c7895f53e3d",
+      "transactionId": "0.0.11758747@1796565267.672140911",
+      "decisionDigest": "7c491877ade6324e9482462b7e4afabb7b4d9d047e2786a777fb771a22833a7d",
+      "replayDigest": "223041fb70008540e8baf8b4de279ebcfa8d6f469d21d7178f06eb61017e4e36",
+      "block": 44006839,
+      "explorer": "https://hashscan.io/testnet/transaction/0.0.11758747-1796565267-672140911"
+    }
+  ],
+  "decisionCommitments": [
+    {
+      "decisionDigest": "7c491877ade6324e9482462b7e4afabb7b4d9d047e2786a777fb771a22833a7d",
+      "topicId": "0.0.11763100",
+      "sequenceNumber": 1,
+      "mirrorUrl": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11763100/messages/1",
+      "consensusTimestamp": "1796565277.320749104",
+      "transactionId": "0.0.11758747@1796565264.179790653",
+      "feeTinybar": "756178"
+    }
+  ],
+  "executionCommitments": [
+    {
+      "decisionDigest": "7c491877ade6324e9482462b7e4afabb7b4d9d047e2786a777fb771a22833a7d",
+      "topicId": "0.0.11763100",
+      "sequenceNumber": 2,
+      "mirrorUrl": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11763100/messages/2",
+      "consensusTimestamp": "1796565298.019698603",
+      "transactionId": "0.0.11758747@1796565280.049219166",
+      "feeTinybar": "757558"
+    }
+  ],
   "registeredAgentNames": [],
   "agentIdentities": [],
   "settledDataPayments": [],

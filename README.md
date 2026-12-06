@@ -26,6 +26,15 @@ On December 6, treasury `0.0.11758747` held **998.37455211 test HBAR and zero te
 | Approve | The operator approved that input, a minimum return of **0.123001 test USDC**, the recipient and the fee caps. |
 | Settle | SaucerSwap delivered **0.124243 test USDC**. The swap transaction fee was **0.247551 test HBAR**, accounted for separately from the principal. |
 
+**What did the Adversary change?** At the same quote block, selling another **0.00127903 test HBAR** above the original plan covered the second bill. Spending the full cap also covered it, but would have sold an extra **0.04755442 test HBAR**. In the decision replay, use **Compare a plan under the same stress** to inspect all 13 alternatives. [Open the comparison](https://runway-treasury.vercel.app/workspace#settled)
+
+| Plan | Test HBAR sold | Worst modeled shortfall in test USDC |
+| --- | ---: | ---: |
+| Hold | 0 | 0.123000 |
+| Original plan | 0.05116655 | 0.003000 |
+| Selected after the challenge | 0.05244558 | 0 |
+| Spend the trade cap | 0.10000000 | 0 |
+
 | Why the amount changed | What the operator approved |
 | --- | --- |
 | [![RUNWAY showing the baseline, agent challenge and revised swap size](docs/media/agent-decision.png)](https://runway-treasury.vercel.app/workspace#settled) | [![RUNWAY showing the approved spend, minimum receive and maximum debit](docs/media/operator-approval.png)](https://runway-treasury.vercel.app/workspace#settled/approval) |
@@ -115,6 +124,14 @@ sequenceDiagram
 **What happens after an interruption?** The journal stores the attempt and its original transaction ID. The operator can inspect that ID with `treasury status`. Once the swap settles, `treasury finish` can reconcile that same attempt and complete the evidence publication. A retry does not create a second swap for the recorded attempt. [Operator runbook](docs/HEDERA_SPIKE.md#approve-the-exact-treasury-swap) · [Approval checks](packages/hedera/src/treasury-swap.ts) · [Receipt reconciliation](packages/hedera/src/swap-receipt.ts)
 
 ## Verify the evidence
+
+After installing dependencies, run the following command from the repository root. It replays the archived agent decision, reconstructs the approved calldata, checks the USDC credit and end-of-block balance against Hedera’s public mirror, and matches the exact bytes of both HCS messages. It needs internet access and runs without a wallet. [Verification code](evidence/verify-settled-swap.mjs) · [Evidence manifest](evidence/manifest.json)
+
+```sh
+pnpm verify:demo
+```
+
+For this run the verifier reports **HCS #1 → swap at block 44,006,839 → HCS #2** and **124,243 USDC atomic units** credited to the treasury. You can also inspect each step directly.
 
 | Check | What to look for |
 | --- | --- |

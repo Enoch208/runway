@@ -20,6 +20,7 @@
     "hcs14": "node packages/identity/cli.ts",
     "hcs": "node packages/evidence/hcs-cli.ts",
     "replay": "node packages/evidence/cli.ts replay",
+    "verify:demo": "node evidence/verify-settled-swap.mjs",
     "test:web": "playwright test"
   },
   "devDependencies": {

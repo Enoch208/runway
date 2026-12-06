@@ -24,6 +24,7 @@ function Fact({ label, value }: { label: string; value: string }) {
 export function SettledRun({ approval }: { approval: boolean }) {
   const [run, setRun] = useState<SettledSwap | null>(null);
   const [error, setError] = useState("");
+  const [comparisonInput, setComparisonInput] = useState<string | null>(null);
   const [verification, setVerification] = useState<"idle" | "checking" | "verified">("idle");
 
   useEffect(() => {
@@ -55,6 +56,8 @@ export function SettledRun({ approval }: { approval: boolean }) {
     timeZone: "Africa/Lagos", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
   }).format(new Date(run.dueAt)) + " Lagos";
   const maxDebit = BigInt(run.selected) + BigInt(run.feeCap) + BigInt(run.messageCap) * BigInt(run.messageCount);
+  const comparison = run.alternatives.find(plan => plan.inputTinybars === (comparisonInput ?? run.selected));
+  const planNames: Record<string, string> = { "0": "Hold", [run.baseline]: "Original plan", [run.selected]: "Selected plan", [run.cap]: "Trade cap" };
   return <>
     <PageHeader title={approval ? "Recorded approval" : "The treasury decision"}
       description={<>Hedera testnet · Treasury <span className="tnum">{run.account}</span> · {run.invoice}</>}
@@ -110,6 +113,17 @@ export function SettledRun({ approval }: { approval: boolean }) {
             <Fact label="Baseline plan" value={hbar(run.baseline) + " HBAR"} />
             <Fact label="After stress test" value={hbar(run.selected) + " HBAR"} />
           </>}</dl>
+          {!approval && comparison && <div className="mt-4 border-t border-current/15 pt-3">
+            <label htmlFor="recorded-alternative" className="t-label">Compare a plan under the same stress</label>
+            <select id="recorded-alternative" className="mt-2 block w-full rounded-md border border-current/25 bg-card p-2 text-sm"
+              value={comparison.inputTinybars} onChange={event => setComparisonInput(event.target.value)}>
+              {run.alternatives.map(plan => {
+                const amount = plan.inputTinybars;
+                return <option key={amount} value={amount}>{hbar(amount)} HBAR{planNames[amount] ? " · " + planNames[amount] : ""}</option>;
+              })}
+            </select>
+            <p className="t-caption mt-2" role="status">Worst modeled shortfall <strong className="tnum">{usdc(comparison.worstShortfall)} test USDC</strong></p>
+          </div>}
         </Card>
       </div>
     </Card>
@@ -122,8 +136,11 @@ export function SettledRun({ approval }: { approval: boolean }) {
             <Fact label="HCS topic" value={run.topic} /></dl>
           <p className="t-label mt-3">Approved decision SHA-256</p><p className="hash">{run.decisionId}</p>
         </details>
-        <div><OrvButton asChild variant="secondary" size="sm"><a href={run.explorer}>
-          View swap on HashScan <ArrowUpRight size={14} /></a></OrvButton></div>
+        <div className="flex flex-wrap gap-2">
+          <OrvButton asChild variant="secondary" size="sm"><a href={run.decisionMessageUrl}>HCS decision <ArrowUpRight size={14} /></a></OrvButton>
+          <OrvButton asChild variant="secondary" size="sm"><a href={run.explorer}>View swap on HashScan <ArrowUpRight size={14} /></a></OrvButton>
+          <OrvButton asChild variant="secondary" size="sm"><a href={run.executionMessageUrl}>HCS execution <ArrowUpRight size={14} /></a></OrvButton>
+        </div>
       </> : <>
         <details className="detail"><summary>Inspect the agent evidence</summary>
           <dl><Fact label="Quote block" value={run.block.toLocaleString("en-US")} />
